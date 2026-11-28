@@ -202,7 +202,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .nav__login {display: none;}
 .v3x .nav__cta {min-height: 34px; padding: 0 var(--s4); border-radius: var(--r-sm); font-weight: 400;}
 .v3x .nav__cta::before {content: none;}
-.v3x .nav__cta:hover, .v3x .nav__cta:focus-visible {border-radius: var(--r-sm); background: var(--ink);}
+.v3x .nav__cta:hover, .v3x .nav__cta:focus-visible {border-radius: var(--r-sm); background: var(--yellow-light);}
 .v3x .nav__toggle {display: grid; place-items: center; width: 44px; height: 36px; border-radius: var(--r-sm); font-size: 20px;}
 .v3x .nav__toggle .ico + .ico, .v3x .nav__toggle[aria-expanded="true"] .ico:first-child {display: none;}
 .v3x .nav__toggle[aria-expanded="true"] .ico + .ico {display: block;}
