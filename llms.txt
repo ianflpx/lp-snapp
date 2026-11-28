@@ -29,6 +29,36 @@ Fatos principais:
 - [Personalizar checkout](https://www.snappcheckout.com/personalizar-checkout.md): Modelo, cores, banners, campos do comprador e domínio próprio, com prévia ao vivo.
 - [Webhooks](https://www.snappcheckout.com/webhooks.md): Vendas, estornos, assinaturas e funil em JSON, com registro e reenvio de cada envio.
 
+## English
+
+- [Home](https://www.snappcheckout.com/en): Snapp Checkout overview in English
+- [Payment link](https://www.snappcheckout.com/en/payment-link.md): Create the link, share it and get paid by card, Pix, boleto or PayPal.
+- [Checkout for digital products](https://www.snappcheckout.com/en/checkout-for-digital-products.md): What Snapp does for people who sell courses, e-books, mentoring and subscriptions.
+- [Stripe checkout](https://www.snappcheckout.com/en/stripe-checkout.md): Use your own Stripe account with one-click upsells, Apple Pay, Google Pay and subscriptions.
+- [PayPal checkout](https://www.snappcheckout.com/en/paypal-checkout.md): PayPal in the same checkout as cards, with subscriptions and automatic delivery.
+- [Sell internationally](https://www.snappcheckout.com/en/sell-internationally.md): Offers in 16 currencies and a checkout in 17 languages, with local payment methods.
+- [Upsell and order bump](https://www.snappcheckout.com/en/upsell-and-order-bump.md): Order bumps on the payment screen and an upsell and downsell funnel after the purchase.
+- [Membership area](https://www.snappcheckout.com/en/membership-area.md): Lessons and files in your own area, unlocked when the payment is confirmed.
+- [Pricing](https://www.snappcheckout.com/en/pricing.md): 3% per approved sale, with no monthly fee or setup fee.
+- [Chargebacks and disputes](https://www.snappcheckout.com/en/chargebacks.md): Deadline for each dispute, sale evidence, a PDF dossier and sending the defense to the gateway.
+- [Customize checkout](https://www.snappcheckout.com/en/customize-checkout.md): Template, colors, banners, buyer fields and your own domain, with a live preview.
+- [Webhooks](https://www.snappcheckout.com/en/webhooks.md): Sales, refunds, subscriptions and funnel events in JSON, with a log and resend for each delivery.
+
+## Español
+
+- [Inicio](https://www.snappcheckout.com/es): Snapp Checkout en español
+- [Link de pago](https://www.snappcheckout.com/es/link-de-pago.md): Crea el link, compártelo y cobra con tarjeta, Pix, boleto o PayPal.
+- [Checkout para infoproductos](https://www.snappcheckout.com/es/checkout-para-infoproductos.md): Lo que hace Snapp por quien vende cursos, e-books, mentorías y suscripciones.
+- [Checkout para Stripe](https://www.snappcheckout.com/es/checkout-stripe.md): Usa tu cuenta de Stripe con upsell en un clic, Apple Pay, Google Pay y suscripciones.
+- [Checkout con PayPal](https://www.snappcheckout.com/es/checkout-paypal.md): PayPal en el mismo checkout de la tarjeta, con suscripciones y entrega automática.
+- [Vender en otros países](https://www.snappcheckout.com/es/vender-internacionalmente.md): Ofertas en 16 monedas y checkout en 17 idiomas, con métodos de pago locales.
+- [Upsell y order bump](https://www.snappcheckout.com/es/upsell-y-order-bump.md): Order bump en la pantalla de pago y embudo de upsell y downsell después de la compra.
+- [Área de miembros](https://www.snappcheckout.com/es/area-de-miembros.md): Clases y archivos en un área propia, que se habilita cuando se confirma el pago.
+- [Precios](https://www.snappcheckout.com/es/precios.md): 3% por venta aprobada, sin mensualidad ni costo de activación.
+- [Contracargos y disputas](https://www.snappcheckout.com/es/contracargos.md): Plazo de cada disputa, pruebas de la venta, expediente en PDF y envío de la defensa a la pasarela.
+- [Personalizar checkout](https://www.snappcheckout.com/es/personalizar-checkout.md): Modelo, colores, banners, campos del comprador y dominio propio, con vista previa en vivo.
+- [Webhooks](https://www.snappcheckout.com/es/webhooks.md): Ventas, reembolsos, suscripciones y embudo en JSON, con registro y reenvío de cada envío.
+
 ## Documentação técnica
 
 - [Referência do webhook](https://www.snappcheckout.com/docs/webhooks.md): Contrato completo do webhook do Snapp Checkout: eventos, quando cada um sai, todos os campos do JSON, exemplos, autenticação, reenvio e atribuição.

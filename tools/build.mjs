@@ -6,6 +6,13 @@
 // proteção de dados), entre os marcadores <!-- chrome:header --> / <!-- chrome:footer -->.
 // Uso: node tools/build.mjs   (sem dependências; rode depois de editar content/ ou a home)
 //
+// Idiomas (28/11/2026): o PT-BR fica na raiz e é a versão principal; /en (inglês dos EUA) e /es (espanhol
+// neutro da América Latina) são páginas estáticas próprias, indexadas e ligadas por hreflang (x-default = /en).
+// Sem detecção automática: o visitante troca pelo seletor do footer. Termos, privacidade, proteção de dados e
+// /docs ficam só em PT. As páginas de content/ têm a tradução em content/<lang>/<mesmo arquivo>.md (com slug:
+// próprio e links com o caminho em PT, que o build troca); a home, o suporte e os textos do v4/v3.js saem
+// de content/i18n/<lang>.json (veja tools/i18n.mjs).
+//
 // Regras de conteúdo do dono (23/11/2026): não citar concorrente; só afirmar o que o produto
 // faz hoje; avaliação e depoimento só com fonte real e visível na página. O gerador falha se
 // alguma página quebrar essas regras ou os limites de SEO conferidos em check().
@@ -13,6 +20,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { translateHtml, translateJs, context } from "./i18n.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.snappcheckout.com";
@@ -29,11 +37,24 @@ const write = (path, text) => {
   writeFileSync(join(ROOT, path), text);
 };
 
+/* ---------- Idiomas ---------- */
+const LANGS = {
+  pt: { html: "pt-BR", og: "pt_BR", prefix: "", name: "Português", support: "/support" },
+  en: { html: "en", og: "en_US", prefix: "/en", name: "English", support: "/en/support" },
+  es: { html: "es", og: "es_LA", prefix: "/es", name: "Español", support: "/es/soporte" },
+};
+const OTHER = ["en", "es"];
+const UI = {
+  pt: { home: "Início", here: "Você está aqui", signup: "Criar minha conta", pricing: "Ver preços", faq: "Perguntas frequentes", more: "Veja também", page: "Página", language: "Idioma", ogAlt: "Snapp Checkout: checkout e link de pagamento para vender no mundo inteiro" },
+  en: { home: "Home", here: "You are here", signup: "Create my account", pricing: "See pricing", faq: "Frequently asked questions", more: "See also", page: "Page", language: "Language", ogAlt: "Snapp Checkout: checkout and payment links to sell worldwide" },
+  es: { home: "Inicio", here: "Estás aquí", signup: "Crear mi cuenta", pricing: "Ver precios", faq: "Preguntas frecuentes", more: "Ver también", page: "Página", language: "Idioma", ogAlt: "Snapp Checkout: checkout y link de pago para vender en todo el mundo" },
+};
+const homePath = (lang) => LANGS[lang].prefix || "/";
+
 /* ---------- Header e footer: os da home valem para todas as páginas ---------- */
-// Copiados do index.html a cada build. Âncoras da home (#precos) viram /#precos; o skip link (#conteudo)
+// Copiados do index.html (ou da home traduzida) a cada build. Âncoras da home (#precos) viram /#precos; o skip link (#conteudo)
 // continua local, então toda página precisa de <main id="conteudo">. Os ícones vão num sprite próprio.
-const chrome = (() => {
-  const home = read("index.html");
+const chromeOf = (home) => {
   const grab = (re, what) => {
     const m = home.match(re);
     if (!m) throw new Error(`index.html: ${what} da home não encontrado`);
@@ -56,7 +77,8 @@ const chrome = (() => {
     return node;
   });
   return { header: `${sprite}\n${header}`, footer, cta, entities };
-})();
+};
+const chrome = { pt: chromeOf(read("index.html")) };
 
 // Páginas estáticas: o build troca o que estiver entre <!-- chrome:header --> e <!-- /chrome:header --> (idem footer).
 const syncStatic = (file) => {
@@ -64,10 +86,52 @@ const syncStatic = (file) => {
   for (const part of ["header", "footer"]) {
     const re = new RegExp(`<!-- chrome:${part} -->[\\s\\S]*?<!-- /chrome:${part} -->`);
     if (!re.test(html)) throw new Error(`${file}: faltam os marcadores <!-- chrome:${part} -->`);
-    html = html.replace(re, () => `<!-- chrome:${part} -->\n${chrome[part]}\n<!-- /chrome:${part} -->`);
+    html = html.replace(re, () => `<!-- chrome:${part} -->\n${chrome.pt[part]}\n<!-- /chrome:${part} -->`);
   }
   write(file, html);
 };
+
+/* ---------- Versões no idioma: links, hreflang e seletor ---------- */
+// ROUTES: caminho em PT -> caminho em cada idioma. Só as páginas traduzidas entram; o resto segue em PT.
+const ROUTES = { "/": { pt: "/", en: "/en", es: "/es" }, "/support": { pt: "/support", en: LANGS.en.support, es: LANGS.es.support } };
+// ANCHORS: id de cada ## da página em PT -> id do ## na mesma posição da tradução (#entrega-e-pos-venda -> #delivery-...).
+const ANCHORS = {};
+const target = (path, hash, lang) => `${ROUTES[path][lang]}${hash && `#${ANCHORS[path]?.[lang]?.[hash.slice(1)] ?? hash.slice(1)}`}`;
+const localize = (html, lang) =>
+  html.replace(/(href=")(\/[^"#?]*)(#[^"]*)?"/g, (m, pre, path, hash = "") => (ROUTES[path] ? `${pre}${target(path, hash, lang)}"` : m));
+const localizeMd = (md, lang) => md.replace(/\]\((\/[^)#\s]*)(#[^)\s]*)?\)/g, (m, path, hash = "") => (ROUTES[path] ? `](${target(path, hash, lang)})` : m));
+const localizeUrl = (lang) => (u) => {
+  const m = u.match(/^https:\/\/www\.snappcheckout\.com(\/[^#]*)?(#.*)?$/);
+  return m && ROUTES[m[1] || "/"] ? `${SITE}${ROUTES[m[1] || "/"][lang]}${m[2] ?? ""}` : u;
+};
+// O seletor do footer chega vazio (<details class="lang">) e é preenchido aqui com as versões da página.
+const emptySwitch = (html) => html.replace(/(<details class="lang")[^>]*>[\s\S]*?<\/details>/g, "$1></details>");
+const flag = (l) => `<img src="/images/flags/${l}.svg" width="20" height="14" alt="">`;
+const FLAG = { pt: "br", en: "us", es: "es" };
+const switcher = (lang, alts) =>
+  `<summary aria-label="${UI[lang].language}: ${LANGS[lang].name}">${flag(FLAG[lang])}${LANGS[lang].name}<svg class="ico"><use href="#i-chevron-down"/></svg></summary>` +
+  `<nav aria-label="${UI[lang].language}">` +
+  Object.keys(LANGS)
+    .map((l) => `<a href="${alts[l]}" hreflang="${LANGS[l].html}" lang="${LANGS[l].html}"${l === lang ? ' aria-current="page"' : ""}>${flag(FLAG[l])}${LANGS[l].name}</a>`)
+    .join("") +
+  "</nav>";
+// alts = caminho da página em cada idioma; sem tradução (hreflang: false) o seletor leva às homes /en e /es.
+const finalize = (html, lang, alts, hreflang = true) => {
+  const L = LANGS[lang];
+  const url = `${SITE}${alts[lang]}`;
+  const tags = [["pt-BR", alts.pt], ["en", alts.en], ["es", alts.es], ["x-default", alts.en]]
+    .map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${p}">`)
+    .join("\n");
+  if (lang !== "pt") html = localize(html, lang).replace(/(src="\/v4\/v3)(\.js)/g, `$1.${lang}$2`);
+  return emptySwitch(html)
+    .replace(/<html lang="[^"]*"/, `<html lang="${L.html}"`)
+    .replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*"\s*\/?>/g, "")
+    .replace(/(<link rel="canonical" href=")[^"]*("\s*\/?>)/, (m, a, b) => `${a}${url}${b}${hreflang ? `\n${tags}` : ""}`)
+    .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${url}"`)
+    .replace(/(<meta property="og:locale" content=")[^"]*"/, `$1${L.og}"`)
+    .replace(/(<details class="lang")><\/details>/g, `$1>${switcher(lang, alts)}</details>`);
+};
+const ALL_HOMES = { pt: "/", en: "/en", es: "/es" };
 
 /* ---------- Markdown (subconjunto usado em content/) ---------- */
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -96,19 +160,24 @@ const block = (text) => {
 };
 
 const FAQ_HEADING = "## Perguntas frequentes";
-const parse = (file) => {
-  const [, front, body] = read(`content/${file}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+// key = slug em PT (liga as traduções da mesma página); slug = caminho publicado (en/payment-link).
+const parse = (file, lang = "pt") => {
+  const [, front, body] = read(`content/${lang === "pt" ? "" : `${lang}/`}${file}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   const meta = Object.fromEntries(front.split("\n").map((l) => [l.slice(0, l.indexOf(": ")), l.slice(l.indexOf(": ") + 2).trim()]));
   const blocks = body.trim().split(/\n{2,}/);
-  const faqAt = blocks.indexOf(FAQ_HEADING);
+  const faqAt = blocks.indexOf(`## ${UI[lang].faq}`);
+  if (faqAt === -1) throw new Error(`content/${lang}/${file}: falta o título "## ${UI[lang].faq}"`);
   const faq = [];
   for (const b of blocks.slice(faqAt + 1)) {
     if (b.startsWith("### ")) faq.push({ q: b.slice(4), a: [] });
     else faq.at(-1).a.push(b);
   }
+  const key = file.replace(/\.md$/, "");
   return {
     ...meta,
-    slug: file.replace(/\.md$/, ""),
+    lang,
+    key,
+    slug: lang === "pt" ? key : `${lang}/${meta.slug}`,
     related: meta.related.split(",").map((s) => s.trim()),
     lead: blocks[0],
     blocks: blocks.slice(1, faqAt),
@@ -123,11 +192,13 @@ const arrow = () =>
 
 const page = (p, all) => {
   const url = `${SITE}/${p.slug}`;
-  const bySlug = (slug) => all.find((x) => x.slug === slug);
+  const u = UI[p.lang];
+  const c = chrome[p.lang];
+  const bySlug = (key) => all.find((x) => x.key === key && x.lang === p.lang);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      ...chrome.entities,
+      ...c.entities,
       {
         "@type": ["WebPage", "FAQPage"],
         "@id": `${url}#webpage`,
@@ -135,7 +206,7 @@ const page = (p, all) => {
         name: p.title,
         headline: p.h1,
         description: p.description,
-        inLanguage: "pt-BR",
+        inLanguage: LANGS[p.lang].html,
         dateModified: UPDATED,
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@id": `${SITE}/#software` },
@@ -152,7 +223,7 @@ const page = (p, all) => {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Início", item: `${SITE}/` },
+          { "@type": "ListItem", position: 1, name: u.home, item: `${SITE}${homePath(p.lang)}` },
           { "@type": "ListItem", position: 2, name: p.nav, item: url },
         ],
       },
@@ -160,7 +231,7 @@ const page = (p, all) => {
   };
 
   return `<!doctype html>
-<!-- Gerado por tools/build.mjs a partir de content/${p.slug}.md. Não edite este arquivo. -->
+<!-- Gerado por tools/build.mjs a partir de content/${p.lang === "pt" ? "" : `${p.lang}/`}${p.key}.md. Não edite este arquivo. -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -185,14 +256,14 @@ const page = (p, all) => {
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Snapp Checkout: checkout e link de pagamento para vender no mundo inteiro">
+<meta property="og:image:alt" content="${esc(u.ogAlt)}">
 <meta property="article:modified_time" content="${UPDATED}">
 <meta property="article:publisher" content="${SITE}/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.title)}">
 <meta name="twitter:description" content="${esc(p.description)}">
 <meta name="twitter:image" content="${OG}">
-<meta name="twitter:image:alt" content="Snapp Checkout: checkout e link de pagamento para vender no mundo inteiro">
+<meta name="twitter:image:alt" content="${esc(u.ogAlt)}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -206,42 +277,42 @@ const page = (p, all) => {
 <script src="/v4/v3.js" defer></script>
 </head>
 <body>
-${chrome.header}
+${c.header}
 
 <main id="conteudo">
   <article>
   <header class="read head">
-    <nav aria-label="Você está aqui"><ol class="crumb"><li><a href="/">Início</a></li><li aria-current="page">${esc(p.nav)}</li></ol></nav>
+    <nav aria-label="${u.here}"><ol class="crumb"><li><a href="/">${u.home}</a></li><li aria-current="page">${esc(p.nav)}</li></ol></nav>
     <h1>${inline(p.h1)}</h1>
     <p class="lead">${inline(p.lead)}</p>
     <div class="cta-row">
-      <a class="cta-btn cta-btn--yellow" href="${REGISTER}">Criar minha conta${arrow()}</a>
-      <a class="cta-btn cta-btn--ghost" href="/precos">Ver preços${arrow()}</a>
+      <a class="cta-btn cta-btn--yellow" href="${REGISTER}">${u.signup}${arrow()}</a>
+      <a class="cta-btn cta-btn--ghost" href="/precos">${u.pricing}${arrow()}</a>
     </div>
   </header>
 
   <div class="read prose">
 ${p.blocks.map(block).join("\n")}
-<section aria-labelledby="perguntas-frequentes">
-<h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+<section aria-labelledby="${anchor(u.faq)}">
+<h2 id="${anchor(u.faq)}">${u.faq}</h2>
 ${p.faq.map(({ q, a }) => `<details><summary>${inline(q)}<i></i></summary>${a.map(block).join("")}</details>`).join("\n")}
 </section>
   </div>
   </article>
 
-  <nav class="more" aria-labelledby="veja-tambem">
+  <nav class="more" aria-labelledby="${anchor(u.more)}">
     <div class="wide">
-      <h2 id="veja-tambem">Veja também</h2>
+      <h2 id="${anchor(u.more)}">${u.more}</h2>
       <ul class="cards">
 ${p.related.map((slug) => `        <li><a href="/${slug}"><b>${esc(bySlug(slug).nav)}</b><span>${esc(bySlug(slug).card)}</span></a></li>`).join("\n")}
       </ul>
     </div>
   </nav>
 
-${chrome.cta}
+${c.cta}
 </main>
 
-${chrome.footer}
+${c.footer}
 </body>
 </html>
 `;
@@ -369,7 +440,7 @@ const docPage = (d) => {
 <script src="/docs.js" defer></script>
 </head>
 <body>
-${chrome.header}
+${chrome.pt.header}
 
 <main id="conteudo" class="doc">
   <div class="doc__head">
@@ -403,7 +474,7 @@ ${d.faq.map(({ q, a }) => `<details><summary>${inline(q)}<i></i></summary>${a.ma
 </main>
 <script type="application/json" id="ai-doc">${aiJson}</script>
 
-${chrome.footer}
+${chrome.pt.footer}
 </body>
 </html>
 `;
@@ -411,19 +482,41 @@ ${chrome.footer}
 
 /* ---------- Markdown para IAs, sitemap e llms ---------- */
 const absolute = (md) => md.replace(/\]\(\//g, `](${SITE}/`);
-const mirror = (p) => `# ${p.h1}\n\n> ${p.description}\n\nPágina: ${SITE}/${p.slug}\n\n${absolute(p.markdown)}\n`;
+const mirror = (p) => `# ${p.h1}\n\n> ${p.description}\n\n${UI[p.lang].page}: ${SITE}/${p.slug}\n\n${absolute(localizeMd(p.markdown, p.lang))}\n`;
 
-const sitemap = (all, docs) => `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", ...all.map((p) => p.slug), ...docs.map((d) => d.slug)].map((slug) => `  <url><loc>${SITE}/${slug}</loc><lastmod>${UPDATED}</lastmod></url>`).join("\n")}
+// Cada URL traduzida leva as versões nos outros idiomas (xhtml:link), além do hreflang no <head>.
+const sitemap = (keys, docs) => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${[
+  ...keys.flatMap((path) =>
+    Object.keys(LANGS).map((lang) => {
+      const alts = ROUTES[path];
+      const links = [...Object.keys(LANGS).map((l) => [LANGS[l].html, alts[l]]), ["x-default", alts.en]]
+        .map(([l, href]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${href}"/>`)
+        .join("");
+      return `  <url><loc>${SITE}${alts[lang]}</loc><lastmod>${UPDATED}</lastmod>${links}</url>`;
+    })
+  ),
+  ...docs.map((d) => `  <url><loc>${SITE}/${d.slug}</loc><lastmod>${UPDATED}</lastmod></url>`),
+].join("\n")}
 </urlset>
 `;
 
-const llms = (all, docs) => `${read("content/_llms.md").trim()}
+const llms = (all, docs, translated) => `${read("content/_llms.md").trim()}
 
 ## Páginas
 
 ${all.map((p) => `- [${p.nav}](${SITE}/${p.slug}.md): ${p.card}`).join("\n")}
+
+## English
+
+- [Home](${SITE}/en): Snapp Checkout overview in English
+${translated.en.map((p) => `- [${p.nav}](${SITE}/${p.slug}.md): ${p.card}`).join("\n")}
+
+## Español
+
+- [Inicio](${SITE}/es): Snapp Checkout en español
+${translated.es.map((p) => `- [${p.nav}](${SITE}/${p.slug}.md): ${p.card}`).join("\n")}
 
 ## Documentação técnica
 
@@ -461,7 +554,7 @@ const llmsFull = (all, docs) =>
 const check = (all, docs) => {
   const errors = [];
   const fail = (where, what) => errors.push(`${where}: ${what}`);
-  const slugs = new Set([...all, ...docs].map((p) => p.slug));
+  const slugs = new Set([...all.map((p) => p.key), ...docs.map((d) => d.slug)]);
   const seen = new Map();
 
   for (const d of docs) {
@@ -481,8 +574,8 @@ const check = (all, docs) => {
     if (p.title.length > 62) fail(p.slug, `title com ${p.title.length} caracteres (máx. 62)`);
     if (p.description.length < 110 || p.description.length > 160) fail(p.slug, `description com ${p.description.length} caracteres (110 a 160)`);
     for (const field of ["title", "description", "h1"]) {
-      if (seen.has(p[field])) fail(p.slug, `${field} repetido de ${seen.get(p[field])}`);
-      seen.set(p[field], p.slug);
+      if (seen.has(`${p.lang}|${p[field]}`)) fail(p.slug, `${field} repetido de ${seen.get(`${p.lang}|${p[field]}`)}`);
+      seen.set(`${p.lang}|${p[field]}`, p.slug);
     }
     if (p.faq.length < 3) fail(p.slug, "menos de 3 perguntas frequentes");
     if (p.faq.some((f) => !f.a.length)) fail(p.slug, "pergunta sem resposta");
@@ -490,6 +583,7 @@ const check = (all, docs) => {
     if (/[—–]/.test(p.title + p.h1 + p.markdown.match(/^#+ .*$/gm).join(""))) fail(p.slug, "travessão em título");
     if (COMPETITORS.test(p.markdown + p.title + p.description)) fail(p.slug, "cita concorrente");
     for (const slug of p.related) if (!slugs.has(slug)) fail(p.slug, `related aponta para página inexistente: ${slug}`);
+    if (p.lang !== "pt" && !/^[a-z0-9-]+$/.test(p.slug.split("/")[1] ?? "")) fail(p.slug, "falta slug: no front matter da tradução");
     for (const [, href] of p.markdown.matchAll(/\]\((\/[^)#]*)/g)) {
       if (!slugs.has(href.slice(1)) && !STATIC_PATHS.includes(href)) fail(p.slug, `link interno quebrado: ${href}`);
     }
@@ -509,7 +603,7 @@ const check = (all, docs) => {
   if (declared.join("|") !== visible.join("|")) fail("home", "FAQ do JSON-LD diferente do FAQ visível");
   if (/aggregateRating|"review"/.test(ld?.[1] ?? "")) fail("home", "avaliação nos dados estruturados sem estar visível na página");
   if (COMPETITORS.test(home.replace(/<style[\s\S]*?<\/style>/g, ""))) fail("home", "cita concorrente");
-  for (const { slug } of all) if (!home.includes(`href="/${slug}"`)) fail("home", `sem link para /${slug}`);
+  for (const { slug } of all.filter((p) => p.lang === "pt")) if (!home.includes(`href="/${slug}"`)) fail("home", `sem link para /${slug}`);
 
   if (errors.length) {
     console.error(errors.map((e) => `✗ ${e}`).join("\n"));
@@ -519,23 +613,73 @@ const check = (all, docs) => {
 
 /* ---------- Execução ---------- */
 const ORDER = ["link-de-pagamento", "checkout-para-infoprodutos", "checkout-stripe", "checkout-paypal", "vender-no-exterior", "upsell-e-order-bump", "area-de-membros", "precos"];
+const sortPages = (list) => list.sort((a, b) => (ORDER.indexOf(a.key) + 1 || 99) - (ORDER.indexOf(b.key) + 1 || 99));
 const files = readdirSync(join(ROOT, "content")).filter((f) => f.endsWith(".md") && !f.startsWith("_"));
-const pages = files.map(parse).sort((a, b) => (ORDER.indexOf(a.slug) + 1 || 99) - (ORDER.indexOf(b.slug) + 1 || 99));
+const pages = sortPages(files.map((f) => parse(f)));
+const translated = Object.fromEntries(OTHER.map((lang) => [lang, sortPages(files.map((f) => parse(f, lang)))]));
+for (const p of pages) ROUTES[`/${p.key}`] = { pt: `/${p.key}`, ...Object.fromEntries(OTHER.map((l) => [l, `/${translated[l].find((x) => x.key === p.key).slug}`])) };
+const alts = (p) => ROUTES[`/${p.key}`];
+const h2s = (p) => p.blocks.filter((b) => b.startsWith("## ")).map((b) => anchor(b.slice(3)));
+for (const p of pages)
+  ANCHORS[`/${p.key}`] = Object.fromEntries(OTHER.map((l) => {
+    const t = h2s(translated[l].find((x) => x.key === p.key));
+    if (t.length !== h2s(p).length) throw new Error(`content/${l}/${p.key}.md: ${t.length} títulos ## e o PT tem ${h2s(p).length}`);
+    return [l, Object.fromEntries(h2s(p).map((id, i) => [id, t[i]]))];
+  }));
 
 const docs = readdirSync(join(ROOT, "content/docs")).filter((f) => f.endsWith(".md")).map(parseDoc);
 
-check(pages, docs);
-for (const p of pages) {
-  write(`${p.slug}/index.html`, page(p, pages));
+check([...pages, ...Object.values(translated).flat()], docs);
+const STATIC_FILES = STATIC_PATHS.filter((p) => p !== "/").map((p) => `${p.slice(1)}/index.html`);
+for (const file of STATIC_FILES) syncStatic(file);
+
+// Home, suporte e v3.js traduzidos pelo dicionário. Falha antes de gravar se faltar tradução ou se uma tag mudar.
+const out = {};
+for (const lang of OTHER) {
+  const dict = JSON.parse(read(`content/i18n/${lang}.json`));
+  const ctx = context(dict, lang, LANGS[lang].html, localizeUrl(lang));
+  out[lang] = {
+    home: translateHtml(emptySwitch(read("index.html")), ctx),
+    support: translateHtml(emptySwitch(read("support/index.html")), ctx),
+    js: translateJs(read("v4/v3.js"), ctx),
+  };
+  const problems = [
+    ...[...ctx.missing].map((k) => `✗ content/i18n/${lang}.json: falta a tradução de ${JSON.stringify(k)}`),
+    ...[...ctx.broken].map((k) => `✗ content/i18n/${lang}.json: a tradução de ${JSON.stringify(k)} não tem as mesmas tags`),
+  ];
+  if (problems.length) {
+    console.error(problems.join("\n"));
+    process.exit(1);
+  }
+  const unused = Object.keys(dict).filter((k) => !ctx.used.has(k));
+  if (unused.length) console.warn(`! content/i18n/${lang}.json: ${unused.length} tradução(ões) sem uso, pode apagar: ${unused.map((k) => JSON.stringify(k)).join(", ")}`);
+  chrome[lang] = chromeOf(out[lang].home);
+}
+
+for (const p of [...pages, ...Object.values(translated).flat()]) {
+  write(`${p.slug}/index.html`, finalize(page(p, p.lang === "pt" ? pages : translated[p.lang]), p.lang, alts(p)));
   write(`${p.slug}.md`, mirror(p));
 }
 for (const d of docs) {
-  write(`${d.slug}/index.html`, docPage(d));
+  write(`${d.slug}/index.html`, finalize(docPage(d), "pt", { ...ALL_HOMES, pt: `/${d.slug}` }, false));
   write(`${d.slug}.md`, docMirror(d));
 }
-for (const path of STATIC_PATHS.filter((p) => p !== "/")) syncStatic(`${path.slice(1)}/index.html`);
-write("sitemap.xml", sitemap(pages, docs));
-write("llms.txt", llms(pages, docs));
+// support é noindex: tem as versões no seletor, mas sem hreflang. Termos, privacidade e proteção de dados só existem em PT.
+for (const file of STATIC_FILES) {
+  const path = `/${dirname(file)}`;
+  write(file, finalize(read(file), "pt", ROUTES[path] ?? { ...ALL_HOMES, pt: path }, false));
+}
+write("index.html", finalize(read("index.html"), "pt", ALL_HOMES));
+const TRANSLATED_FILES = [];
+for (const lang of OTHER) {
+  const support = `${LANGS[lang].support.slice(1)}/index.html`;
+  write(`${lang}/index.html`, finalize(out[lang].home, lang, ALL_HOMES));
+  write(support, finalize(out[lang].support, lang, ROUTES["/support"], false));
+  write(`v4/v3.${lang}.js`, out[lang].js);
+  TRANSLATED_FILES.push(`${lang}/index.html`, support);
+}
+write("sitemap.xml", sitemap(["/", ...pages.map((p) => `/${p.key}`)], docs));
+write("llms.txt", llms(pages, docs, translated));
 write("llms-full.txt", llmsFull(pages, docs));
 
 // Versão dos CSS/JS locais: ?v=<hash do conteúdo> em todo HTML (home inclusive), para o vercel.json cachear esses
@@ -545,6 +689,6 @@ const version = (path) => {
   if (!hashes.has(path)) hashes.set(path, createHash("sha256").update(readFileSync(join(ROOT, path))).digest("hex").slice(0, 10));
   return hashes.get(path);
 };
-for (const file of ["index.html", ...[...pages, ...docs].map((p) => `${p.slug}/index.html`), ...STATIC_PATHS.filter((p) => p !== "/").map((p) => `${p.slice(1)}/index.html`)])
+for (const file of ["index.html", ...[...pages, ...Object.values(translated).flat(), ...docs].map((p) => `${p.slug}/index.html`), ...STATIC_FILES, ...TRANSLATED_FILES])
   write(file, read(file).replace(/((?:href|src)=")(\/[\w/.-]+\.(?:css|js))(?:\?v=\w+)?"/g, (_, attr, path) => `${attr}${path}?v=${version(path.slice(1))}"`));
-console.log(`✓ ${pages.length} páginas, ${docs.length} referência(s), sitemap.xml, llms.txt e llms-full.txt (${UPDATED})`);
+console.log(`✓ ${pages.length} páginas × ${Object.keys(LANGS).length} idiomas, ${docs.length} referência(s), home e suporte em ${OTHER.join("/")}, sitemap.xml, llms.txt e llms-full.txt (${UPDATED})`);

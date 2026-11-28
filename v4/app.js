@@ -50,6 +50,9 @@
     }));
   }
 
+  let globeLive = false;
+  ["pointerdown", "pointermove", "touchstart", "wheel", "scroll", "keydown"].forEach(ev =>
+    addEventListener(ev, () => { globeLive = true; }, { once: true, passive: true }));
   function globe(canvas, opts) {
     if (!canvas || !window.d3) return;
     const ctx = canvas.getContext("2d");
@@ -111,7 +114,7 @@
     let lastArc = 0;
     loadWorld().then(j => { world = j; });
 
-    let lon = opts.lon || -30, mx = 0, tmx = 0, visible = true, sx = 0, tsx = 0, tilt = 0, targetTilt = 0, dragOffset = 0;
+    let lon = opts.lon || -30, mx = 0, tmx = 0, visible = false, sx = 0, tsx = 0, tilt = 0, targetTilt = 0, dragOffset = 0;
     const lat = opts.lat || -22;
     // seção presa (sticky) por PIN px de scroll: nesse trecho o scroll gira o globo ~155° (da Ásia às Américas) antes da página seguir
     const sec = opts.scroll && !reduced && canvas.closest(".world"), pin = sec && sec.parentElement;
@@ -127,7 +130,8 @@
     function pinSize() {
       PIN = innerHeight * 0.9;
       const h = sec.offsetHeight;
-      stickyTop = Math.min(0, innerHeight - h);
+      // trava com o título a 24px do topo; em tela baixa o pé do globo (que já some em fade) fica de fora
+      stickyTop = 24;
       globeEntry = innerHeight - canvas.parentElement.offsetTop;
       pin.style.height = h + PIN + "px";
       sec.style.top = stickyTop + "px";
@@ -195,9 +199,13 @@
     if (opts.mouse) addEventListener("pointermove", e => { tmx = (e.clientX / innerWidth - 0.5); });
     new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(canvas);
 
+    // Até a primeira interação o globo fica parado: desenha um quadro só quando o tamanho ou o mapa muda. Girar desde o
+    // carregamento ocupa a thread principal em celular lento (TBT e Speed Index do PageSpeed).
+    let shown = "";
     function frame() {
       requestAnimationFrame(frame);
       if (!visible || !W) return;
+      if (!globeLive) { const k = W + "x" + H + !!world; if (k === shown) return; shown = k; }
       mx += (tmx - mx) * 0.04; sx += (tsx - sx) * 0.08;
       tilt += (targetTilt - tilt) * 0.08;
       if (!reduced && !dragging) {

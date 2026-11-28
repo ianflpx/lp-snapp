@@ -337,6 +337,22 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .footer__col a:hover::before, .v3x .footer__col a:focus-visible::before {width: 1.2em; opacity: 1;}
 .v3x .footer__bottom {flex-direction: column; align-items: flex-start; margin-top: var(--s6); padding-top: var(--s6); border-top: 1px solid var(--line-strong); color: var(--muted);}
 .v3x .footer__bottom .t-mono {line-height: 1.5;}
+/* seletor de idioma: <details> preenchido pelo tools/build.mjs; a lista abre para cima */
+.v3x .lang {position: relative;}
+.v3x .lang summary {display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; padding: 0 var(--s4); border-radius: var(--r-sm);
+  box-shadow: inset 0 0 0 1px var(--line-strong); font: 400 var(--fs-nav) / 1 var(--font); color: var(--ink); cursor: pointer; list-style: none;
+  transition: background-color 0.15s var(--ease);}
+.v3x .lang summary::-webkit-details-marker {display: none;}
+.v3x .lang summary:hover {background: rgba(255, 255, 255, 0.08);}
+.v3x .lang summary .ico {transition: transform 0.2s var(--ease);}
+.v3x .lang[open] summary .ico {transform: rotate(180deg);}
+.v3x .lang img {flex: none; width: 20px; height: 14px; border-radius: 2px;}
+.v3x .lang nav {position: absolute; bottom: calc(100% + var(--s2)); left: 0; z-index: 2; display: grid; min-width: 100%; padding: var(--s2);
+  background: var(--surface-hi); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line-strong);}
+.v3x .lang a {display: flex; align-items: center; gap: var(--s3); min-height: 44px; padding: 0 var(--s4); border-radius: var(--r-sm); white-space: nowrap;
+  font: 400 var(--fs-nav) / 1 var(--font); color: var(--muted); transition: color 0.15s var(--ease), background-color 0.15s var(--ease);}
+.v3x .lang a:hover {color: var(--ink); background: rgba(255, 255, 255, 0.08);}
+.v3x .lang a[aria-current] {color: var(--ink);}
 @media (min-width: 800px) {
 .v3x .footer__top img {width: calc(117 * var(--u)); height: calc(27.7 * var(--u));}
 .v3x .footer__social {font-size: var(--ico);}
@@ -344,6 +360,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .footer__col ul {gap: var(--s2);}
 .v3x .footer__col a, .v3x .footer__legal a {padding-block: 0;}
 .v3x .footer__bottom {flex-direction: row; align-items: center;}
+.v3x .lang nav {left: auto; right: 0;}
 }
 .js-motion .v3x [data-reveal] {opacity: 0; transform: translateY(var(--s6)); filter: blur(6px);
   transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out), filter 0.7s var(--ease-out);
@@ -690,7 +707,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .chatwin__snapp img {width: 0.95em; height: 1.05em;}
 .v3x .chatwin__snapp::after {content: ""; position: absolute; right: -0.25em; top: -0.25em; width: 0.6em; height: 0.6em;
   border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 2px var(--cw-field);}
-.v3x .ia .chatwin {flex: 1.3 1 22em; min-width: 0; height: 42em; margin-bottom: 0; font-size: 1.05em;}
+.v3x .ia .chatwin {flex: 1.3 1 22em; min-width: 0; height: 42em; margin-bottom: var(--s5); font-size: 1.05em;}
 .v3x .ia .chat-tool code {font-size: 0.98em;}
 .v3x .ia .chat-card__h {font-size: 0.9em;}
 .v3x .ia .chat-card dt {font-size: 0.9em;}
@@ -706,7 +723,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x #ia .banner__media {overflow: visible; height: max(calc(450 * var(--u)), 420px);}
 .v3x .ia {display: block; height: 100%; padding: 0; font-size: max(12px, 1.39cqw);}
 .v3x .ia__chips {position: absolute; left: var(--s5); bottom: calc(56 * var(--u)); z-index: 2; margin: 0; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none;}
-.v3x .ia .chatwin {position: absolute; left: 44cqw; right: 0; top: calc(-68 * var(--u)); bottom: 0; width: auto; height: auto; margin: 0; font-size: 1em;}
+.v3x .ia .chatwin {position: absolute; left: 44cqw; right: var(--s5); top: calc(-68 * var(--u)); bottom: var(--s5); width: auto; height: auto; margin: 0; font-size: 1em;}
 }
 .v3x .banner__media:has(> .email) {aspect-ratio: 1.12; max-height: 430px;}
 @media (min-width: 800px) {
@@ -811,7 +828,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .is-win .ab__tag {background: var(--yellow); color: #0a0a0b;}
 .v3x .is-win .ab__m b[data-ab] {color: var(--yellow);}
 .v3x .is-win .ab__m i::after {background: var(--yellow);}
-.v3x .ab__phone {flex: 1; min-height: 0; margin-inline: 0.5em; padding: 0.45em 0.45em 0;
+.v3x .ab__phone {flex: 1; min-height: 0; margin-inline: 0.2em; padding: 0.45em 0.45em 0;
   border-radius: 1.7em 1.7em 0 0; background: #0a0a0b; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);}
 .v3x .ab__scr {display: flex; flex-direction: column; gap: 0.45em; height: 100%; padding: 0.6em 0.75em; font-size: 0.85em;
   border-radius: 1.3em 1.3em 0 0; background: #fff; overflow: hidden;}
@@ -882,7 +899,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .ab__box { flex: none; width: 0.85em; height: 0.85em; border-radius: 0.2em; box-shadow: inset 0 0 0 1.5px #9a9aa0; }
 @media (min-width: 800px) {
 .v3x .ab {padding: 1em max(var(--s5), calc(50% - 14em)) 0; font-size: max(11.5px, 3.1cqw);}
-.v3x .ab__phone {margin-inline: 1em;}
+.v3x .ab__phone {margin-inline: 0.5em;}
 }
 .v3x .ab__ver + .ab__ver {--ab-col: 1;}
 .js-motion .v3x .banner.is-in .ab__phone {animation: ab-up 0.7s var(--ease-out) calc(0.3s + var(--ab-col, 0) * 0.18s) both;}

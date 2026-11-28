@@ -14,7 +14,9 @@
 <meta name="darkreader-lock">
 <link rel="canonical" href="https://www.snappcheckout.com/">
 <link rel="alternate" hreflang="pt-BR" href="https://www.snappcheckout.com/">
-<link rel="alternate" hreflang="x-default" href="https://www.snappcheckout.com/">
+<link rel="alternate" hreflang="en" href="https://www.snappcheckout.com/en">
+<link rel="alternate" hreflang="es" href="https://www.snappcheckout.com/es">
+<link rel="alternate" hreflang="x-default" href="https://www.snappcheckout.com/en">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Snapp Checkout">
 <meta property="og:url" content="https://www.snappcheckout.com/">
@@ -438,7 +440,7 @@ html.lenis:where(:not(.v3x *)),html.lenis body:where(:not(.v3x *)){height:auto}
 .hero .wrap:where(:not(.v3x *)),.hero .bg:where(:not(.v3x *)){will-change:transform,opacity}
 
 </style>
-<link rel="stylesheet" href="/v4/v3.css?v=dbb99aed66">
+<link rel="stylesheet" href="/v4/v3.css?v=ed90b42a70">
 <style>
 /* ── ajustes da v4 (os blocos .v3x vêm de /v4/v3.css, gerado da v3) ── */
 html{scroll-padding-top:96px}
@@ -1656,6 +1658,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
   <div class="footer__bottom">
     <p class="t-fine">Feito para quem vende para o mundo.</p>
     <p class="t-mono">© 2026 Snapp Checkout. Todos os direitos reservados.</p>
+    <details class="lang"><summary aria-label="Idioma: Português"><img src="/images/flags/br.svg" width="20" height="14" alt="">Português<svg class="ico"><use href="#i-chevron-down"/></svg></summary><nav aria-label="Idioma"><a href="/" hreflang="pt-BR" lang="pt-BR" aria-current="page"><img src="/images/flags/br.svg" width="20" height="14" alt="">Português</a><a href="/en" hreflang="en" lang="en"><img src="/images/flags/us.svg" width="20" height="14" alt="">English</a><a href="/es" hreflang="es" lang="es"><img src="/images/flags/es.svg" width="20" height="14" alt="">Español</a></nav></details>
   </div>
 </footer>
 </div>
@@ -1721,9 +1724,9 @@ wordEls.forEach(el=>{
   });
   el._w=[...el.querySelectorAll(".wd")];
 });
-function paintWords(){
-  wordEls.forEach(el=>{
-    const r=el.getBoundingClientRect();
+function paintWords(rs){
+  wordEls.forEach((el,j)=>{
+    const r=rs[j];
     if(r.bottom<-200||r.top>innerHeight+200)return;
     const p=Math.min(1,Math.max(0,(innerHeight*.95-r.top)/(innerHeight*.4)));
     const n=el._w.length,head=p*(n+3);
@@ -1733,8 +1736,8 @@ function paintWords(){
 
 /* hero sai com profundidade */
 const hero=document.querySelector(".hero"),heroWrap=hero.querySelector(".wrap"),heroBg=hero.querySelector(".bg");
-function paintHero(y){
-  const p=Math.min(1,Math.max(0,y/hero.offsetHeight));
+function paintHero(y,hh){
+  const p=Math.min(1,Math.max(0,y/hh));
   if(p>=1&&heroWrap._done)return;heroWrap._done=p>=1;
   heroWrap.style.transform=`translate3d(0,${(-y*.14).toFixed(1)}px,0) scale(${(1-p*.07).toFixed(4)})`;
   heroWrap.style.opacity=Math.max(0,1-p*1.5).toFixed(3);
@@ -1746,12 +1749,14 @@ const par=[...document.querySelectorAll("[data-parallax]")];
 let ticking=false;
 function onScroll(){
   ticking=false;
-  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  // todas as leituras de layout antes de qualquer escrita: intercalar força um layout a cada leitura
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight,wide=innerWidth>1000;
+  const hh=hero.offsetHeight,wr=reduced?[]:wordEls.map(el=>el.getBoundingClientRect()),pr=wide&&!reduced?par.map(el=>el.getBoundingClientRect()):[];
   progress.style.transform=`scaleX(${h?y/h:0})`;
   if(reduced)return;
-  paintWords();paintHero(y);
-  if(innerWidth<=1000){par.forEach(el=>{el.style.translate=""});return}
-  par.forEach(el=>{const r=el.getBoundingClientRect();const c=r.top+r.height/2-innerHeight/2;el.style.translate=`0 ${(-c*+el.dataset.parallax).toFixed(1)}px`});
+  paintWords(wr);paintHero(y,hh);
+  if(!wide){par.forEach(el=>{el.style.translate=""});return}
+  par.forEach((el,j)=>{const r=pr[j];const c=r.top+r.height/2-innerHeight/2;el.style.translate=`0 ${(-c*+el.dataset.parallax).toFixed(1)}px`});
 }
 addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 requestAnimationFrame(onScroll); // no frame, e não aqui: ler o layout no meio do parse força um layout extra
@@ -1773,7 +1778,7 @@ ds.forEach(d=>d.addEventListener("toggle",()=>{if(d.open)ds.forEach(o=>{if(o!==d
 })();
 </script>
 <script src="/v4/vendor/d3-geo.min.js?v=2f2b57b848"></script>
-<script src="/v4/app.js?v=8398846926"></script>
+<script src="/v4/app.js?v=9f4cb30127"></script>
 <script>
 /* hero: troca os pares de formas de pagamento nos tiles (roleta) */
 (()=>{const pay=document.querySelector('.hero h1 .pay');if(!pay||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1793,6 +1798,6 @@ const step=()=>{if(document.hidden)return;i=(i+1)%seq.length;
   seq[i].forEach((k,j)=>{if(k!==want[j])setTimeout(()=>swap(j,k),j*140)})};
 setTimeout(()=>{step();setInterval(step,2400)},1500)})();
 </script>
-<script src="/v4/v3.js?v=9b1b0c2281"></script>
+<script src="/v4/v3.js?v=21e8c473ae"></script>
 </body>
 </html>

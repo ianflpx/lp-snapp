@@ -125,10 +125,9 @@
       if (banner) banner.classList.add("is-play");
     });
     // quem já passou do ponto (âncora, recarregar no meio da página) aparece direto
+    // mede todos antes de mostrar: medir e mudar classe intercalados força um layout por item
     addEventListener("load", function () {
-      items.forEach(function (el) {
-        if (el.getBoundingClientRect().top < innerHeight * 0.72) show(el);
-      });
+      items.filter(function (el) { return el.getBoundingClientRect().top < innerHeight * 0.72; }).forEach(function (el) { show(el); });
     });
   })();
 

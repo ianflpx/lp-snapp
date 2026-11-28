@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" class="fonts-loading" data-preserve-page-meta>
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,22 +14,12 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="stylesheet" href="/style.css?v=7765d536f9" />
-    <link rel="stylesheet" href="/support/support.css?v=c921c6e4eb" />
-    <script>
-      (function () {
-        var root = document.documentElement;
-        var reveal = function () { root.classList.remove('fonts-loading'); };
-        if (!document.fonts || !document.fonts.load) return reveal();
-        Promise.all([document.fonts.load('400 1em Inter'), document.fonts.load('700 1em Inter')]).then(reveal, reveal);
-        setTimeout(reveal, 1800);
-      })();
-    </script>
+    <link rel="stylesheet" href="/pages.css?v=cb1bda3e29" />
+    <link rel="stylesheet" href="/support/support.css?v=e9c9b1dff0" />
     <script src="/attribution.js?v=032c499842" defer></script>
     <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/v4/v3.css?v=dbb99aed66" />
-    <script src="/v4/v3.js?v=9b1b0c2281" defer></script>
+    <link rel="stylesheet" href="/v4/v3.css?v=ed90b42a70" />
+    <script src="/v4/v3.js?v=21e8c473ae" defer></script>
   </head>
 
   <body>
@@ -100,72 +90,30 @@
 <!-- /chrome:header -->
 
     <main id="conteudo">
-      <section class="support-hero">
-        <div class="container support-hero__inner">
-          <p class="support-eyebrow" data-i18n="support_eyebrow">SUPORTE SNAPP</p>
-          <h1 data-i18n="support_title">Como podemos ajudar?</h1>
-          <p data-i18n="support_intro">Fale com a equipe da Snapp para receber ajuda com sua conta, checkout, pagamentos ou conexão com o ChatGPT.</p>
-        </div>
-      </section>
+      <header class="read head">
+        <nav aria-label="Você está aqui"><ol class="crumb"><li><a href="/">Início</a></li><li aria-current="page">Suporte</li></ol></nav>
+        <h1>Como podemos ajudar?</h1>
+        <p class="lead">Fale com a equipe da Snapp para receber ajuda com sua conta, checkout, pagamentos ou conexão com o ChatGPT.</p>
+      </header>
 
-      <section class="support-channels" aria-labelledby="support-channels-title">
-        <div class="container">
-          <h2 id="support-channels-title" class="support-section-title" data-i18n="support_channels_title">Fale com a gente</h2>
-          <div class="support-channels__grid">
-            <article class="support-channel">
-              <div class="support-channel__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20.5 11.5a8.4 8.4 0 0 1-9.9 8.25L4 21l1.28-6.2A8.4 8.4 0 1 1 20.5 11.5Z"></path>
-                  <path d="M8.3 7.9c.22-.53.46-.55.8-.56h.4c.13 0 .32.05.39.31l.62 1.7c.07.2.04.37-.05.52l-.31.47c-.1.15-.2.3-.09.55.1.24.46.76.98 1.23.67.62 1.23.81 1.46.91.22.1.36.08.5-.08l.63-.73c.16-.18.32-.15.53-.08l1.6.75c.25.12.42.18.48.29.06.12.06.68-.16 1.32-.22.63-1.26 1.2-1.73 1.27-.4.06-.9.09-1.45-.09-.34-.11-.77-.25-1.32-.49-2.3-1-3.8-3.4-3.91-3.56-.11-.16-.94-1.25-.94-2.38 0-1.12.59-1.68.8-1.91Z"></path>
-                </svg>
-              </div>
-              <h3>WhatsApp</h3>
-              <p data-i18n="support_whatsapp_copy">Envie uma mensagem para conversar com nosso time de suporte.</p>
-              <a class="support-channel__action" href="https://wa.me/554896320504?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20a%20Snapp%20Checkout." target="_blank" rel="noopener noreferrer" data-i18n="support_whatsapp_action">Abrir WhatsApp</a>
-            </article>
+      <div class="read prose">
+        <h2 id="fale-com-a-gente">Fale com a gente</h2>
+        <ul class="cards">
+          <li><a href="https://wa.me/554896320504?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20a%20Snapp%20Checkout." target="_blank" rel="noopener noreferrer"><b>WhatsApp</b><span>Envie uma mensagem para conversar com nosso time de suporte.</span></a></li>
+          <li><a href="mailto:snappcheckout@gmail.com"><b>E-mail</b><span>snappcheckout@gmail.com</span></a></li>
+        </ul>
 
-            <article class="support-channel">
-              <div class="support-channel__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                  <path d="m3 7 9 6 9-6"></path>
-                </svg>
-              </div>
-              <h3>E-mail</h3>
-              <p>snappcheckout@gmail.com</p>
-              <a class="support-channel__action" href="mailto:snappcheckout@gmail.com" data-i18n="support_email_action">Enviar e-mail</a>
-            </article>
-          </div>
-        </div>
-      </section>
+        <h2 id="em-que-podemos-ajudar">Em que podemos ajudar</h2>
+        <ul>
+          <li>Acesso à conta, cadastro e configurações</li>
+          <li>Ofertas, checkout, vendas e assinaturas</li>
+          <li>Integrações com gateways e ferramentas conectadas</li>
+          <li>Conexão da sua conta Snapp ao ChatGPT via MCP</li>
+        </ul>
 
-      <section class="support-topics" aria-labelledby="support-topics-title">
-        <div class="container support-topics__inner">
-          <div>
-            <p class="support-eyebrow" data-i18n="support_topics_eyebrow">ATENDIMENTO</p>
-            <h2 id="support-topics-title" class="support-section-title" data-i18n="support_topics_title">Em que podemos ajudar</h2>
-          </div>
-          <ul class="support-topics__list">
-            <li data-i18n="support_topic_account">Acesso à conta, cadastro e configurações</li>
-            <li data-i18n="support_topic_checkout">Ofertas, checkout, vendas e assinaturas</li>
-            <li data-i18n="support_topic_gateway">Integrações com gateways e ferramentas conectadas</li>
-            <li data-i18n="support_topic_mcp">Conexão da sua conta Snapp ao ChatGPT via MCP</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="support-security">
-        <div class="container support-security__inner">
-          <svg class="support-security__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3 5 6v5c0 4.55 2.92 8.65 7 10 4.08-1.35 7-5.45 7-10V6l-7-3Z"></path>
-            <path d="m9.5 12 1.65 1.65L14.8 10"></path>
-          </svg>
-          <div>
-            <h2 data-i18n="support_security_title">Mantenha suas informações seguras</h2>
-            <p data-i18n="support_security_copy">Nunca envie senhas, API keys, códigos de autenticação ou dados completos de cartão por WhatsApp, e-mail ou ChatGPT.</p>
-          </div>
-        </div>
-      </section>
+        <h2 id="mantenha-suas-informacoes-seguras">Mantenha suas informações seguras</h2>
+        <p>Nunca envie senhas, API keys, códigos de autenticação ou dados completos de cartão por WhatsApp, e-mail ou ChatGPT.</p>
+      </div>
     </main>
 
 <!-- chrome:footer -->
@@ -222,11 +170,11 @@
   <div class="footer__bottom">
     <p class="t-fine">Feito para quem vende para o mundo.</p>
     <p class="t-mono">© 2026 Snapp Checkout. Todos os direitos reservados.</p>
+    <details class="lang"><summary aria-label="Idioma: Português"><img src="/images/flags/br.svg" width="20" height="14" alt="">Português<svg class="ico"><use href="#i-chevron-down"/></svg></summary><nav aria-label="Idioma"><a href="/support" hreflang="pt-BR" lang="pt-BR" aria-current="page"><img src="/images/flags/br.svg" width="20" height="14" alt="">Português</a><a href="/en/support" hreflang="en" lang="en"><img src="/images/flags/us.svg" width="20" height="14" alt="">English</a><a href="/es/soporte" hreflang="es" lang="es"><img src="/images/flags/es.svg" width="20" height="14" alt="">Español</a></nav></details>
   </div>
 </footer>
 </div>
 <!-- /chrome:footer -->
 
-    <script src="/i18n.js?v=bacf5bdfc6"></script>
   </body>
 </html>
