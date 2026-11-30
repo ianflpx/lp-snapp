@@ -16,7 +16,7 @@ Fatos principais:
 - **Idioma do site**: português do Brasil.
 
 Contato: snappcheckout@gmail.com · Site: https://www.snappcheckout.com/ · Painel: https://admin.snappcheckout.com/login
-Atualizado em 2026-11-28.
+Atualizado em 2026-11-30.
 
 ---
 
@@ -875,7 +875,7 @@ Gere uma compra teste na oferta. O link percorre o checkout completo com as auto
 
 Página: https://www.snappcheckout.com/docs/webhooks
 Markdown: https://www.snappcheckout.com/docs/webhooks.md
-Atualizado em 2026-11-28.
+Atualizado em 2026-11-30.
 
 Esta página descreve o contrato completo do webhook do Snapp Checkout: como o envio é feito, quais eventos existem e quando cada um sai, quais gateways disparam cada evento, o significado de cada campo do JSON e como receber os eventos com segurança. Ela vale tanto para quem programa a integração quanto para a IA que vai montá-la.
 

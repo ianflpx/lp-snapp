@@ -463,6 +463,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .chat-tool:last-child {border-bottom: 0;}
 .v3x .chat-tool img {flex: none; width: 0.95em; height: 1.05em;}
 .v3x .chat-tool code {font: 500 0.92em var(--mono); white-space: nowrap;}
+.v3x .chat-tool b {font-weight: 500; white-space: nowrap;}
 .v3x .chat-tool span {min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cw-mute);}
 .v3x .chat-tool .ico {margin-left: auto; color: var(--ok); stroke-width: 2.5; opacity: 0; transition: opacity 0.2s var(--ease);}
 .v3x .chat-tool.is-done .ico {opacity: 1;}
@@ -470,6 +471,10 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .chat-card {border: 1px solid var(--cw-line); border-radius: 0.75em; overflow: hidden; background: rgba(0, 0, 0, 0.18); font-size: 0.92em;}
 .v3x .chat-card__h {display: flex; justify-content: space-between; gap: 1em; padding: 0.7em 0.9em; border-bottom: 1px solid var(--cw-line); color: var(--cw-mute); font: 400 0.8em var(--mono); text-transform: uppercase;}
 .v3x .chat-card__h b {color: var(--ok); font-weight: 500;}
+.v3x .chat-card__big {display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25em 0.6em; padding: 0.75em 0.9em; border-bottom: 1px solid var(--cw-line);}
+.v3x .chat-card__big strong {font-size: 2.6em; font-weight: 600; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;}
+.v3x .chat-card__big span {color: var(--cw-mute);}
+.v3x .chat-card__big em {margin-left: auto; padding: 0.2em 0.65em; border-radius: 99em; background: rgba(62, 207, 122, 0.14); color: var(--ok); font-style: normal; font-weight: 500; white-space: nowrap;}
 .v3x .chat-card dl {display: grid; grid-template-columns: 1fr 1fr; margin: 0;}
 .v3x .chat-card dl > div {padding: 0.6em 0.9em; border-bottom: 1px solid var(--cw-line);}
 .v3x .chat-card dl > div:nth-child(odd) {border-right: 1px solid var(--cw-line);}
@@ -925,6 +930,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .up {--up-x: -45.2em;  
   --up-x0: -22.6em; 
   --up-pan: 1.55s;  
+  --up-t0: 2.3s;    
   --up-y: 11.8em;   
   position: absolute; inset: 0; font-size: 3.8cqw;}
 .v3x .up__row {position: absolute; left: var(--s5); top: 0.9em; display: flex; align-items: flex-start; translate: var(--up-x) 0;}
@@ -1028,7 +1034,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .up {--up-vis: calc(38cqw - var(--s5)); 
     --up-cover: clamp(3em, calc(var(--up-vis) - 18.1em), 11em); 
     --up-y: calc(12.75em + var(--up-cover));
-    --up-x: 0px; --up-x0: 0px;
+    --up-x: 0px; --up-x0: 0px; --up-t0: 0s;
     font-size: max(11px, 1.2007cqw);}
 .v3x .up__row {top: var(--s5);}
 /* as 3 janelas dividem a largura (2 setas de 4.6em entre elas) */
@@ -1039,23 +1045,23 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .up__page--ok {gap: 0.85em; padding-top: 1.6em;}
 .v3x .up__badge {width: 3.2em; height: 3.2em;}
 }
-.js-motion .v3x .banner.is-in .up__cur {animation: up-cur-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;}
-.js-motion .v3x .banner.is-in .up__cur svg {animation: up-click 0.22s var(--ease) 0.75s both;}
-.js-motion .v3x .banner.is-in .up__cur::before {animation: up-ripple 0.35s var(--ease-out) 0.75s forwards;}
-.js-motion .v3x .banner.is-in .up__win--2 .up__yes {animation: up-press 0.3s 0.75s both;}
-.js-motion .v3x .banner.is-in .up__done {animation: up-done 0.35s var(--ease-out) 1s both;}
-.js-motion .v3x .banner.is-in .up__done .ico {animation: up-check 0.35s var(--ease-out) 1.15s both;}
-.js-motion .v3x .banner.is-in .up__link--yes i {animation: up-draw 0.45s var(--ease-out) 1.3s both;}
-.js-motion .v3x .banner.is-in .up__link--yes b {animation: up-rise 0.35s var(--ease-out) 1.4s both;}
-.js-motion .v3x .banner.is-in .up__row {animation: up-pan 0.85s cubic-bezier(0.65, 0, 0.35, 1) var(--up-pan) both;}
-.js-motion .v3x .banner.is-in .up__win--3 {animation: up-enter 0.7s var(--ease-out) 1.6s both;}
-.js-motion .v3x .banner.is-in .up__badge {animation: up-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.9s both;}
-.js-motion .v3x .banner.is-in .up__page--ok .up__offer {animation: up-rise 0.5s var(--ease-out) 2s both;}
-.js-motion .v3x .banner.is-in .up__order {animation: up-rise 0.5s var(--ease-out) 2.1s both;}
+.js-motion .v3x .banner.is-in .up__cur {animation: up-cur-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--up-t0) + 0.2s) both;}
+.js-motion .v3x .banner.is-in .up__cur svg {animation: up-click 0.22s var(--ease) calc(var(--up-t0) + 0.75s) both;}
+.js-motion .v3x .banner.is-in .up__cur::before {animation: up-ripple 0.35s var(--ease-out) calc(var(--up-t0) + 0.75s) forwards;}
+.js-motion .v3x .banner.is-in .up__win--2 .up__yes {animation: up-press 0.3s calc(var(--up-t0) + 0.75s) both;}
+.js-motion .v3x .banner.is-in .up__done {animation: up-done 0.35s var(--ease-out) calc(var(--up-t0) + 1s) both;}
+.js-motion .v3x .banner.is-in .up__done .ico {animation: up-check 0.35s var(--ease-out) calc(var(--up-t0) + 1.15s) both;}
+.js-motion .v3x .banner.is-in .up__link--yes i {animation: up-draw 0.45s var(--ease-out) calc(var(--up-t0) + 1.3s) both;}
+.js-motion .v3x .banner.is-in .up__link--yes b {animation: up-rise 0.35s var(--ease-out) calc(var(--up-t0) + 1.4s) both;}
+.js-motion .v3x .banner.is-in .up__row {animation: up-pan 0.85s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--up-t0) + var(--up-pan)) both;}
+.js-motion .v3x .banner.is-in .up__win--3 {animation: up-enter 0.7s var(--ease-out) calc(var(--up-t0) + 1.6s) both;}
+.js-motion .v3x .banner.is-in .up__badge {animation: up-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--up-t0) + 1.9s) both;}
+.js-motion .v3x .banner.is-in .up__page--ok .up__offer {animation: up-rise 0.5s var(--ease-out) calc(var(--up-t0) + 2s) both;}
+.js-motion .v3x .banner.is-in .up__order {animation: up-rise 0.5s var(--ease-out) calc(var(--up-t0) + 2.1s) both;}
 @keyframes up-rise { from { opacity: 0; translate: 0 0.45em; } }
 @keyframes up-pop { from { opacity: 0; scale: 0.6; } }
 @keyframes up-draw { from { translate: -101% 0; } }
-@keyframes up-pan { from { translate: var(--up-x0) 0; } }
+@keyframes up-pan { from { translate: var(--up-x0) 0; } to { translate: var(--up-x) 0; } }
 @keyframes up-enter { from { opacity: 0; translate: 1.6em 0; } }
 @keyframes up-done { from { translate: 0 101%; } }
 @keyframes up-check { from { stroke-dashoffset: 23; } }
@@ -1069,6 +1075,14 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 @keyframes up-pulse { 50% { opacity: 0.35; } }
 @keyframes up-bump { 40% { scale: 1.12; } }
 @keyframes up-ripple { from { opacity: 1; scale: 0.2; } to { opacity: 0; scale: 1.5; } }
+/* celular: só cabe uma tela por vez, então a história começa no checkout ("Pago" aparece), desliza para a oferta
+   e só depois de --up-t0 o clique acontece; o checkout perde contato e cartão para o "Pago" caber no card */
+@media (max-width: 799px) {
+.v3x .upc__bb, .v3x .upc__main > .upc__h:first-child, .v3x .upc__main > .upc__h:first-child + .upc__f {display: none;}
+.js-motion .v3x .banner.is-in .up__paid {animation: up-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;}
+.js-motion .v3x .banner.is-in .up__row {animation: up-pan0 0.8s cubic-bezier(0.65, 0, 0.35, 1) 1.2s both, up-pan 0.85s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--up-t0) + var(--up-pan)) forwards;}
+}
+@keyframes up-pan0 { from { translate: 0 0; } to { translate: var(--up-x0) 0; } }
 .v3x #por-que .t-title {text-wrap: balance;}
 .v3x #por-que .card__text {text-wrap: pretty;}
 .v3x .preco__vs {display: grid; gap: var(--s4);}

@@ -134,13 +134,16 @@
   /* ── Chat: a janela do Claude, usada no hero e no banner da IA ──
      V3.chat(root) devolve { play(cenario, aoPasso), show(cenario), stop() }.
      cenario = { user: "texto", tools: [["nome_da_ferramenta", "argumento"]], reply: "HTML",
-                 card: { title, status, rows: [["rótulo", "valor"]], link } }   (card e link são opcionais)
+                 card: { title, status, big: ["número", "legenda", "comparação"], rows: [["rótulo", "valor"]], link } }
+     (card, big, link e a comparação são opcionais). Com head: "título", o bloco de ferramentas usa esse título
+     e mostra os nomes como frase, não como código. typeMs (opcional) é o tempo de cada letra digitada.
      play() digita o pedido, envia, marca as ferramentas e mostra a resposta; resolve true ao terminar e
      false se outro play/show/stop entrou no meio. aoPasso recebe "user" | "tools" | "reply" | "card".
      Obedece ao botão de pausa do [data-anim] em volta e, com "reduzir movimento", mostra o estado final. */
   var V3 = (window.V3 = window.V3 || {});
   V3.reduced = reduced;
-  V3.chat = function (root) {
+  V3.chat = function (root, typeMs) {
+    typeMs = typeMs || 72; // 72ms por letra (era 80 na prática)
     var msgs = $("[data-chat-msgs]", root);
     var field = $("[data-chat-field]", root);
     var placeholder = field ? field.textContent : "";
@@ -154,13 +157,14 @@
       var c = sc.card;
       return {
         user: '<p class="chat-user" data-in>' + esc(sc.user) + "</p>",
-        tools: '<div class="chat-tools" data-in><span class="chat-tools__h">' + (sc.tools.length > 1 ? "Tools used" : "Tool used") + "</span>" +
+        tools: '<div class="chat-tools" data-in><span class="chat-tools__h">' + (sc.head || (sc.tools.length > 1 ? "Tools used" : "Tool used")) + "</span>" +
           sc.tools.map(function (t) {
-            return '<div class="chat-tool' + (done ? " is-done" : "") + '"><img src="/v4/images/logo-s-mark.svg" width="14" height="15" alt=""><code>' +
-              esc(t[0]) + "</code><span>" + esc(t[1]) + '</span><svg class="ico"><use href="#i-check"/></svg></div>';
+            return '<div class="chat-tool' + (done ? " is-done" : "") + '"><img src="/v4/images/logo-s-mark.svg" width="14" height="15" alt="">' + (sc.head ? "<b>" : "<code>") +
+              esc(t[0]) + (sc.head ? "</b>" : "</code>") + "<span>" + esc(t[1]) + '</span><svg class="ico"><use href="#i-check"/></svg></div>';
           }).join("") + "</div>",
         reply: '<p class="chat-reply" data-in>' + sc.reply + "</p>",
-        card: !c ? "" : '<div class="chat-card" data-in><div class="chat-card__h"><span>' + esc(c.title) + "</span><b>" + esc(c.status || "") + "</b></div><dl>" +
+        card: !c ? "" : '<div class="chat-card" data-in><div class="chat-card__h"><span>' + esc(c.title) + "</span><b>" + esc(c.status || "") + "</b></div>" +
+          (c.big ? '<div class="chat-card__big"><strong>' + esc(c.big[0]) + "</strong><span>" + esc(c.big[1]) + "</span>" + (c.big[2] ? "<em>" + esc(c.big[2]) + "</em>" : "") + "</div>" : "") + "<dl>" +
           c.rows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>" +
           (c.link ? '<div class="chat-card__link">' + esc(c.link) + "<span>copy</span></div>" : "") + "</div>",
       };
@@ -191,7 +195,7 @@
         msgs.innerHTML = "";
         if (field) {
           field.classList.add("is-typing");
-          for (var i = 1; i <= sc.user.length; i++) { field.textContent = sc.user.slice(0, i); await wait(72, id, 8); } // 72ms por letra (era 80 na prática)
+          for (var i = 1; i <= sc.user.length; i++) { field.textContent = sc.user.slice(0, i); await wait(typeMs, id, 8); }
           await wait(700, id);
           field.textContent = placeholder; field.classList.remove("is-typing");
         }
@@ -326,23 +330,27 @@
   var V3 = window.V3;
   if (!root || !V3 || !V3.chat) return;
 
-  // só ferramentas que existem no conector; o primeiro cenário é o que já está escrito no HTML
+  // cada passo é uma ferramenta que existe no conector (get_dashboard_overview; get_payment_methods + create_offer;
+  // get_offers_ranking + get_offer_analytics), escrita como frase; o primeiro cenário é o que já está no HTML
   var S = [
     { user: "How many sales did I make today?",
-      tools: [["get_dashboard_overview", "today"]],
+      head: "Checking Snapp",
+      tools: [["Read your sales", "today"]],
       reply: "Today you had <b>38 approved sales</b>, totaling <b>$1,246</b>.",
-      card: { title: "Today's sales", rows: [["Sales", "38"], ["Revenue", "$1,246"], ["Average order", "$32.79"]] } },
+      card: { title: "Today's sales", big: ["38", "approved sales", "+12% vs. yesterday"], rows: [["Revenue", "$1,246"], ["Average order", "$32.79"]] } },
     { user: "Create an offer for the Digital Planner at $27.",
-      tools: [["get_payment_methods", "connected account"], ["create_offer", "Digital Planner · $27"]],
+      head: "Using Snapp",
+      tools: [["Checked your payment methods", "connected account"], ["Created the offer", "Digital Planner · $27"]],
       reply: "Offer created. The link is ready to share.",
       card: { title: "Digital Planner", rows: [["Price", "$27"], ["Payment", "Card and PayPal"]], link: "pay.snappcheckout.com/c/planner" } },
     { user: "Which order bump converts best?",
-      tools: [["get_offers_ranking", "last 30 days"], ["get_offer_analytics", "Digital Planner"]],
+      head: "Checking Snapp",
+      tools: [["Compared your offers", "last 30 days"], ["Analyzed the order bumps", "Digital Planner"]],
       reply: "The <b>Quick Guide</b>. It's added to <b>41% of orders</b> for the Digital Planner.",
-      card: { title: "Quick Guide · +$7", rows: [["Attach rate", "41%"], ["Sales", "217"], ["Revenue", "$1,519"]] } },
+      card: { title: "Quick Guide · +$7", big: ["41%", "of orders add it", "#1 of 3 bumps"], rows: [["Sales", "217"], ["Revenue", "$1,519"]] } },
   ];
 
-  var chat = V3.chat(root);
+  var chat = V3.chat(root, 58); // digitação 20% mais rápida que a do hero (72ms)
   var chips = Array.prototype.slice.call(root.querySelectorAll(".ia__chip"));
   var send = root.querySelector(".chatwin__send");
   var touched = false;
