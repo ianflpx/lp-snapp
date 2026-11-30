@@ -66,7 +66,7 @@ Fatos principais:
 ## Produto
 
 - [Página inicial](https://www.snappcheckout.com/): visão geral do Snapp Checkout
-- [Criar conta](https://admin.snappcheckout.com/register): cadastro do vendedor
+- [Criar conta](https://admin.snappcheckout.com/login): cadastro do vendedor
 - [Entrar no painel](https://admin.snappcheckout.com/login): painel do vendedor
 - [Servidor MCP](https://mcp.snappcheckout.com/mcp): endereço para conectar o Snapp ao Claude e ao ChatGPT
 

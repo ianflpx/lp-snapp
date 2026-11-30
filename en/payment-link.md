@@ -14,7 +14,7 @@ In Snapp, links look like `pay.snappcheckout.com/c/code`. If you prefer, connect
 
 ## How to create a payment link in Snapp
 
-1. Create your account at [admin.snappcheckout.com](https://admin.snappcheckout.com/register).
+1. Create your account at [admin.snappcheckout.com](https://admin.snappcheckout.com/login).
 2. Under Acquirers, connect the account where you want to get paid: Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag or dLocal Go.
 3. Create an offer with a name, price, currency and what the buyer gets after paying.
 4. Copy the checkout link and share it.

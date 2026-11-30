@@ -24,7 +24,7 @@ import { translateHtml, translateJs, context } from "./i18n.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.snappcheckout.com";
-const REGISTER = "https://admin.snappcheckout.com/register";
+const REGISTER = "https://admin.snappcheckout.com/login";
 const LOGIN = "https://admin.snappcheckout.com/login";
 const OG = `${SITE}/brand/og-snapp.png`;
 const UPDATED = new Date().toLocaleDateString("sv-SE"); // data local, AAAA-MM-DD

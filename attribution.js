@@ -64,7 +64,7 @@
   function decorate(event) {
     var a = event.target && event.target.closest && event.target.closest('a[href*="admin.snappcheckout.com"]');
     if (!a) return;
-    if (event.type !== "contextmenu" && /\/register/.test(a.href)) beacon("cta");
+    if (event.type !== "contextmenu") beacon("cta");
     try {
       var url = new URL(a.href);
       url.searchParams.set("snapp_attr", payload);
