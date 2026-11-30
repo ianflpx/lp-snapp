@@ -16,7 +16,7 @@ Se preferir, cadastre a URL e o token direto na oferta, na aba Integração. Uma
 
 Toda venda aprovada chega como `purchase.approved`, seja compra avulsa ou a primeira cobrança de uma assinatura. Os outros eventos são opcionais e você liga por webhook:
 
-- **Estornos e chargebacks.** Venda avulsa estornada ou chargeback perdido. Ligue só se o seu sistema lê o campo `event`, senão um estorno pode ser tratado como venda nova.
+- **Estornos e chargebacks.** Venda avulsa estornada, chargeback perdido e disputa aberta ou ganha. Ligue só se o seu sistema lê o campo `event`, senão um estorno pode ser tratado como venda nova.
 - **Eventos de assinatura.** Renovação paga ou recusada, cobrança abandonada pelo gateway, cancelamento, expiração, reembolso e chargeback de um ciclo.
 - **Vendas + tracking completo.** Também envia os eventos do funil, para ferramentas de rastreamento.
 
@@ -25,6 +25,8 @@ Toda venda aprovada chega como `purchase.approved`, seja compra avulsa ou a prim
 | `purchase.approved` | Compra aprovada | Sempre |
 | `purchase.refunded` | Venda avulsa estornada | Estornos e chargebacks |
 | `purchase.chargeback` | Chargeback perdido em venda avulsa | Estornos e chargebacks |
+| `purchase.dispute_opened` | Disputa aberta numa venda avulsa | Estornos e chargebacks |
+| `purchase.dispute_won` | Disputa ganha pelo vendedor | Estornos e chargebacks |
 | `subscription.renewed` | Renovação paga | Eventos de assinatura |
 | `subscription.renewal_failed` | Renovação recusada, com o gateway ainda tentando cobrar | Eventos de assinatura |
 | `subscription.unpaid` | O gateway parou de tentar cobrar | Eventos de assinatura |
@@ -42,7 +44,7 @@ Para liberar ou bloquear o plano de um assinante, leia `subscription.active`. El
 
 ## O que vem no JSON
 
-O envio é um POST com `Content-Type: application/json`. Se você cadastrar um token, ele vai no header `Authorization` como `Bearer`.
+O envio é um POST com `Content-Type: application/json`. Se você cadastrar um token, ele vai no header `Authorization` como `Bearer`. Com a opção Assinar envios ligada, cada envio também leva uma assinatura HMAC no header `X-Snapp-Signature`.
 
 - **`event` e `eventId`.** O primeiro diz o que aconteceu. O segundo é único por ocorrência e serve para ignorar entregas repetidas.
 - **`customer`.** Nome, e-mail, telefone, documento, país, IP e endereço do comprador.
@@ -84,7 +86,7 @@ Funciona com qualquer sistema que receba um POST em JSON por HTTP. Você cola a 
 
 ### Como sei que o envio veio do Snapp?
 
-Cadastre um token de autenticação no webhook. O Snapp envia o token no header `Authorization`, e o seu sistema confere antes de aceitar.
+Cadastre um token de autenticação no webhook. O Snapp envia o token no header `Authorization`, e o seu sistema confere antes de aceitar. Para provar também que o conteúdo não foi alterado, ligue Assinar envios e confira a assinatura HMAC, como mostra a [referência do webhook](https://www.snappcheckout.com/docs/webhooks).
 
 ### O webhook dispara em cada renovação da assinatura?
 

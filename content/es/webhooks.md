@@ -20,7 +20,7 @@ Si prefieres, registra la URL y el token directo en la oferta, en la pestaña In
 
 Toda venta aprobada llega como `purchase.approved`, ya sea una compra única o el primer cobro de una suscripción. Los demás eventos son opcionales y los activas por webhook:
 
-- **Reembolsos y contracargos.** Venta única reembolsada o contracargo perdido. Actívalo solo si tu sistema lee el campo `event`; si no, un reembolso puede tratarse como una venta nueva.
+- **Reembolsos y contracargos.** Venta única reembolsada, contracargo perdido y disputa abierta o ganada. Actívalo solo si tu sistema lee el campo `event`; si no, un reembolso puede tratarse como una venta nueva.
 - **Eventos de suscripción.** Renovación pagada o rechazada, cobro abandonado por la pasarela, cancelación, vencimiento, reembolso y contracargo de un ciclo.
 - **Ventas + tracking completo.** También envía los eventos del embudo, para herramientas de seguimiento.
 
@@ -29,6 +29,8 @@ Toda venta aprobada llega como `purchase.approved`, ya sea una compra única o e
 | `purchase.approved` | Compra aprobada | Siempre |
 | `purchase.refunded` | Venta única reembolsada | Reembolsos y contracargos |
 | `purchase.chargeback` | Contracargo perdido en una venta única | Reembolsos y contracargos |
+| `purchase.dispute_opened` | Disputa abierta en una venta única | Reembolsos y contracargos |
+| `purchase.dispute_won` | Disputa ganada por el vendedor | Reembolsos y contracargos |
 | `subscription.renewed` | Renovación pagada | Eventos de suscripción |
 | `subscription.renewal_failed` | Renovación rechazada, con la pasarela todavía intentando cobrar | Eventos de suscripción |
 | `subscription.unpaid` | La pasarela dejó de intentar cobrar | Eventos de suscripción |
@@ -46,7 +48,7 @@ Para habilitar o bloquear el plan de un suscriptor, lee `subscription.active`. L
 
 ## Qué trae el JSON
 
-El envío es un POST con `Content-Type: application/json`. Si registras un token, va en el header `Authorization` como `Bearer`.
+El envío es un POST con `Content-Type: application/json`. Si registras un token, va en el header `Authorization` como `Bearer`. Con Firmar envíos activado, cada envío también lleva una firma HMAC en el header `X-Snapp-Signature`.
 
 - **`event` y `eventId`.** El primero dice qué pasó. El segundo es único por ocurrencia y sirve para ignorar entregas repetidas.
 - **`customer`.** Nombre, correo, teléfono, documento, país, IP y dirección del comprador.

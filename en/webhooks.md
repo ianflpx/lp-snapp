@@ -16,7 +16,7 @@ If you prefer, add the URL and token directly in the offer, on the Integration t
 
 Every approved sale arrives as `purchase.approved`, whether it's a one-time purchase or the first charge of a subscription. The other events are optional and you turn them on per webhook:
 
-- **Refunds and chargebacks.** A refunded one-time sale or a lost chargeback. Turn this on only if your system reads the `event` field, otherwise a refund could be treated as a new sale.
+- **Refunds and chargebacks.** A refunded one-time sale, a lost chargeback and a dispute opened or won. Turn this on only if your system reads the `event` field, otherwise a refund could be treated as a new sale.
 - **Subscription events.** Paid or declined renewal, billing abandoned by the gateway, cancellation, expiration, and refund or chargeback on a billing cycle.
 - **Sales + full tracking.** Also sends the funnel events, for tracking tools.
 
@@ -25,6 +25,8 @@ Every approved sale arrives as `purchase.approved`, whether it's a one-time purc
 | `purchase.approved` | Purchase approved | Always |
 | `purchase.refunded` | One-time sale refunded | Refunds and chargebacks |
 | `purchase.chargeback` | Chargeback lost on a one-time sale | Refunds and chargebacks |
+| `purchase.dispute_opened` | Dispute opened on a one-time sale | Refunds and chargebacks |
+| `purchase.dispute_won` | Dispute won by the seller | Refunds and chargebacks |
 | `subscription.renewed` | Renewal paid | Subscription events |
 | `subscription.renewal_failed` | Renewal declined, with the gateway still retrying | Subscription events |
 | `subscription.unpaid` | The gateway stopped retrying | Subscription events |
@@ -42,7 +44,7 @@ To grant or block a subscriber's plan, read `subscription.active`. It arrives as
 
 ## What's in the JSON
 
-Each delivery is a POST with `Content-Type: application/json`. If you add a token, it goes in the `Authorization` header as `Bearer`.
+Each delivery is a POST with `Content-Type: application/json`. If you add a token, it goes in the `Authorization` header as `Bearer`. With Sign requests turned on, each delivery also carries an HMAC signature in the `X-Snapp-Signature` header.
 
 - **`event` and `eventId`.** The first says what happened. The second is unique per occurrence and lets you ignore repeated deliveries.
 - **`customer`.** The buyer's name, email, phone, tax ID, country, IP and address.

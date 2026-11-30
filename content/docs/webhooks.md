@@ -1,6 +1,6 @@
 ---
 title: Referência do webhook do Snapp: eventos e payload
-description: Contrato completo do webhook do Snapp Checkout: eventos, quando cada um sai, todos os campos do JSON, exemplos, autenticação, reenvio e atribuição.
+description: Contrato completo do webhook do Snapp Checkout: eventos, campos do JSON, exemplos, assinatura HMAC, reenvio, atribuição e receitas de integração.
 h1: Referência do webhook
 nav: Referência do webhook
 ---
@@ -10,14 +10,14 @@ Esta página descreve o contrato completo do webhook do Snapp Checkout: como o e
 ## Resumo em 10 linhas
 
 - O Snapp faz um `POST` com `Content-Type: application/json` na URL que você cadastrar, uma vez por evento e por destino.
-- Se você cadastrar um token, ele chega no cabeçalho `Authorization: Bearer <token>`. Não há assinatura HMAC: confira o token.
+- Se você cadastrar um token, ele chega no cabeçalho `Authorization: Bearer <token>`. Com a opção Assinar envios ligada, cada envio também leva uma assinatura HMAC no cabeçalho `X-Snapp-Signature`.
 - O campo `event` diz o que aconteceu. Roteie pelo `event`, nunca pelo `status`.
 - O campo `eventId` é único por ocorrência. Guarde-o e ignore a entrega que chegar com um `eventId` já processado.
 - `purchase.approved` sai em toda venda aprovada, em todos os gateways. Os demais eventos dependem de opções ligadas no destino.
 - Responda com status `2xx` em até 30 segundos. Qualquer outra resposta conta como falha, e o Snapp tenta de novo até 3 vezes.
 - Valores em dinheiro vêm em dois formatos: `*InCents` (inteiro, na menor unidade da moeda) e o valor decimal. Use os campos `*InCents` como fonte de verdade.
 - O bloco `tracking` traz UTMs, `src`, `sck`, IDs de clique, `fbp`, `fbc` e a URL de entrada do checkout, com atribuição de último toque.
-- Os blocos `subscription`, `failure`, `refund` e `cancellation` estão sempre presentes no evento de venda e chegam `null` quando não se aplicam.
+- Os blocos `subscription`, `failure`, `refund`, `cancellation` e `dispute` estão sempre presentes no evento de venda e chegam `null` quando não se aplicam.
 - Datas estão em ISO 8601, em UTC (`2026-11-28T14:03:12.000Z`).
 
 ## Como o envio funciona
@@ -26,7 +26,7 @@ Esta página descreve o contrato completo do webhook do Snapp Checkout: como o e
 |---|---|
 | Método | `POST` |
 | Corpo | JSON em UTF-8, um evento por requisição |
-| Cabeçalhos | `Content-Type: application/json` e, se houver token, `Authorization: Bearer <token>` |
+| Cabeçalhos | `Content-Type: application/json`; `Authorization: Bearer <token>` se houver token; `X-Snapp-Timestamp` e `X-Snapp-Signature` se a assinatura estiver ligada |
 | Sucesso | Qualquer resposta `2xx`. O corpo da resposta é ignorado |
 | Prazo | 30 segundos para responder, contando cabeçalhos e corpo |
 | Redirecionamento | Não é seguido. Uma resposta `3xx` conta como falha, então cadastre a URL final |
@@ -60,9 +60,10 @@ Cada destino tem opções que definem quais eventos ele recebe:
 | Opção no painel | O que acrescenta |
 |---|---|
 | Nenhuma (padrão) | Só `purchase.approved` |
-| Estornos e chargebacks | `purchase.refunded` e `purchase.chargeback` de vendas avulsas |
-| Eventos de assinatura | `subscription.*`: renovação paga ou recusada, cobrança abandonada, cancelamento, expiração, reembolso e chargeback de um ciclo |
+| Estornos e chargebacks | `purchase.refunded`, `purchase.chargeback`, `purchase.dispute_opened` e `purchase.dispute_won` de vendas avulsas |
+| Eventos de assinatura | `subscription.*`: renovação paga ou recusada, cobrança abandonada, cancelamento, expiração, reembolso, chargeback e disputa de um ciclo |
 | Vendas + tracking completo | `checkout.viewed`, `checkout.initiated`, `payment.pending`, `payment.failed` e `cart.abandoned` |
+| Assinar envios (HMAC) | Não muda os eventos. Cada envio passa a levar `X-Snapp-Timestamp` e `X-Snapp-Signature` (ver "Como conferir a assinatura") |
 
 Um destino sem nenhuma opção ligada nunca recebe um evento que não seja venda. Isso protege sistemas que tratam todo `POST` como venda nova.
 
@@ -73,6 +74,8 @@ Um destino sem nenhuma opção ligada nunca recebe um evento que não seja venda
 | `purchase.approved` | Compra aprovada: venda avulsa, 1ª cobrança de assinatura, upsell ou downsell | Nenhuma | `approved` |
 | `purchase.refunded` | Venda avulsa reembolsada, total ou parcialmente | Estornos e chargebacks | `refunded` |
 | `purchase.chargeback` | Chargeback perdido numa venda avulsa | Estornos e chargebacks | `chargeback` |
+| `purchase.dispute_opened` | O comprador abriu uma disputa (chargeback em andamento) numa venda avulsa | Estornos e chargebacks | `dispute_opened` |
+| `purchase.dispute_won` | O vendedor ganhou a disputa e o dinheiro fica com ele | Estornos e chargebacks | `dispute_won` |
 | `subscription.renewed` | Renovação paga (ciclo 2 em diante) | Eventos de assinatura | `approved` |
 | `subscription.renewal_failed` | Renovação recusada, com o gateway ainda tentando cobrar | Eventos de assinatura | `failed` |
 | `subscription.unpaid` | O gateway parou de tentar cobrar | Eventos de assinatura | `unpaid` |
@@ -80,6 +83,8 @@ Um destino sem nenhuma opção ligada nunca recebe um evento que não seja venda
 | `subscription.expired` | Fim dos ciclos contratados | Eventos de assinatura | `expired` |
 | `subscription.refunded` | Reembolso de um ciclo | Eventos de assinatura | `refunded` |
 | `subscription.chargeback` | Reversão ou disputa perdida de um ciclo | Eventos de assinatura | `chargeback` |
+| `subscription.dispute_opened` | Disputa aberta numa cobrança da assinatura | Eventos de assinatura | `dispute_opened` |
+| `subscription.dispute_won` | Disputa de uma cobrança da assinatura ganha pelo vendedor | Eventos de assinatura | `dispute_won` |
 | `checkout.viewed` | Visita ao checkout, uma vez por sessão a cada 24 horas | Vendas + tracking completo | `viewed` |
 | `checkout.initiated` | O comprador preencheu nome, e-mail e telefone | Vendas + tracking completo | `initiated` |
 | `payment.pending` | Pix, boleto ou SPEI gerado e ainda não pago | Vendas + tracking completo | `pending` |
@@ -94,6 +99,7 @@ Regras que valem para todos os eventos:
 - Reembolso parcial gera `purchase.refunded` com `refund.partial: true`. Um 2º reembolso parcial gera outro evento, com outro `eventId`.
 - Cada venda do funil de upsell é uma venda própria: chega como `purchase.approved` com `isUpsell: true` (ou `isDownsell: true`) e um `saleId` diferente da compra principal.
 - Renovação nunca chega como `purchase.approved`. Sem a opção Eventos de assinatura, a renovação não gera evento nenhum.
+- Uma disputa tem três desfechos no webhook: `*.dispute_opened` quando abre, `*.dispute_won` se o vendedor ganha e `*.chargeback` se perde. Disputa aberta não muda a venda: o acesso continua até a perda.
 
 ## Eventos por gateway
 
@@ -103,12 +109,16 @@ Regras que valem para todos os eventos:
 |---|---|---|---|---|---|---|---|---|
 | `purchase.approved` | Sim | Sim | Sim | Sim | Sim | Sim | Sim | Sim |
 | `payment.pending` | Sim (Pix) | Não | Sim | Sim | Sim | Sim | Não | Não |
-| `payment.failed` | Sim | Sim | Sim (cartão) | Não | Não | Não | Não | Não |
-| `purchase.refunded` e `purchase.chargeback` | Sim | Sim | Não | Não | Não | Não | Sim | Não |
+| `payment.failed` | Sim | Sim | Sim (cartão) | Sim | Não | Não | Não | Não |
+| `purchase.refunded` | Sim | Sim | Sim (cartão) | Sim | Não | Não | Sim | Não |
+| `purchase.chargeback` | Sim | Sim | Não | Sim | Não | Sim (MED do Pix) | Sim | Não |
+| `purchase.dispute_opened` e `purchase.dispute_won` | Sim | Sim | Não | Não | Não | Não | Sim | Não |
 | `subscription.*` | Sim | Sim | Não | Não | Não | Não | Não | Não |
 | `checkout.viewed`, `checkout.initiated`, `cart.abandoned` | Sim | Sim | Sim | Sim | Sim | Sim | Sim | Sim |
 
-Os eventos do checkout (`checkout.*` e `cart.abandoned`) não dependem do gateway, porque acontecem antes do pagamento.
+Os eventos do checkout (`checkout.*` e `cart.abandoned`) não dependem do gateway, porque acontecem antes do pagamento. Assinatura recorrente só existe na Stripe e no PayPal. Nos outros gateways, a oferta de assinatura cobra uma vez.
+
+No Mercado Pago, só o reembolso integral chega ao Snapp. Na Efí, o reembolso vale para o cartão; a devolução de Pix ainda não é avisada.
 
 ## Payload dos eventos de venda
 
@@ -266,6 +276,20 @@ Preenchido em `subscription.canceled` e `subscription.expired`. Nos outros event
 | `cancellation.source` | string | `customer`, `vendor` ou `gateway` |
 | `cancellation.at` | string ou null | Data do cancelamento |
 
+### `dispute`
+
+Preenchido em `purchase.dispute_opened`, `purchase.dispute_won`, `subscription.dispute_opened` e `subscription.dispute_won`. Nos outros eventos, `null`.
+
+| Campo | Tipo | Significado |
+|---|---|---|
+| `dispute.id` | string | ID da disputa no gateway (`dp_...` na Stripe, `PP-D-...` no PayPal) |
+| `dispute.status` | string | Situação no gateway no momento do aviso (`needs_response`, `under_review`, `won`...) |
+| `dispute.reason` | string | Motivo informado pelo banco do comprador (`fraudulent`, `product_not_received`...) |
+| `dispute.amountInCents` | integer ou null | Valor contestado, na menor unidade da moeda |
+| `dispute.amount` | number ou null | O mesmo valor, em decimal |
+| `dispute.dueBy` | string ou null | Prazo para o vendedor mandar provas, quando o gateway informa |
+| `dispute.openedAt` | string ou null | Data em que a disputa foi aberta |
+
 ### Exemplo: `purchase.approved`
 
 Venda no cartão pela Stripe, com um order bump. Os valores são ilustrativos.
@@ -422,6 +446,31 @@ Reembolso parcial de R$ 30,00 numa venda de R$ 127,00.
 }
 ```
 
+### Exemplo: `purchase.dispute_opened`
+
+```json
+{
+  "event": "purchase.dispute_opened",
+  "eventId": "purchase.dispute_opened:6748a1f0c2b3d4e5f6a7b8c9:dp_1QExample0000000000000001",
+  "saleId": "6748a1f0c2b3d4e5f6a7b8c9",
+  "status": "dispute_opened",
+  "priceInCents": 12700,
+  "dispute": {
+    "id": "dp_1QExample0000000000000001",
+    "status": "needs_response",
+    "reason": "fraudulent",
+    "amountInCents": 12700,
+    "amount": 127,
+    "dueBy": "2026-12-12T23:59:59.000Z",
+    "openedAt": "2026-12-01T13:20:00.000Z"
+  },
+  "refund": null,
+  "subscription": null,
+  "failure": null,
+  "cancellation": null
+}
+```
+
 ### Exemplo: `subscription.renewed`
 
 ```json
@@ -543,28 +592,61 @@ O cancelamento não devolve o período já pago. Se o seu sistema controla acess
 
 ## Como receber com segurança
 
-1. **Confira o token.** Compare o cabeçalho `Authorization` com `Bearer <seu token>` em tempo constante e responda `401` se não bater.
+1. **Confira a origem.** Compare o cabeçalho `Authorization` com `Bearer <seu token>` em tempo constante. Com a assinatura ligada, confira também o `X-Snapp-Signature` (seção abaixo). Responda `401` se algo não bater.
 2. **Responda rápido.** Grave o evento e responda `200` logo em seguida. Processe depois, numa fila. Um processamento que passa de 30 segundos vira falha e reenvio.
 3. **Descarte repetição.** Antes de processar, procure o `eventId` no seu banco. Se já existir, responda `200` sem fazer nada.
 4. **Roteie pelo `event`.** Um `POST` não é sempre uma venda. Trate `purchase.refunded` e `purchase.chargeback` como dinheiro devolvido, nunca como venda nova.
 5. **Ligue a venda pelo `saleId`.** Reembolso, chargeback, Pix pago e recusa chegam com o `saleId` da venda original. Renovações chegam com `saleId` novo e o mesmo `subscription.id`.
 6. **Ignore campo desconhecido.** O payload pode ganhar campos novos. Leia só os que você usa e não rejeite o evento por causa de um campo a mais.
 
+### Como conferir a assinatura
+
+A assinatura é opcional e vale por destino: ligue Assinar envios (HMAC) no webhook, em Integrações › Webhooks ou na oferta. O segredo é um só por conta, fica em Integrações › Webhooks e começa com `whsec_`. Ele aparece só para o dono da conta, no painel. O botão Gerar novo troca o segredo, e o anterior deixa de valer na hora.
+
+Cada envio assinado leva dois cabeçalhos:
+
+| Cabeçalho | Conteúdo |
+|---|---|
+| `X-Snapp-Timestamp` | Momento do envio, em segundos desde 1970 (Unix) |
+| `X-Snapp-Signature` | `v1=` seguido do HMAC-SHA256, em hexadecimal, de `<timestamp>.<corpo>` com o segredo |
+
+Para conferir:
+
+1. Leia o corpo **cru**, exatamente como chegou, antes de converter o JSON. Qualquer espaço a mais muda a assinatura.
+2. Monte o texto `<valor de X-Snapp-Timestamp>.<corpo cru>`.
+3. Calcule o HMAC-SHA256 desse texto com o segredo e compare, em tempo constante, com o valor depois de `v1=`.
+4. Recuse um timestamp com mais de 5 minutos de diferença do seu relógio, para que um envio capturado não possa ser repetido mais tarde.
+
+Cada tentativa de reenvio é assinada de novo, com o timestamp do momento e o segredo vigente.
+
 ### Exemplo em Node.js (Express)
 
 ```js
 import express from "express";
-import { timingSafeEqual } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 
 const app = express();
 const expected = Buffer.from(`Bearer ${process.env.SNAPP_WEBHOOK_TOKEN}`);
 
-app.post("/webhooks/snapp", express.json({ limit: "1mb" }), async (req, res) => {
+const SECRET = process.env.SNAPP_WEBHOOK_SECRET; // whsec_..., só se a assinatura estiver ligada
+
+const signatureIsValid = (req) => {
+  const timestamp = req.get("x-snapp-timestamp") || "";
+  const signature = (req.get("x-snapp-signature") || "").replace(/^v1=/, "");
+  if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
+  const expectedSignature = createHmac("sha256", SECRET).update(`${timestamp}.${req.body.toString("utf8")}`).digest("hex");
+  return signature.length === expectedSignature.length && timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature));
+};
+
+// express.raw: a assinatura é conferida sobre o corpo cru, antes do JSON.parse.
+app.post("/webhooks/snapp", express.raw({ type: "application/json", limit: "1mb" }), async (req, res) => {
   const received = Buffer.from(req.get("authorization") || "");
   if (received.length !== expected.length || !timingSafeEqual(received, expected)) {
     return res.sendStatus(401);
   }
+  if (SECRET && !signatureIsValid(req)) return res.sendStatus(401);
 
+  req.body = JSON.parse(req.body.toString("utf8"));
   const { event, eventId, saleId } = req.body;
   if (await db.processedEvents.exists(eventId)) return res.sendStatus(200);
   await db.processedEvents.insert({ eventId, event, saleId, payload: req.body });
@@ -599,7 +681,21 @@ if (!hash_equals($expected, $received)) {
     exit;
 }
 
-$payload = json_decode(file_get_contents('php://input'), true);
+$raw = file_get_contents('php://input');
+
+// Só se a assinatura estiver ligada no destino.
+$secret = getenv('SNAPP_WEBHOOK_SECRET');
+if ($secret) {
+    $timestamp = $_SERVER['HTTP_X_SNAPP_TIMESTAMP'] ?? '';
+    $signature = preg_replace('/^v1=/', '', $_SERVER['HTTP_X_SNAPP_SIGNATURE'] ?? '');
+    $expectedSignature = hash_hmac('sha256', $timestamp . '.' . $raw, $secret);
+    if (abs(time() - (int) $timestamp) > 300 || !hash_equals($expectedSignature, $signature)) {
+        http_response_code(401);
+        exit;
+    }
+}
+
+$payload = json_decode($raw, true);
 if (!is_array($payload) || empty($payload['eventId'])) {
     http_response_code(400);
     exit;
@@ -614,6 +710,37 @@ http_response_code(200);
 
 Em Apache com PHP-FPM, o cabeçalho `Authorization` pode não chegar ao PHP. Nesse caso, acrescente `SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1` ao `.htaccess`.
 
+## Receitas
+
+### Liberar conteúdo na hora da venda
+
+1. Ligue no destino a opção Estornos e chargebacks e, se vender assinatura, Eventos de assinatura.
+2. Em `purchase.approved`, libere o acesso pelo `customer.email` e pelo `customId` do produto (`items[].customId`, incluindo os order bumps comprados). Guarde o `saleId`.
+3. Em `purchase.refunded` com `refund.partial: false` e em `purchase.chargeback`, retire o acesso da venda com aquele `saleId`. Reembolso parcial normalmente mantém o acesso.
+4. Em `purchase.dispute_opened`, decida se suspende o acesso enquanto a disputa corre. `purchase.dispute_won` encerra a disputa a favor do vendedor.
+5. Nas assinaturas, use `subscription.active` e `subscription.nextBillingAt`: `subscription.renewed` estende o acesso, e `subscription.unpaid`, `subscription.canceled` e `subscription.expired` encerram no fim do período pago.
+
+Se o produto é entregue pela área de membros ou pelo Discord do Snapp, o Snapp já libera e retira o acesso sozinho. O webhook serve para sistemas próprios.
+
+### Montar o seu próprio tracking
+
+1. Ligue Vendas + tracking completo no destino. Ele passa a receber visita, checkout iniciado, Pix ou boleto gerado, recusa e carrinho abandonado, além das vendas.
+2. Use o bloco `tracking` para atribuir cada evento: UTMs, `src`, `sck`, IDs de clique, `landingUrl` e `referrer`. Para enviar eventos à API de Conversões da Meta pelo seu sistema, use `tracking.fbp`, `tracking.fbc`, `tracking.userAgent` e `customer.ip`.
+3. Ligue os eventos de uma mesma compra pelo `saleId` (venda, Pix gerado, recusa, reembolso) e os de um mesmo checkout pelo `tracking.sessionId`.
+4. Se o seu sistema envia a compra (Purchase) à Meta, desligue o envio do Snapp para ela não contar duas vezes: na oferta, em Pixels, ligue "Não enviar a compra (Purchase) à Meta". PageView, InitiateCheckout e AddPaymentInfo continuam saindo pelo pixel da oferta.
+5. Se o checkout abre dentro de um iframe, a página de vendas precisa repassar os parâmetros da URL para o iframe, ou o bloco `tracking` chega vazio.
+
+### Manter uma assinatura em dia
+
+| Evento | O que fazer |
+|---|---|
+| `purchase.approved` com `subscription` preenchido | Ativar o plano até `subscription.nextBillingAt` |
+| `subscription.renewed` | Estender o plano até o novo `subscription.nextBillingAt` |
+| `subscription.renewal_failed` | Avisar o cliente. O gateway ainda vai tentar em `failure.nextRetryAt` |
+| `subscription.unpaid` | O gateway desistiu de cobrar. Encerrar no fim do período pago |
+| `subscription.canceled` e `subscription.expired` | Encerrar no fim do período pago |
+| `subscription.refunded` e `subscription.chargeback` | Avaliar o corte imediato do acesso |
+
 ## Como testar
 
 - Na oferta, o botão Dados enviados mostra o JSON de `purchase.approved` montado com os dados reais da oferta.
@@ -623,17 +750,17 @@ Em Apache com PHP-FPM, o cabeçalho `Authorization` pode não chegar ao PHP. Nes
 
 ## Limitações atuais
 
-- A autenticação é só pelo token no cabeçalho `Authorization`. Não há assinatura HMAC do corpo.
+- Pagar.me e dLocal Go não avisam reembolso nem chargeback ao Snapp. Na Efí, só o reembolso de cartão é avisado.
+- Na Whop e no dLocal Go, Pix, boleto e voucher gerados e pagamento recusado não geram evento.
 - `transactionId` só é preenchido em vendas da Stripe. Nos outros gateways, use `saleId`.
 - `sessionId` chega vazio nos eventos de venda: a venda não guarda a sessão do checkout.
-- Disputa aberta não gera evento. O chargeback chega quando a disputa é perdida.
-- A cobertura por gateway está na tabela "Eventos por gateway". Um evento marcado como "Não" não sai por aquele gateway.
+- A cobertura completa por gateway está na tabela "Eventos por gateway".
 
 ## Perguntas frequentes
 
 ### O webhook dispara para vendas pela Stripe e pelo PayPal?
 
-Sim. `purchase.approved` sai em todos os gateways. Na Stripe e no PayPal também saem recusa, reembolso, chargeback e todos os eventos de assinatura, desde que as opções estejam ligadas no destino.
+Sim. `purchase.approved` sai em todos os gateways. Na Stripe e no PayPal também saem recusa, reembolso, chargeback, disputa aberta ou ganha e todos os eventos de assinatura, desde que as opções estejam ligadas no destino.
 
 ### Os parâmetros da URL do checkout chegam no webhook?
 
@@ -641,7 +768,7 @@ Chegam no bloco `tracking`: as cinco UTMs, `src`, `sck`, IDs de clique e dados d
 
 ### Como sei que o envio veio do Snapp?
 
-Cadastre um token no destino. Ele chega no cabeçalho `Authorization` como `Bearer <token>`, e o seu sistema compara antes de aceitar.
+Cadastre um token no destino. Ele chega no cabeçalho `Authorization` como `Bearer <token>`, e o seu sistema compara antes de aceitar. Para provar também que o corpo não foi alterado, ligue Assinar envios (HMAC) e confira o cabeçalho `X-Snapp-Signature` com o segredo da conta.
 
 ### Como evito processar o mesmo evento duas vezes?
 
@@ -654,3 +781,7 @@ Renovação só chega no destino com a opção Eventos de assinatura ligada, e s
 ### O que acontece se o meu sistema estiver fora do ar?
 
 O envio fica como falha e o Snapp tenta de novo até 3 vezes, em cerca de 30 minutos, 1 hora e 6 horas. Depois disso, o reenvio é manual, pela página Eventos.
+
+### Dá para desligar só a compra (Purchase) da Meta?
+
+Sim. Na oferta, em Pixels, ligue "Não enviar a compra (Purchase) à Meta". O Snapp deixa de enviar o Purchase ao Pixel e à API de Conversões, e o resto continua saindo. Use quando o seu próprio rastreamento envia a compra.

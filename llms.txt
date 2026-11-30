@@ -61,7 +61,7 @@ Fatos principais:
 
 ## Documentação técnica
 
-- [Referência do webhook](https://www.snappcheckout.com/docs/webhooks.md): Contrato completo do webhook do Snapp Checkout: eventos, quando cada um sai, todos os campos do JSON, exemplos, autenticação, reenvio e atribuição.
+- [Referência do webhook](https://www.snappcheckout.com/docs/webhooks.md): Contrato completo do webhook do Snapp Checkout: eventos, campos do JSON, exemplos, assinatura HMAC, reenvio, atribuição e receitas de integração.
 
 ## Produto
 
