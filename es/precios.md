@@ -8,7 +8,7 @@ Snapp cobra 3% sobre cada venta aprobada. No hay mensualidad ni costo de activac
 
 ## Lo que viene en todas las cuentas
 
-- Ofertas en 16 monedas y checkout en 17 idiomas, con seis modelos de diseño y [link de pago](https://www.snappcheckout.com/es/link-de-pago)
+- Ofertas en 16 monedas y checkout en 18 idiomas, con seis modelos de diseño y [link de pago](https://www.snappcheckout.com/es/link-de-pago)
 - Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag y dLocal Go
 - Order bump y [upsell y downsell en un clic](https://www.snappcheckout.com/es/upsell-y-order-bump)
 - Suscripciones recurrentes

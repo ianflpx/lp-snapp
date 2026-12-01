@@ -23,7 +23,7 @@ Cada oferta genera un [link de pago](https://www.snappcheckout.com/es/link-de-pa
 
 El mismo checkout acepta tarjeta, Pix, boleto, PayPal, Apple Pay y Google Pay, según las pasarelas que conectes: Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag y dLocal Go. La lista por pasarela está en la página de [link de pago](https://www.snappcheckout.com/es/link-de-pago).
 
-Para vender fuera de Brasil, crea ofertas en 16 monedas y usa un checkout disponible en 17 idiomas. Los detalles están en [vender en otros países](https://www.snappcheckout.com/es/vender-internacionalmente).
+Para vender fuera de Brasil, crea ofertas en 16 monedas y usa un checkout disponible en 18 idiomas. Los detalles están en [vender en otros países](https://www.snappcheckout.com/es/vender-internacionalmente).
 
 ## Entrega y posventa
 

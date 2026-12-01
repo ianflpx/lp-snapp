@@ -11,7 +11,7 @@ O Snapp cobra 3% sobre cada venda aprovada. Não há mensalidade nem taxa de ade
 
 ## O que faz parte de toda conta
 
-- Ofertas em 16 moedas e checkout em 17 idiomas, com seis modelos de layout e [link de pagamento](/link-de-pagamento)
+- Ofertas em 16 moedas e checkout em 18 idiomas, com seis modelos de layout e [link de pagamento](/link-de-pagamento)
 - Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag e dLocal Go
 - Order bump e [upsell e downsell em um clique](/upsell-e-order-bump)
 - Assinaturas recorrentes

@@ -168,7 +168,7 @@ Todos os eventos `purchase.*`, `subscription.*`, `payment.pending` e `payment.fa
 | `offer.name` | string | Nome da oferta |
 | `offer.slug` | string | Identificador da oferta no link do checkout |
 | `offer.currency` | string | Moeda da oferta |
-| `offer.language` | string | Idioma do checkout (`pt`, `en`, `es`...) |
+| `offer.language` | string | Idioma do checkout (`pt` = português do Brasil, `pt-PT` = de Portugal, `en`, `es`...) |
 | `offer.product` | object | Produto principal como está cadastrado hoje: `name`, `customId`, `priceInCents`, `price` |
 | `offer.orderBumps` | array | Order bumps **cadastrados** na oferta, comprados ou não: `id`, `name`, `customId`, `priceInCents`, `price` |
 | `product` | object | Produto principal **desta venda**: `name`, `customId`, `priceInCents`, `price` |

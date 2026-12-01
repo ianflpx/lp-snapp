@@ -8,7 +8,7 @@ Fatos principais:
 - **Preço**: 3% por venda aprovada. Sem mensalidade e sem taxa de adesão.
 - **Gateways**: Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag e dLocal Go. Mais de um gateway pode ficar ligado na mesma oferta.
 - **Formas de pagamento**: cartão, Apple Pay, Google Pay, Pix, boleto, PayPal e formas locais como Klarna, Affirm, Amazon Pay, Cash App Pay, Bancontact, BLIK, EPS, Satispay, MB WAY, Multibanco, Pay by Bank, OXXO e SPEI.
-- **Alcance**: ofertas em 16 moedas e checkout em 17 idiomas, com detecção opcional de idioma e moeda pelo país do comprador.
+- **Alcance**: ofertas em 16 moedas e checkout em 18 idiomas, com detecção opcional de idioma e moeda pelo país do comprador.
 - **Recursos**: order bump, upsell e downsell em um clique, assinaturas (diária, semanal, mensal ou anual), teste A/B, seis modelos de checkout, recuperação de carrinho por e-mail, cupom de desconto, domínio próprio, checkout embutido por iframe, área de membros, Pixel e API de Conversões (Meta, TikTok, Google Ads e Taboola), webhooks e chaves de API.
 - **Inteligência artificial**: servidor MCP para Claude e ChatGPT em `https://mcp.snappcheckout.com/mcp`, Criação com IA (a oferta pronta a partir de um pedido no chat), Assistente Snapp, Meta Ads com a venda real e Conquistas. Os quatro últimos são liberados conta a conta pela equipe do Snapp.
 - **Para quem**: produtores digitais e lojistas que vendem curso, e-book, mentoria, comunidade e assinatura, em especial quem anuncia na Meta, no TikTok e no Google e vende em mais de um idioma.
@@ -21,7 +21,7 @@ Fatos principais:
 - [Checkout para infoprodutos](https://www.snappcheckout.com/checkout-para-infoprodutos.md): O que o Snapp faz para quem vende curso, e-book, mentoria e assinatura.
 - [Checkout para Stripe](https://www.snappcheckout.com/checkout-stripe.md): Use a sua conta Stripe com upsell em um clique, Apple Pay, Google Pay e assinaturas.
 - [Checkout com PayPal](https://www.snappcheckout.com/checkout-paypal.md): PayPal no mesmo checkout do cartão, com assinatura e entrega automática.
-- [Vender no exterior](https://www.snappcheckout.com/vender-no-exterior.md): Ofertas em 16 moedas e checkout em 17 idiomas, com formas de pagamento locais.
+- [Vender no exterior](https://www.snappcheckout.com/vender-no-exterior.md): Ofertas em 16 moedas e checkout em 18 idiomas, com formas de pagamento locais.
 - [Upsell e order bump](https://www.snappcheckout.com/upsell-e-order-bump.md): Order bump na tela do pagamento e funil de upsell e downsell depois da compra.
 - [Área de membros](https://www.snappcheckout.com/area-de-membros.md): Aulas e arquivos em uma área própria, liberada quando o pagamento é confirmado.
 - [Preços](https://www.snappcheckout.com/precos.md): 3% por venda aprovada, sem mensalidade nem taxa de adesão.
@@ -36,7 +36,7 @@ Fatos principais:
 - [Checkout for digital products](https://www.snappcheckout.com/en/checkout-for-digital-products.md): What Snapp does for people who sell courses, e-books, mentoring and subscriptions.
 - [Stripe checkout](https://www.snappcheckout.com/en/stripe-checkout.md): Use your own Stripe account with one-click upsells, Apple Pay, Google Pay and subscriptions.
 - [PayPal checkout](https://www.snappcheckout.com/en/paypal-checkout.md): PayPal in the same checkout as cards, with subscriptions and automatic delivery.
-- [Sell internationally](https://www.snappcheckout.com/en/sell-internationally.md): Offers in 16 currencies and a checkout in 17 languages, with local payment methods.
+- [Sell internationally](https://www.snappcheckout.com/en/sell-internationally.md): Offers in 16 currencies and a checkout in 18 languages, with local payment methods.
 - [Upsell and order bump](https://www.snappcheckout.com/en/upsell-and-order-bump.md): Order bumps on the payment screen and an upsell and downsell funnel after the purchase.
 - [Membership area](https://www.snappcheckout.com/en/membership-area.md): Lessons and files in your own area, unlocked when the payment is confirmed.
 - [Pricing](https://www.snappcheckout.com/en/pricing.md): 3% per approved sale, with no monthly fee or setup fee.
@@ -51,7 +51,7 @@ Fatos principais:
 - [Checkout para infoproductos](https://www.snappcheckout.com/es/checkout-para-infoproductos.md): Lo que hace Snapp por quien vende cursos, e-books, mentorías y suscripciones.
 - [Checkout para Stripe](https://www.snappcheckout.com/es/checkout-stripe.md): Usa tu cuenta de Stripe con upsell en un clic, Apple Pay, Google Pay y suscripciones.
 - [Checkout con PayPal](https://www.snappcheckout.com/es/checkout-paypal.md): PayPal en el mismo checkout de la tarjeta, con suscripciones y entrega automática.
-- [Vender en otros países](https://www.snappcheckout.com/es/vender-internacionalmente.md): Ofertas en 16 monedas y checkout en 17 idiomas, con métodos de pago locales.
+- [Vender en otros países](https://www.snappcheckout.com/es/vender-internacionalmente.md): Ofertas en 16 monedas y checkout en 18 idiomas, con métodos de pago locales.
 - [Upsell y order bump](https://www.snappcheckout.com/es/upsell-y-order-bump.md): Order bump en la pantalla de pago y embudo de upsell y downsell después de la compra.
 - [Área de miembros](https://www.snappcheckout.com/es/area-de-miembros.md): Clases y archivos en un área propia, que se habilita cuando se confirma el pago.
 - [Precios](https://www.snappcheckout.com/es/precios.md): 3% por venta aprobada, sin mensualidad ni costo de activación.

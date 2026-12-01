@@ -23,7 +23,7 @@ Every offer comes with a [payment link](https://www.snappcheckout.com/en/payment
 
 The same checkout accepts cards, Pix, boleto, PayPal, Apple Pay and Google Pay, depending on the gateways you turn on: Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag and dLocal Go. The list by gateway is on the [payment link](https://www.snappcheckout.com/en/payment-link) page.
 
-To sell outside Brazil, create offers in 16 currencies and use a checkout available in 17 languages. The details are in [sell internationally](https://www.snappcheckout.com/en/sell-internationally).
+To sell outside Brazil, create offers in 16 currencies and use a checkout available in 18 languages. The details are in [sell internationally](https://www.snappcheckout.com/en/sell-internationally).
 
 ## Delivery and after the sale
 

@@ -1,6 +1,6 @@
 # Payment links with a complete checkout
 
-> Create payment links with a checkout in 17 languages and accept cards, Pix, boleto and PayPal. Get paid in your gateway. 3% per approved sale, no monthly fee.
+> Create payment links with a checkout in 18 languages and accept cards, Pix, boleto and PayPal. Get paid in your gateway. 3% per approved sale, no monthly fee.
 
 Page: https://www.snappcheckout.com/en/payment-link
 
@@ -27,7 +27,7 @@ The link opens a complete checkout, with features that usually take a separate t
 
 - **Order bump** on the payment screen and [one-click upsell](https://www.snappcheckout.com/en/upsell-and-order-bump) after the purchase.
 - **Automatic delivery**, with a confirmation email that carries the file or product link, or with access to the [membership area](https://www.snappcheckout.com/en/membership-area).
-- **Checkout in 17 languages**, with the option to detect language and currency from the buyer's country.
+- **Checkout in 18 languages**, with the option to detect language and currency from the buyer's country.
 - **Ad tracking** with the Meta Pixel and Conversions API, TikTok, Google Ads and Taboola.
 - **Cart recovery** by email for buyers who filled in their details and didn't pay.
 - **Discount coupons** with an expiration date and a usage limit.

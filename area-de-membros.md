@@ -26,7 +26,7 @@ O aluno entra pelo link pessoal que chega por e-mail e pode usar até 3 aparelho
 
 ## Uma área por idioma
 
-A área de membros tem versões por idioma, nos 17 idiomas do checkout. Quem vende a mesma oferta em português e em inglês entrega cada comprador na versão dele.
+A área de membros tem versões por idioma, em 17 idiomas. Quem vende a mesma oferta em português e em inglês entrega cada comprador na versão dele.
 
 ## Com a sua marca
 
@@ -60,4 +60,4 @@ Em até 3. A partir do quarto, a área pede um código enviado para o e-mail do 
 
 ### Posso ter a área em mais de um idioma?
 
-Sim. Cada área pode ter versões nos 17 idiomas do checkout.
+Sim. Cada área pode ter versões em 17 idiomas.

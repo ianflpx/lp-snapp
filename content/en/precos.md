@@ -12,7 +12,7 @@ Snapp charges 3% on each approved sale. There's no monthly fee and no setup fee,
 
 ## What comes with every account
 
-- Offers in 16 currencies and a checkout in 17 languages, with six layout templates and a [payment link](/link-de-pagamento)
+- Offers in 16 currencies and a checkout in 18 languages, with six layout templates and a [payment link](/link-de-pagamento)
 - Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag and dLocal Go
 - Order bumps and [one-click upsells and downsells](/upsell-e-order-bump)
 - Recurring subscriptions
