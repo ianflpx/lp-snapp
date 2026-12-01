@@ -51,7 +51,7 @@ Every extra field is one more step for the buyer. Turn on only the ones you use.
 
 ## Language, currency and domain
 
-The checkout is available in 17 languages. With automatic detection on, it identifies the visitor's country by IP and opens in their language. The language you chose for the offer is the fallback.
+The checkout is available in 18 languages. With automatic detection on, it identifies the visitor's country by IP and opens in their language. The language you chose for the offer is the fallback.
 
 Currency detection shows the price in the local currency when it's supported and an exchange rate is available. More in [sell internationally](/vender-no-exterior).
 

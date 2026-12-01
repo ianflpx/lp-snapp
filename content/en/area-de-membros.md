@@ -30,7 +30,7 @@ Students sign in through the personal link they get by email and can use up to 3
 
 ## One area per language
 
-The membership area has a version for each language, in the checkout's 17 languages. If you sell the same offer in Portuguese and English, each buyer gets their own version.
+The membership area has a version for each language, in 17 languages. If you sell the same offer in Portuguese and English, each buyer gets their own version.
 
 ## With your branding
 
@@ -64,4 +64,4 @@ Up to 3. From the fourth on, the area asks for a code sent to the student's emai
 
 ### Can the area be in more than one language?
 
-Yes. Each area can have versions in the checkout's 17 languages.
+Yes. Each area can have versions in 17 languages.

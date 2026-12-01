@@ -1,13 +1,13 @@
 ---
 title: Como vender infoprodutos no exterior | Snapp Checkout
-description: Ofertas em 16 moedas e checkout em 17 idiomas para vender com Stripe ou PayPal. A detecção de idioma e moeda por país é opcional.
+description: Ofertas em 16 moedas e checkout em 18 idiomas para vender com Stripe ou PayPal. A detecção de idioma e moeda por país é opcional.
 h1: Ofertas em 16 moedas para vender no exterior
 nav: Vender no exterior
-card: Ofertas em 16 moedas e checkout em 17 idiomas, com formas de pagamento locais.
+card: Ofertas em 16 moedas e checkout em 18 idiomas, com formas de pagamento locais.
 related: checkout-stripe, checkout-paypal, checkout-para-infoprodutos
 ---
 
-Com o Snapp, você define o preço da oferta em uma das 16 moedas do painel e escolhe um dos 17 idiomas para o checkout. Você recebe os pagamentos direto na sua conta Stripe ou PayPal.
+Com o Snapp, você define o preço da oferta em uma das 16 moedas do painel e escolhe um dos 18 idiomas para o checkout. Você recebe os pagamentos direto na sua conta Stripe ou PayPal.
 
 ## O que muda quando você vende para fora
 
@@ -21,7 +21,7 @@ Com a detecção de moeda ligada, o checkout pode exibir o preço na moeda local
 
 ## Idiomas
 
-O checkout está traduzido para 17 idiomas: português, inglês, espanhol, francês, italiano, alemão, polonês, tcheco, eslovaco, húngaro, romeno, búlgaro, grego, croata, sérvio, japonês e coreano.
+O checkout está traduzido para 18 idiomas: português do Brasil, português de Portugal, inglês, espanhol, francês, italiano, alemão, polonês, tcheco, eslovaco, húngaro, romeno, búlgaro, grego, croata, sérvio, japonês e coreano.
 
 Você escolhe o idioma da oferta ou deixa o checkout detectar pelo país do comprador. Os e-mails da compra saem no mesmo idioma, e a [área de membros](/area-de-membros) tem uma versão para cada um deles.
 
@@ -52,7 +52,7 @@ Em qualquer país onde a Stripe ou o PayPal aceitem pagamento, o que hoje passa 
 
 ### O checkout é traduzido automaticamente?
 
-Os textos do checkout já vêm traduzidos nos 17 idiomas. O nome e a descrição do produto você escreve no idioma da oferta.
+Os textos do checkout já vêm traduzidos nos 18 idiomas. O nome e a descrição do produto você escreve no idioma da oferta.
 
 ### Posso vender a mesma oferta em vários idiomas?
 

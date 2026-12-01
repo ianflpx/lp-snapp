@@ -27,7 +27,7 @@ Every offer comes with a [payment link](/link-de-pagamento) you can use in ads, 
 
 The same checkout accepts cards, Pix, boleto, PayPal, Apple Pay and Google Pay, depending on the gateways you turn on: Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag and dLocal Go. The list by gateway is on the [payment link](/link-de-pagamento) page.
 
-To sell outside Brazil, create offers in 16 currencies and use a checkout available in 17 languages. The details are in [sell internationally](/vender-no-exterior).
+To sell outside Brazil, create offers in 16 currencies and use a checkout available in 18 languages. The details are in [sell internationally](/vender-no-exterior).
 
 ## Delivery and after the sale
 
