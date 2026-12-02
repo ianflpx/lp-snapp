@@ -414,7 +414,8 @@ details .a p:where(:not(.v3x *)){color:var(--ink-3);padding:0 60px 26px 0;font-w
   .nav ul:where(:not(.v3x *)),.nav .login:where(:not(.v3x *)),.nav .btn:where(:not(.v3x *)){display:none}
   .nav .burger:where(:not(.v3x *)){display:grid}
   .nav.open ul:where(:not(.v3x *)){display:flex;flex-direction:column;position:fixed;inset:70px 16px auto;padding:24px;border-radius:20px;background:#0c0c0d;border:1px solid var(--line-2);gap:16px;margin:0}
-  .hero:where(:not(.v3x *)){padding-top:120px;min-height:0}
+  .hero:where(:not(.v3x *)){padding-top:120px;min-height:100svh;place-items:start center}
+  .hero-fade:where(:not(.v3x *)){height:22%;background:linear-gradient(180deg,transparent,var(--bg) 92%)}
             .chat-body:where(:not(.v3x *)){height:380px;padding:16px 14px}
   .stats:where(:not(.v3x *)),.grid4:where(:not(.v3x *)),.gw:where(:not(.v3x *)){grid-template-columns:1fr}
   .timeline ol:where(:not(.v3x *)){grid-template-columns:1fr}
@@ -1779,7 +1780,7 @@ ds.forEach(d=>d.addEventListener("toggle",()=>{if(d.open)ds.forEach(o=>{if(o!==d
 })();
 </script>
 <script src="/v4/vendor/d3-geo.min.js?v=2f2b57b848"></script>
-<script src="/v4/app.js?v=9f4cb30127"></script>
+<script src="/v4/app.js?v=9ddf8a0add"></script>
 <script>
 /* hero: troca os pares de formas de pagamento nos tiles (roleta) */
 (()=>{const pay=document.querySelector('.hero h1 .pay');if(!pay||matchMedia('(prefers-reduced-motion: reduce)').matches)return;

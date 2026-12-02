@@ -345,7 +345,9 @@
     }
     frame();
   }
-  globe(document.getElementById("horizon"), { rh: 1.05, cx: 0.5, cy: 1.42, dim: 0.42, speed: 0.025, lat: -8, lon: -70, arcs: 12, mouse: true });
+  // no celular o globo desce para o pé da primeira dobra, como horizonte abaixo dos botões
+  const heroMobile = matchMedia("(max-width:720px)").matches;
+  globe(document.getElementById("horizon"), { rh: heroMobile ? 0.75 : 1.05, cx: 0.5, cy: heroMobile ? 1.4 : 1.42, dim: heroMobile ? 0.6 : 0.42, speed: 0.025, lat: -8, lon: -70, arcs: 12, mouse: true });
   // o globo de vendas fica bem abaixo da dobra: inicia na tarefa seguinte para não somar com o do hero
   setTimeout(() => globe(document.getElementById("globe2"), { radius: 0.47, lat: 22, lon: -145, arcs: 4, speed: 0.045, scroll: true, salesEl: document.getElementById("sales"), drag: true, network: true }));
 })();
