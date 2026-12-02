@@ -1,6 +1,6 @@
 ---
 title: Link de pago para vender en línea | Snapp Checkout
-description: Crea links de pago con checkout en 17 idiomas y acepta tarjeta, Pix, boleto y PayPal. Recibe directo en tu pasarela. 3% por venta aprobada, sin mensualidad.
+description: Crea links de pago con checkout en 18 idiomas y acepta tarjeta, Pix, boleto y PayPal. Recibe directo en tu pasarela. 3% por venta aprobada, sin mensualidad.
 h1: Link de pago con checkout completo
 nav: Link de pago
 card: Crea el link, compártelo y cobra con tarjeta, Pix, boleto o PayPal.
@@ -31,7 +31,7 @@ El link abre un checkout completo, con funciones que normalmente requieren una h
 
 - **Order bump** en la pantalla de pago y [upsell en un clic](/upsell-e-order-bump) después de la compra.
 - **Entrega automática**, con un correo de confirmación que lleva el archivo o el link del producto, o con acceso al [área de miembros](/area-de-membros).
-- **Checkout en 17 idiomas**, con la opción de detectar el idioma y la moneda según el país del comprador.
+- **Checkout en 18 idiomas**, con la opción de detectar el idioma y la moneda según el país del comprador.
 - **Seguimiento de anuncios** con el Pixel y la API de Conversiones de Meta, TikTok, Google Ads y Taboola.
 - **Recuperación de carritos** por correo para quien llenó sus datos y no pagó.
 - **Cupón de descuento** con vigencia y límite de usos.

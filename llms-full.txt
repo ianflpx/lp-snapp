@@ -8,7 +8,7 @@ Fatos principais:
 - **Preço**: 3% por venda aprovada. Sem mensalidade e sem taxa de adesão.
 - **Gateways**: Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag e dLocal Go. Mais de um gateway pode ficar ligado na mesma oferta.
 - **Formas de pagamento**: cartão, Apple Pay, Google Pay, Pix, boleto, PayPal e formas locais como Klarna, Affirm, Amazon Pay, Cash App Pay, Bancontact, BLIK, EPS, Satispay, MB WAY, Multibanco, Pay by Bank, OXXO e SPEI.
-- **Alcance**: ofertas em 16 moedas e checkout em 17 idiomas, com detecção opcional de idioma e moeda pelo país do comprador.
+- **Alcance**: ofertas em 16 moedas e checkout em 18 idiomas, com detecção opcional de idioma e moeda pelo país do comprador.
 - **Recursos**: order bump, upsell e downsell em um clique, assinaturas (diária, semanal, mensal ou anual), teste A/B, seis modelos de checkout, recuperação de carrinho por e-mail, cupom de desconto, domínio próprio, checkout embutido por iframe, área de membros, Pixel e API de Conversões (Meta, TikTok, Google Ads e Taboola), webhooks e chaves de API.
 - **Inteligência artificial**: servidor MCP para Claude e ChatGPT em `https://mcp.snappcheckout.com/mcp`, Criação com IA (a oferta pronta a partir de um pedido no chat), Assistente Snapp, Meta Ads com a venda real e Conquistas. Os quatro últimos são liberados conta a conta pela equipe do Snapp.
 - **Para quem**: produtores digitais e lojistas que vendem curso, e-book, mentoria, comunidade e assinatura, em especial quem anuncia na Meta, no TikTok e no Google e vende em mais de um idioma.
@@ -16,13 +16,13 @@ Fatos principais:
 - **Idioma do site**: português do Brasil.
 
 Contato: snappcheckout@gmail.com · Site: https://www.snappcheckout.com/ · Painel: https://admin.snappcheckout.com/login
-Atualizado em 2026-11-30.
+Atualizado em 2026-12-01.
 
 ---
 
 ## Link de pagamento com checkout completo
 
-> Crie links de pagamento com checkout em 17 idiomas e aceite cartão, Pix, boleto e PayPal. Receba direto no seu gateway. 3% por venda aprovada, sem mensalidade.
+> Crie links de pagamento com checkout em 18 idiomas e aceite cartão, Pix, boleto e PayPal. Receba direto no seu gateway. 3% por venda aprovada, sem mensalidade.
 
 Página: https://www.snappcheckout.com/link-de-pagamento
 
@@ -49,7 +49,7 @@ O link abre um checkout completo, com recursos que normalmente pedem ferramenta 
 
 - **Order bump** na tela do pagamento e [upsell em um clique](https://www.snappcheckout.com/upsell-e-order-bump) depois da compra.
 - **Entrega automática**, com e-mail de confirmação que leva o arquivo ou o link do produto, ou com acesso à [área de membros](https://www.snappcheckout.com/area-de-membros).
-- **Checkout em 17 idiomas**, com opção de detectar o idioma e a moeda pelo país do comprador.
+- **Checkout em 18 idiomas**, com opção de detectar o idioma e a moeda pelo país do comprador.
 - **Rastreamento de anúncios** com Pixel e API de Conversões da Meta, TikTok, Google Ads e Taboola.
 - **Recuperação de carrinho** por e-mail para quem preencheu os dados e não pagou.
 - **Cupom de desconto** com validade e limite de usos.
@@ -132,7 +132,7 @@ Cada oferta gera um [link de pagamento](https://www.snappcheckout.com/link-de-pa
 
 O mesmo checkout aceita cartão, Pix, boleto, PayPal, Apple Pay e Google Pay, conforme os gateways que você ligar: Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag e dLocal Go. A lista por gateway está na página de [link de pagamento](https://www.snappcheckout.com/link-de-pagamento).
 
-Para vender fora do Brasil, crie ofertas em 16 moedas e use um checkout disponível em 17 idiomas. Os detalhes estão em [vender no exterior](https://www.snappcheckout.com/vender-no-exterior).
+Para vender fora do Brasil, crie ofertas em 16 moedas e use um checkout disponível em 18 idiomas. Os detalhes estão em [vender no exterior](https://www.snappcheckout.com/vender-no-exterior).
 
 ### Entrega e pós-venda
 
@@ -318,11 +318,11 @@ Sim. Com a compra em um clique do PayPal ligada, o upsell de pagamento único é
 
 ## Ofertas em 16 moedas para vender no exterior
 
-> Ofertas em 16 moedas e checkout em 17 idiomas para vender com Stripe ou PayPal. A detecção de idioma e moeda por país é opcional.
+> Ofertas em 16 moedas e checkout em 18 idiomas para vender com Stripe ou PayPal. A detecção de idioma e moeda por país é opcional.
 
 Página: https://www.snappcheckout.com/vender-no-exterior
 
-Com o Snapp, você define o preço da oferta em uma das 16 moedas do painel e escolhe um dos 17 idiomas para o checkout. Você recebe os pagamentos direto na sua conta Stripe ou PayPal.
+Com o Snapp, você define o preço da oferta em uma das 16 moedas do painel e escolhe um dos 18 idiomas para o checkout. Você recebe os pagamentos direto na sua conta Stripe ou PayPal.
 
 ### O que muda quando você vende para fora
 
@@ -336,7 +336,7 @@ Com a detecção de moeda ligada, o checkout pode exibir o preço na moeda local
 
 ### Idiomas
 
-O checkout está traduzido para 17 idiomas: português, inglês, espanhol, francês, italiano, alemão, polonês, tcheco, eslovaco, húngaro, romeno, búlgaro, grego, croata, sérvio, japonês e coreano.
+O checkout está traduzido para 18 idiomas: português do Brasil, português de Portugal, inglês, espanhol, francês, italiano, alemão, polonês, tcheco, eslovaco, húngaro, romeno, búlgaro, grego, croata, sérvio, japonês e coreano.
 
 Você escolhe o idioma da oferta ou deixa o checkout detectar pelo país do comprador. Os e-mails da compra saem no mesmo idioma, e a [área de membros](https://www.snappcheckout.com/area-de-membros) tem uma versão para cada um deles.
 
@@ -367,7 +367,7 @@ Em qualquer país onde a Stripe ou o PayPal aceitem pagamento, o que hoje passa 
 
 #### O checkout é traduzido automaticamente?
 
-Os textos do checkout já vêm traduzidos nos 17 idiomas. O nome e a descrição do produto você escreve no idioma da oferta.
+Os textos do checkout já vêm traduzidos nos 18 idiomas. O nome e a descrição do produto você escreve no idioma da oferta.
 
 #### Posso vender a mesma oferta em vários idiomas?
 
@@ -482,7 +482,7 @@ O aluno entra pelo link pessoal que chega por e-mail e pode usar até 3 aparelho
 
 ### Uma área por idioma
 
-A área de membros tem versões por idioma, nos 17 idiomas do checkout. Quem vende a mesma oferta em português e em inglês entrega cada comprador na versão dele.
+A área de membros tem versões por idioma, em 17 idiomas. Quem vende a mesma oferta em português e em inglês entrega cada comprador na versão dele.
 
 ### Com a sua marca
 
@@ -516,7 +516,7 @@ Em até 3. A partir do quarto, a área pede um código enviado para o e-mail do 
 
 #### Posso ter a área em mais de um idioma?
 
-Sim. Cada área pode ter versões nos 17 idiomas do checkout.
+Sim. Cada área pode ter versões em 17 idiomas.
 
 ---
 
@@ -530,7 +530,7 @@ O Snapp cobra 3% sobre cada venda aprovada. Não há mensalidade nem taxa de ade
 
 ### O que faz parte de toda conta
 
-- Ofertas em 16 moedas e checkout em 17 idiomas, com seis modelos de layout e [link de pagamento](https://www.snappcheckout.com/link-de-pagamento)
+- Ofertas em 16 moedas e checkout em 18 idiomas, com seis modelos de layout e [link de pagamento](https://www.snappcheckout.com/link-de-pagamento)
 - Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag e dLocal Go
 - Order bump e [upsell e downsell em um clique](https://www.snappcheckout.com/upsell-e-order-bump)
 - Assinaturas recorrentes
@@ -715,7 +715,7 @@ Cada campo a mais é mais uma etapa para o comprador. Ligue só os que você usa
 
 ### Idioma, moeda e domínio
 
-O checkout está disponível em 17 idiomas. Com a detecção automática ligada, ele identifica o país do visitante pelo IP e abre no idioma dele. O idioma que você escolheu na oferta fica como reserva.
+O checkout está disponível em 18 idiomas. Com a detecção automática ligada, ele identifica o país do visitante pelo IP e abre no idioma dele. O idioma que você escolheu na oferta fica como reserva.
 
 A detecção de moeda mostra o preço na moeda local quando ela é compatível e há câmbio disponível. Mais em [vender no exterior](https://www.snappcheckout.com/vender-no-exterior).
 
@@ -875,7 +875,7 @@ Gere uma compra teste na oferta. O link percorre o checkout completo com as auto
 
 Página: https://www.snappcheckout.com/docs/webhooks
 Markdown: https://www.snappcheckout.com/docs/webhooks.md
-Atualizado em 2026-11-30.
+Atualizado em 2026-12-01.
 
 Esta página descreve o contrato completo do webhook do Snapp Checkout: como o envio é feito, quais eventos existem e quando cada um sai, quais gateways disparam cada evento, o significado de cada campo do JSON e como receber os eventos com segurança. Ela vale tanto para quem programa a integração quanto para a IA que vai montá-la.
 
@@ -1040,7 +1040,7 @@ Todos os eventos `purchase.*`, `subscription.*`, `payment.pending` e `payment.fa
 | `offer.name` | string | Nome da oferta |
 | `offer.slug` | string | Identificador da oferta no link do checkout |
 | `offer.currency` | string | Moeda da oferta |
-| `offer.language` | string | Idioma do checkout (`pt`, `en`, `es`...) |
+| `offer.language` | string | Idioma do checkout (`pt` = português do Brasil, `pt-PT` = de Portugal, `en`, `es`...) |
 | `offer.product` | object | Produto principal como está cadastrado hoje: `name`, `customId`, `priceInCents`, `price` |
 | `offer.orderBumps` | array | Order bumps **cadastrados** na oferta, comprados ou não: `id`, `name`, `customId`, `priceInCents`, `price` |
 | `product` | object | Produto principal **desta venda**: `name`, `customId`, `priceInCents`, `price` |

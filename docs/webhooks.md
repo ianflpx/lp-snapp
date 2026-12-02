@@ -4,7 +4,7 @@
 
 Página: https://www.snappcheckout.com/docs/webhooks
 Markdown: https://www.snappcheckout.com/docs/webhooks.md
-Atualizado em 2026-11-30.
+Atualizado em 2026-12-01.
 
 Esta página descreve o contrato completo do webhook do Snapp Checkout: como o envio é feito, quais eventos existem e quando cada um sai, quais gateways disparam cada evento, o significado de cada campo do JSON e como receber os eventos com segurança. Ela vale tanto para quem programa a integração quanto para a IA que vai montá-la.
 
@@ -169,7 +169,7 @@ Todos os eventos `purchase.*`, `subscription.*`, `payment.pending` e `payment.fa
 | `offer.name` | string | Nome da oferta |
 | `offer.slug` | string | Identificador da oferta no link do checkout |
 | `offer.currency` | string | Moeda da oferta |
-| `offer.language` | string | Idioma do checkout (`pt`, `en`, `es`...) |
+| `offer.language` | string | Idioma do checkout (`pt` = português do Brasil, `pt-PT` = de Portugal, `en`, `es`...) |
 | `offer.product` | object | Produto principal como está cadastrado hoje: `name`, `customId`, `priceInCents`, `price` |
 | `offer.orderBumps` | array | Order bumps **cadastrados** na oferta, comprados ou não: `id`, `name`, `customId`, `priceInCents`, `price` |
 | `product` | object | Produto principal **desta venda**: `name`, `customId`, `priceInCents`, `price` |

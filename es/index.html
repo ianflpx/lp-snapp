@@ -141,10 +141,10 @@
    "applicationCategory": "BusinessApplication",
    "applicationSubCategory": "Checkout y link de pago",
    "operatingSystem": "Web",
-   "description": "Checkout y link de pago para infoproductos. El vendedor conecta su propia cuenta de Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag o dLocal Go y recibe el dinero directamente en ella. Incluye order bump, upsell y downsell en un clic, suscripciones, pruebas A/B, área de miembros, correos automáticos, checkout en 17 idiomas y servidor MCP para Claude y ChatGPT. 3% por venta aprobada, sin mensualidad.",
+   "description": "Checkout y link de pago para infoproductos. El vendedor conecta su propia cuenta de Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag o dLocal Go y recibe el dinero directamente en ella. Incluye order bump, upsell y downsell en un clic, suscripciones, pruebas A/B, área de miembros, correos automáticos, checkout en 18 idiomas y servidor MCP para Claude y ChatGPT. 3% por venta aprobada, sin mensualidad.",
    "featureList": [
     "Link de pago",
-    "Checkout en 17 idiomas",
+    "Checkout en 18 idiomas",
     "Ofertas en 16 monedas",
     "Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag y dLocal Go",
     "Tarjeta, Pix, boleto, PayPal, Apple Pay y Google Pay",
@@ -377,7 +377,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opa
 .world .sale i{position:absolute;left:calc(50% + var(--sale-pin-x,0px));bottom:-14px;width:1px;height:14px;background:linear-gradient(180deg,rgba(254,210,23,.8),transparent)}
 .flag-row:where(:not(.v3x *)){display:flex;justify-content:center;gap:clamp(10px,1.6vw,22px);flex-wrap:wrap;margin-top:30px}
 .flag-row span:where(:not(.v3x *)){display:flex;flex-direction:column;align-items:center;gap:7px;width:64px}
-.flag-row img:where(:not(.v3x *)){width:40px;height:auto;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);transition:transform .4s var(--ease)}
+.flag-row img:where(:not(.v3x *)){width:40px;height:28px;object-fit:cover;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);transition:transform .4s var(--ease)}
 .flag-row span:hover img:where(:not(.v3x *)){transform:translateY(-4px) scale(1.08)}
 .flag-row small:where(:not(.v3x *)){font-size:10.5px;color:var(--ink-3);white-space:nowrap}
 .flag-row .more b:where(:not(.v3x *)){display:grid;place-items:center;width:40px;height:28px;border-radius:6px;border:1px solid rgba(254,210,23,.4);color:var(--yellow);font-size:11px;font-weight:600}
@@ -440,7 +440,7 @@ html.lenis:where(:not(.v3x *)),html.lenis body:where(:not(.v3x *)){height:auto}
 .hero .wrap:where(:not(.v3x *)),.hero .bg:where(:not(.v3x *)){will-change:transform,opacity}
 
 </style>
-<link rel="stylesheet" href="/v4/v3.css?v=caa9ebd364">
+<link rel="stylesheet" href="/v4/v3.css?v=5daff11d93">
 <style>
 /* ── ajustes da v4 (os blocos .v3x vêm de /v4/v3.css, gerado da v3) ── */
 html{scroll-padding-top:96px}
@@ -515,6 +515,7 @@ html{scroll-padding-top:96px}
 }
 
 /* Integrações */
+.integ4{padding-bottom:clamp(16px,3.5vw,48px)} /* respiro extra antes do FAQ: menor no mobile */
 .integ4 .marquee-wrap{padding-block:18px}
 .integ4 .marquee-wrap + .marquee-wrap{margin-top:12px}
 .integ4 .track{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(20px,4vw,56px);padding-inline:20px}
@@ -779,7 +780,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
         <a class="nav__item" href="/es/area-de-miembros"><span class="ico-sq"><svg class="ico"><use href="#i-play-screen"/></svg></span><span><b>Área de miembros</b><small>Clases y archivos en un área propia, que se libera cuando se confirma el pago.</small></span></a>
         <a class="nav__item" href="/es/contracargos"><span class="ico-sq"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Contracargos y disputas</b><small>Plazo de cada disputa, pruebas de la venta, expediente en PDF y envío de la defensa a la pasarela.</small></span></a>
         <a class="nav__item" href="/es/webhooks"><span class="ico-sq"><svg class="ico"><use href="#i-send"/></svg></span><span><b>Webhooks</b><small>Ventas, reembolsos, suscripciones y embudo en JSON, con registro y reenvío de cada envío.</small></span></a>
-        <a class="nav__item" href="/es/vender-internacionalmente"><span class="ico-sq"><svg class="ico"><use href="#i-globe"/></svg></span><span><b>Vender en otros países</b><small>Ofertas en 16 monedas y checkout en 17 idiomas, con medios de pago locales.</small></span></a>
+        <a class="nav__item" href="/es/vender-internacionalmente"><span class="ico-sq"><svg class="ico"><use href="#i-globe"/></svg></span><span><b>Vender en otros países</b><small>Ofertas en 16 monedas y checkout en 18 idiomas, con medios de pago locales.</small></span></a>
         <a class="nav__item nav__item--desk" href="/es/precios"><span class="ico-sq"><svg class="ico"><use href="#i-percent"/></svg></span><span><b>Precios y tarifas</b><small>3% por venta aprobada, sin mensualidad ni costo de activación.</small></span></a>
       </div>
       <div class="nav__menu-links">
@@ -923,10 +924,10 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
     <h3 class="banner__label"><span class="ico-sq"><svg class="ico"><use href="#i-globe"/></svg></span>Multimoneda</h3>
     <a class="banner__go" href="/es/vender-internacionalmente" aria-label="Conocer la venta en varias monedas"></a>
   </div>
-  <p class="banner__text">Vende a más de 180 países, en 16 monedas y con checkout en 17 idiomas.</p>
+  <p class="banner__text">Vende a más de 180 países, en 16 monedas y con checkout en 18 idiomas.</p>
   <div class="banner__media" role="img" aria-label="Mapamundi con el precio de la misma oferta en once ciudades: R$ 97 en São Paulo, US$ 27 en Nueva York, MX$ 499 en Ciudad de México, COL$ 99.900 en Bogotá, S/ 99 en Lima, € 25 en Lisboa y en Berlín, zł 99 en Varsovia, ₺ 999 en Estambul, ₩ 35.000 en Seúl y ¥ 3.900 en Tokio. Un arco punteado lleva cada venta hasta tu cuenta, que suma once ventas.">
     <div class="mapa">
-      <img class="mapa__land" src="/v4/images/world-map.svg" width="1008" height="454" alt="" loading="lazy">
+      <img class="mapa__land" src="/v4/images/world-map.svg?v=2" width="1008" height="454" alt="" loading="lazy">
       <!-- coordenadas impressas por .design/v3/tools/build-map.mjs; todo arco sai da conta e termina na cidade.
            --k é a ordem em que as vendas disparam -->
       <svg class="mapa__arcs" viewBox="0 0 1008 454" aria-hidden="true" focusable="false">
@@ -986,7 +987,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
       <span class="mapa__pin mapa__wide mapa__pin--dt" style="--x:92.46%;--y:32.82%;--n:10;--k:3"><span class="chip"><img class="mapa__flag" src="/v4/images/flags/jp.png" width="80" height="53" alt="" loading="lazy">¥ 3.900</span></span>
 
       <span class="mapa__conta" style="--x:37.2%;--y:70.48%"><span class="chip chip--dark"><img src="/v4/images/logo-s-mark.svg" width="14" height="15" alt="" loading="lazy">Tu cuenta<span class="mapa__count"><span class="mapa__roll"><span>0 ventas</span><span>1 venta</span><span>2 ventas</span><span>3 ventas</span><span>4 ventas</span><span>5 ventas</span><span>6 ventas</span><span>7 ventas</span><span>8 ventas</span><span>9 ventas</span><span>10 ventas</span><span>11 ventas</span></span></span></span></span></span>
-      <p class="mapa__legend"><span><b>16</b>monedas</span><span><b>17</b>idiomas</span><span><b>+180</b>países</span></p>
+      <p class="mapa__legend"><span><b>16</b>monedas</span><span><b>18</b>idiomas</span><span><b>+180</b>países</span></p>
     </div>
   </div>
 </article>
@@ -1234,7 +1235,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Sin mensualidad</b> ni costo de activación</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Dinero directo en tu cuenta</b> de la pasarela</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Varias pasarelas</b> en el mismo checkout</span></li>
-        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Ofertas en 16 monedas</b> y checkout en 17 idiomas</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Ofertas en 16 monedas</b> y checkout en 18 idiomas</span></li>
       </ul>
       <div class="preco__actions">
         <a class="cta-btn" href="https://admin.snappcheckout.com/login">Comenzar ahora<span class="cta-btn__go"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
@@ -1798,6 +1799,6 @@ const step=()=>{if(document.hidden)return;i=(i+1)%seq.length;
   seq[i].forEach((k,j)=>{if(k!==want[j])setTimeout(()=>swap(j,k),j*140)})};
 setTimeout(()=>{step();setInterval(step,2400)},1500)})();
 </script>
-<script src="/v4/v3.es.js?v=cbd218c36f"></script>
+<script src="/v4/v3.es.js?v=c225ce0b75"></script>
 </body>
 </html>

@@ -50,7 +50,7 @@ Cada campo a mais é mais uma etapa para o comprador. Ligue só os que você usa
 
 ## Idioma, moeda e domínio
 
-O checkout está disponível em 17 idiomas. Com a detecção automática ligada, ele identifica o país do visitante pelo IP e abre no idioma dele. O idioma que você escolheu na oferta fica como reserva.
+O checkout está disponível em 18 idiomas. Com a detecção automática ligada, ele identifica o país do visitante pelo IP e abre no idioma dele. O idioma que você escolheu na oferta fica como reserva.
 
 A detecção de moeda mostra o preço na moeda local quando ela é compatível e há câmbio disponível. Mais em [vender no exterior](/vender-no-exterior).
 

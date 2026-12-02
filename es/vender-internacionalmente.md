@@ -1,10 +1,10 @@
 # Ofertas en 16 monedas para vender en otros países
 
-> Ofertas en 16 monedas y checkout en 17 idiomas para vender con Stripe o PayPal. La detección del idioma y de la moneda según el país es opcional.
+> Ofertas en 16 monedas y checkout en 18 idiomas para vender con Stripe o PayPal. La detección del idioma y de la moneda según el país es opcional.
 
 Página: https://www.snappcheckout.com/es/vender-internacionalmente
 
-Con Snapp, defines el precio de la oferta en una de las 16 monedas del panel y eliges uno de los 17 idiomas para el checkout. Recibes los pagos directo en tu cuenta de Stripe o de PayPal.
+Con Snapp, defines el precio de la oferta en una de las 16 monedas del panel y eliges uno de los 18 idiomas para el checkout. Recibes los pagos directo en tu cuenta de Stripe o de PayPal.
 
 ## Qué cambia cuando vendes a otros países
 
@@ -18,7 +18,7 @@ Con la detección de moneda activada, el checkout puede mostrar el precio en la 
 
 ## Idiomas
 
-El checkout está traducido a 17 idiomas: portugués, inglés, español, francés, italiano, alemán, polaco, checo, eslovaco, húngaro, rumano, búlgaro, griego, croata, serbio, japonés y coreano.
+El checkout está traducido a 18 idiomas: portugués de Brasil, portugués de Portugal, inglés, español, francés, italiano, alemán, polaco, checo, eslovaco, húngaro, rumano, búlgaro, griego, croata, serbio, japonés y coreano.
 
 Eliges el idioma de la oferta o dejas que el checkout lo detecte según el país del comprador. Los correos de la compra salen en el mismo idioma, y el [área de miembros](https://www.snappcheckout.com/es/area-de-miembros) tiene una versión para cada uno.
 
@@ -49,7 +49,7 @@ En cualquier país donde Stripe o PayPal acepten pagos, que hoy son más de 190 
 
 ### ¿El checkout se traduce automáticamente?
 
-Los textos del checkout ya vienen traducidos a los 17 idiomas. El nombre y la descripción del producto los escribes tú en el idioma de la oferta.
+Los textos del checkout ya vienen traducidos a los 18 idiomas. El nombre y la descripción del producto los escribes tú en el idioma de la oferta.
 
 ### ¿Puedo vender la misma oferta en varios idiomas?
 

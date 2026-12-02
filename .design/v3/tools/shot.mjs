@@ -3,6 +3,7 @@
 //   .design/v3/tools/shot.sh --url "http://127.0.0.1:8123/.design/v3/preview.html?p=01-hero" --w 1440 --out .design/v3/shots/b1-hero-1440.png
 // Opções:
 //   --w 1440 --h 900     viewport
+//   --dpr 2              densidade de pixels (padrão 1), para conferir nitidez
 //   --out arquivo.png    onde salvar (obrigatório, dentro de .design/v3/shots/)
 //   --sel ".classe"      captura só esse elemento (senão, o viewport)
 //   --full               página inteira (rola antes para disparar os reveals)
@@ -45,6 +46,7 @@ if (!chromium) { console.error("playwright-core com Chromium instalado não enco
 const browser = await chromium.launch();
 const ctx = await browser.newContext({
   viewport: { width: +(args.w || 1440), height: +(args.h || 900) },
+  deviceScaleFactor: +(args.dpr || 1),
   reducedMotion: args.reduced ? "reduce" : "no-preference",
 });
 const page = await ctx.newPage();

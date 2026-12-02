@@ -1,6 +1,6 @@
 # Link de pagamento com checkout completo
 
-> Crie links de pagamento com checkout em 17 idiomas e aceite cartão, Pix, boleto e PayPal. Receba direto no seu gateway. 3% por venda aprovada, sem mensalidade.
+> Crie links de pagamento com checkout em 18 idiomas e aceite cartão, Pix, boleto e PayPal. Receba direto no seu gateway. 3% por venda aprovada, sem mensalidade.
 
 Página: https://www.snappcheckout.com/link-de-pagamento
 
@@ -27,7 +27,7 @@ O link abre um checkout completo, com recursos que normalmente pedem ferramenta 
 
 - **Order bump** na tela do pagamento e [upsell em um clique](https://www.snappcheckout.com/upsell-e-order-bump) depois da compra.
 - **Entrega automática**, com e-mail de confirmação que leva o arquivo ou o link do produto, ou com acesso à [área de membros](https://www.snappcheckout.com/area-de-membros).
-- **Checkout em 17 idiomas**, com opção de detectar o idioma e a moeda pelo país do comprador.
+- **Checkout em 18 idiomas**, com opção de detectar o idioma e a moeda pelo país do comprador.
 - **Rastreamento de anúncios** com Pixel e API de Conversões da Meta, TikTok, Google Ads e Taboola.
 - **Recuperação de carrinho** por e-mail para quem preencheu os dados e não pagou.
 - **Cupom de desconto** com validade e limite de usos.

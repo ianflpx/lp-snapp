@@ -26,7 +26,7 @@ Cada oferta gera um [link de pagamento](/link-de-pagamento) que você usa no an�
 
 O mesmo checkout aceita cartão, Pix, boleto, PayPal, Apple Pay e Google Pay, conforme os gateways que você ligar: Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag e dLocal Go. A lista por gateway está na página de [link de pagamento](/link-de-pagamento).
 
-Para vender fora do Brasil, crie ofertas em 16 moedas e use um checkout disponível em 17 idiomas. Os detalhes estão em [vender no exterior](/vender-no-exterior).
+Para vender fora do Brasil, crie ofertas em 16 moedas e use um checkout disponível em 18 idiomas. Os detalhes estão em [vender no exterior](/vender-no-exterior).
 
 ## Entrega e pós-venda
 

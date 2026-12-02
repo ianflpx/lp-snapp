@@ -1,14 +1,14 @@
 ---
 title: How to sell digital products internationally | Snapp Checkout
-description: Offers in 16 currencies and a checkout in 17 languages to sell with Stripe or PayPal. Detecting language and currency by country is optional.
+description: Offers in 16 currencies and a checkout in 18 languages to sell with Stripe or PayPal. Detecting language and currency by country is optional.
 h1: Offers in 16 currencies to sell internationally
 nav: Sell internationally
-card: Offers in 16 currencies and a checkout in 17 languages, with local payment methods.
+card: Offers in 16 currencies and a checkout in 18 languages, with local payment methods.
 related: checkout-stripe, checkout-paypal, checkout-para-infoprodutos
 slug: sell-internationally
 ---
 
-With Snapp, you set the offer price in one of the dashboard's 16 currencies and choose one of 17 languages for the checkout. Payments go straight to your Stripe or PayPal account.
+With Snapp, you set the offer price in one of the dashboard's 16 currencies and choose one of 18 languages for the checkout. Payments go straight to your Stripe or PayPal account.
 
 ## What changes when you sell abroad
 
@@ -22,7 +22,7 @@ With currency detection on, the checkout can show the price in the local currenc
 
 ## Languages
 
-The checkout is translated into 17 languages: Portuguese, English, Spanish, French, Italian, German, Polish, Czech, Slovak, Hungarian, Romanian, Bulgarian, Greek, Croatian, Serbian, Japanese and Korean.
+The checkout is translated into 18 languages: Brazilian Portuguese, European Portuguese, English, Spanish, French, Italian, German, Polish, Czech, Slovak, Hungarian, Romanian, Bulgarian, Greek, Croatian, Serbian, Japanese and Korean.
 
 You choose the offer's language or let the checkout detect it from the buyer's country. Purchase emails go out in the same language, and the [membership area](/area-de-membros) has a version for each one.
 
@@ -53,7 +53,7 @@ Any country where Stripe or PayPal accepts payments, which today is more than 19
 
 ### Is the checkout translated automatically?
 
-The checkout text already comes translated into all 17 languages. You write the product name and description in the offer's language.
+The checkout text already comes translated into all 18 languages. You write the product name and description in the offer's language.
 
 ### Can I sell the same offer in several languages?
 

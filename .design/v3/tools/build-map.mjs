@@ -1,4 +1,4 @@
-// Gera v3/images/world-map.svg para o banner Multi-moeda: uma malha sutil de paralelos e meridianos e, por cima,
+// Gera v4/images/world-map.svg para o banner Multi-moeda: uma malha sutil de paralelos e meridianos e, por cima,
 // os continentes numa silhueta só (sem fronteiras, sem a Antártida), em geoNaturalEarth1, já recortados no quadro
 // da mídia e com a cor embutida. Imprime também a posição das cidades (em % do quadro) e os arcos até a conta,
 // para colar na parte 13: as 11 cidades com pílula, todas de moedas da lista de 16.
@@ -23,7 +23,7 @@ const W = 1008, H = 454;
 const WORLD_W = 1370;        // largura dos 360° nessa escala: o mapa passa das duas laterais
 const CENTER = [20, 18];     // longitude e latitude que caem no centro do quadro
 const FILL = "#0a0a0b", OPACITY = 0.1;
-const EPS = 0.45;            // tolerância da simplificação, em px de design
+const EPS = 0.8;             // tolerância da simplificação, em px de design
 const ACCOUNT = [-14, -3];   // "Sua conta": Atlântico equatorial, onde os arcos convergem
 // [nome, lon, lat, flecha do arco em fração da corda (positivo curva para a direita de quem vai da cidade à conta)]
 const CITIES = [
@@ -45,7 +45,7 @@ const c = projection(CENTER);
 projection.translate([W / 2 - c[0], H / 2 - c[1]]).clipExtent([[-6, -6], [W + 6, H + 6]]);
 
 // dissolve as fronteiras: uma topologia dos países e a união de todos eles
-const world = JSON.parse(readFileSync(join(repo, "v2/images/world-countries.json"), "utf8"));
+const world = JSON.parse(readFileSync(join(repo, "v4/images/world-countries.json"), "utf8"));
 const features = world.features.filter((f) => f.properties.n !== "Antarctica");
 assert(features.length === world.features.length - 1, "não achei a Antártida para tirar");
 const topo = topology({ land: { type: "FeatureCollection", features } });
@@ -71,18 +71,30 @@ function simplify(pts) {
 }
 const area = (r) => Math.abs(r.reduce((s, p, i) => s + p[0] * r[(i + 1) % r.length][1] - r[(i + 1) % r.length][0] * p[1], 0)) / 2;
 
-// o d3 devolve "Mx,yLx,y…Z" por trecho; cada um vira inteiros relativos, que é o formato mais curto
-const num = (n, first) => (n < 0 || first ? "" : " ") + n;
+// o d3 devolve "Mx,yLx,y…Z" por trecho. Cada trecho sai como curva: os vértices viram pontos de controle de
+// quadráticas que passam pelo meio de cada segmento, então a costa e a malha não mostram quina em tela retina.
+// Coordenadas em décimos de px, relativas, que é o formato mais curto.
+const num = (n, first) => { const t = String(n / 10).replace(/^(-?)0\./, "$1."); return (n < 0 || first ? "" : " ") + t; };
+const mid = (a, b) => [Math.round((a[0] + b[0]) / 2), Math.round((a[1] + b[1]) / 2)];
 let points = 0;
 function compact(path, closed) {
   let d = "";
   for (const piece of path.split("M").slice(1)) {
     let pts = piece.replace("Z", "").split("L").map((p) => p.split(",").map(Number));
-    pts = simplify(pts).map((p) => p.map(Math.round)).filter((p, i, a) => !i || p[0] !== a[i - 1][0] || p[1] !== a[i - 1][1]);
+    pts = simplify(pts).map((p) => p.map((n) => Math.round(n * 10))).filter((p, i, a) => !i || p[0] !== a[i - 1][0] || p[1] !== a[i - 1][1]);
     if (closed && pts.length > 1 && pts[0][0] === pts.at(-1)[0] && pts[0][1] === pts.at(-1)[1]) pts.pop();
-    if (closed ? pts.length < 3 || area(pts) < 2 : pts.length < 2) continue; // ilhota menor que 2 px² some
+    if (closed ? pts.length < 3 || area(pts) < 200 : pts.length < 2) continue; // ilhota menor que 2 px² some
     points += pts.length;
-    d += "M" + pts[0][0] + num(pts[0][1]) + "l" + pts.slice(1).map((p, i) => num(p[0] - pts[i][0], !i) + num(p[1] - pts[i][1])).join("") + (closed ? "z" : "");
+    let at = closed ? mid(pts.at(-1), pts[0]) : pts[0];
+    d += "M" + num(at[0], true) + num(at[1]);
+    const rel = (p) => num(p[0] - at[0], true) + num(p[1] - at[1]);
+    for (let i = closed ? 0 : 1; i < pts.length; i++) {
+      const last = !closed && i === pts.length - 1;
+      const to = last ? pts[i] : mid(pts[i], pts[(i + 1) % pts.length]);
+      d += last ? "l" + rel(to) : "q" + rel(pts[i]) + " " + rel(to).trimStart();
+      at = to;
+    }
+    if (closed) d += "z";
   }
   assert(d && !/NaN/.test(d), "coordenada inválida no caminho");
   return d;
@@ -91,7 +103,7 @@ const d = compact(geoPath(projection)(land), true);
 const grid = compact(geoPath(projection)(geoGraticule().step([20, 20])()), false);
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><path fill="none" stroke="${FILL}" stroke-opacity="0.07" d="${grid}"/><path fill="${FILL}" fill-opacity="${OPACITY}" d="${d}"/></svg>\n`;
-const out = join(repo, "v3/images/world-map.svg");
+const out = join(repo, "v4/images/world-map.svg");
 writeFileSync(out, svg);
 assert(svg.length < 60000, "world-map.svg passou de 60 KB");
 console.log(`${out}: ${(svg.length / 1024).toFixed(1)} KB, ${points} pontos, viewBox 0 0 ${W} ${H}`);

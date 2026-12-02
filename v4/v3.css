@@ -516,7 +516,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .mapa__conta img {width: 0.95em; height: 1.05em;}
 .v3x .mapa__count {height: 1.2em; margin-left: 0.3em; padding-left: 0.75em; border-left: 1px solid rgba(255, 255, 255, 0.26); overflow: hidden; color: var(--yellow); font-variant-numeric: tabular-nums;}
 .v3x .mapa__roll {display: grid; grid-auto-rows: 1.2em; translate: 0 calc(-11 / 12 * 100%);}
-.v3x .mapa__legend {position: absolute; right: calc(100% - 100cqw + 4.6cqw); bottom: 4cqw; display: flex; color: var(--b-muted); font: 500 11px / 1.2 var(--mono); letter-spacing: 0.02em; text-transform: uppercase;}
+.v3x .mapa__legend {position: absolute; right: calc(100% - 100cqw + 4.6cqw); bottom: 4cqw; display: none; color: var(--b-muted); font: 500 11px / 1.2 var(--mono); letter-spacing: 0.02em; text-transform: uppercase;}
 .v3x .mapa__legend span + span {margin-left: 0.7em; padding-left: 0.7em; border-left: 1px solid var(--b-tint);}
 .v3x .mapa__legend b {display: block; margin-bottom: 0.2em; color: var(--b-fg); font: 800 1.65em / 1 var(--font); letter-spacing: -0.02em;}
 @container (min-width: 640px) {
@@ -527,7 +527,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .mapa__pin--dt {--tx: -50%; --ty: calc(-100% - 0.9em);}
 .v3x .mapa__pin--dl {--tx: calc(-100% - 0.9em); --ty: -50%;}
 .v3x .mapa__pin--dr {--tx: 0.9em; --ty: -50%;}
-.v3x .mapa__legend {right: 2.4cqw; bottom: 2.4cqw; font-size: max(11px, 1.1cqw);}
+.v3x .mapa__legend {display: flex; right: 2.4cqw; bottom: 2.4cqw; font-size: max(11px, 1.1cqw);}
 .v3x .mapa__legend span + span {margin-left: 1.1em; padding-left: 1.1em;}
 .v3x .mapa__legend b {font-size: 2em;}
 }
@@ -686,7 +686,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
   from { opacity: 0; translate: -50% 0.4em; }
   25% { opacity: 1; translate: -50% 0; }
   70% { opacity: 1; }
-  to { opacity: 0; translate: -50% -1.4em; }
+  to { opacity: 0; translate: -50% -0.25em; } /* o vão até o card do plano é de 1.8em: mais que isso e o selo bate nele */
 }
 .v3x #ia .banner__label {color: var(--b-fg);}
 .v3x #ia .banner__media {aspect-ratio: auto;} 
@@ -730,7 +730,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .ia__chips {position: absolute; left: var(--s5); bottom: calc(56 * var(--u)); z-index: 2; margin: 0; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none;}
 .v3x .ia .chatwin {position: absolute; left: 44cqw; right: var(--s5); top: calc(-68 * var(--u)); bottom: var(--s5); width: auto; height: auto; margin: 0; font-size: 1em;}
 }
-.v3x .banner__media:has(> .email) {aspect-ratio: 1.12; max-height: 430px;}
+.v3x .banner__media:has(> .email) {aspect-ratio: 1.12; min-height: 330px; max-height: 430px;}
 @media (min-width: 800px) {
 .v3x .banner__media:has(> .email) {aspect-ratio: 1.295; max-height: none;}
 }
@@ -746,9 +746,9 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .email__tab:active::before {scale: 0.95;}
 .v3x .email__views {flex: 1; min-height: 0; display: grid;}
 .v3x .email__panel {grid-area: 1 / 1; min-height: 0; display: flex; flex-direction: column; gap: 1.1em; padding: 0.5em var(--s5) 0;
-  transition: opacity 0.26s var(--ease), translate 0.36s var(--ease-out);}
+  transition: opacity 0.26s var(--ease) 0.08s, translate 0.36s var(--ease-out);}
 .v3x .email__panel[hidden] {display: none;}
-.v3x .email__panel.is-off {opacity: 0; translate: calc(var(--dir, 1) * 1.3em) 0;}
+.v3x .email__panel.is-off {opacity: 0; translate: calc(var(--dir, 1) * 1.3em) 0; transition-duration: 0.14s, 0.36s; transition-delay: 0s;}
 .v3x .email__flow {--gap: 1em; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--gap);}
 .v3x .email__node {position: relative; display: grid; align-content: start; gap: 0.5em; min-width: 0;}
 .v3x .email__badge {position: relative; display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 50%; color: var(--b-bg); box-shadow: inset 0 0 0 1.5px var(--b-tint);}
@@ -848,7 +848,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .ab__fld { height: 1.55em; border-radius: 0.4em; box-shadow: inset 0 0 0 1px #d6d6d1; }
 .v3x .ab__cta {
   height: 2em; margin-top: 0.15em; border-radius: 0.45em;
-  box-shadow: inset 0 0 0 1.5px var(--yellow);
+  background: linear-gradient(#0a0a0b, #0a0a0b) center / 2.4em 0.45em no-repeat, var(--yellow);
 }
 .v3x .ab__th { flex: none; width: 2.3em; aspect-ratio: 1; border-radius: 0.4em; background: radial-gradient(circle, var(--yellow) 0 0.38em, transparent calc(0.38em + 1px)) #111113; }
 .v3x .ab__txt { flex: 1; display: grid; gap: 0.3em; min-width: 0; }
@@ -1026,7 +1026,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 /* a seta checkout → upsell fica "ligada" desde o carregamento: tracejado correndo e pulso */
 .v3x .banner .up__link:not(.up__link--yes) i {animation: up-flow 0.6s linear infinite, up-pulse 1.2s ease-in-out infinite;}
 .v3x .up__badge .ico {font-size: 1.4em; stroke-width: 2.5;}
-.v3x .up__cur {position: absolute; z-index: 3; left: 64%; top: 1.6em; pointer-events: none;}
+.v3x .up__cur {position: absolute; z-index: 3; left: 87%; top: 2.3em; pointer-events: none;}
 .v3x .up__cur::before {content: ""; position: absolute; left: -1.1em; top: -1.1em; width: 2.2em; height: 2.2em; border-radius: 50%; background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 1.5px rgba(10, 10, 11, 0.3); opacity: 0;}
 .v3x .up__cur svg {display: block; width: 1.5em; height: 1.5em; margin: -0.19em 0 0 -0.31em; overflow: visible;
   fill: #fff; stroke: #111113; stroke-width: 1.6; stroke-linejoin: round; transform-origin: 20% 12%;}
@@ -1041,6 +1041,7 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .up__win {width: calc((100cqw - 2 * var(--s5) - 9.2em) / 3);}
 .v3x .up__page {grid-template-columns: 1fr; gap: 0.9em; padding: 1.1em;}
 .v3x .up__btns {margin-top: 1.2em;}
+.v3x .up__cur {top: 1.7em;}
 .v3x .up__cover {width: auto; height: var(--up-cover); border-radius: 0.8em; font-size: 1em;}
 .v3x .up__page--ok {gap: 0.85em; padding-top: 1.6em;}
 .v3x .up__badge {width: 3.2em; height: 3.2em;}

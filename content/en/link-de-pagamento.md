@@ -1,6 +1,6 @@
 ---
 title: Payment links for selling online | Snapp Checkout
-description: Create payment links with a checkout in 17 languages and accept cards, Pix, boleto and PayPal. Get paid in your gateway. 3% per approved sale, no monthly fee.
+description: Create payment links with a checkout in 18 languages and accept cards, Pix, boleto and PayPal. Get paid in your gateway. 3% per approved sale, no monthly fee.
 h1: Payment links with a complete checkout
 nav: Payment link
 card: Create the link, share it and get paid by card, Pix, boleto or PayPal.
@@ -31,7 +31,7 @@ The link opens a complete checkout, with features that usually take a separate t
 
 - **Order bump** on the payment screen and [one-click upsell](/upsell-e-order-bump) after the purchase.
 - **Automatic delivery**, with a confirmation email that carries the file or product link, or with access to the [membership area](/area-de-membros).
-- **Checkout in 17 languages**, with the option to detect language and currency from the buyer's country.
+- **Checkout in 18 languages**, with the option to detect language and currency from the buyer's country.
 - **Ad tracking** with the Meta Pixel and Conversions API, TikTok, Google Ads and Taboola.
 - **Cart recovery** by email for buyers who filled in their details and didn't pay.
 - **Discount coupons** with an expiration date and a usage limit.

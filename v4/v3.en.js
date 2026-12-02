@@ -131,6 +131,94 @@
     });
   })();
 
+  /* ── Ímã na descida: na primeira vez que a rolagem passa por uma linha de cards dos Recursos, ela desliza até
+     a linha ficar no centro da tela e segura de leve: para seguir, a roda precisa de uns cliques a mais. Subir,
+     clicar ou teclar soltam na hora; parado 1 s no card, solta sozinho. A barra de rolagem nunca some.
+     Só onde o Lenis roda (desktop com mouse, sem "reduzir movimento"). Só a roda/trackpad para baixo engata:
+     subir, teclado, barra de rolagem e link de âncora passam direto. */
+  (function () {
+    var banners = $$("#recursos .banner");
+    var tag = $('script[src*="/lenis"]');
+    if (!banners.length || !root.classList.contains("js-motion")) return;
+    if (window.__lenis) init(window.__lenis);
+    else if (tag) tag.addEventListener("load", function () { if (window.__lenis) init(window.__lenis); });
+
+    function init(lenis) {
+      var rows = null, pull = null, timer = 0, wheelAt = 0, down = false, abs = 0;
+      var EXTRA = 2, EXTRA_PX = 200; // cliques de roda absorvidos no card (o 3º segue), ou ~200px de trackpad
+      // shortcut: mede o card como aparece, com o transform (hoje igual antes e depois de abrir); se o reveal
+      // passar a mover o banner ao abrir, a medida feita antes do .is-in sai deslocada
+      function measure() {
+        var list = [];
+        banners.forEach(function (b) { // cards lado a lado no bento têm o mesmo topo e param juntos
+          var box = b.getBoundingClientRect(), t = box.top + scrollY;
+          var r = list.filter(function (r) { return Math.abs(r.t - t) < 4; })[0];
+          if (!r) list.push(r = { t: t, end: 0, els: [] });
+          r.els.push(b);
+          r.end = Math.max(r.end, box.bottom + scrollY);
+        });
+        list.forEach(function (r) { // cabe na tela: centraliza; mais alta que a tela: topo com respiro
+          var h = r.end - r.t;
+          r.y = Math.round(h < innerHeight - 48 ? r.t + h / 2 - innerHeight / 2 : r.t - 24);
+        });
+        return list;
+      }
+      function stale() { rows = null; }
+      new ResizeObserver(stale).observe(doc.body);
+      addEventListener("resize", stale);
+
+      // isLocked (não stop()): o Lenis engole a roda; o .lenis-stopped da home poria overflow:hidden e a barra sumiria
+      function free() { pull = null; clearTimeout(timer); lenis.isLocked = false; }
+      function idle(p, ms) { clearTimeout(timer); timer = setTimeout(function () { if (pull === p) free(); }, ms); }
+      // clique e tecla soltam na hora (o link de âncora usa o Lenis, que não anda travado)
+      addEventListener("pointerdown", function () { if (pull) free(); });
+      addEventListener("keydown", function () { if (pull) free(); });
+
+      lenis.on("virtual-scroll", function (e) {
+        if (e.event.type.indexOf("wheel") < 0) return;
+        var now = performance.now(), a = Math.abs(e.deltaY), p = pull;
+        if (p && e.deltaY < 0) free(); // subir nunca fica preso; o Lenis aplica este mesmo evento logo depois daqui
+        else if (p && p.at) {
+          // a inércia que trouxe até aqui chega em fluxo contínuo e só diminui: não conta. Conta o pedido novo
+          // (pausa entre eventos, valor que sobe ou roda de mouse girando)
+          if (!p.counting) p.counting = now - wheelAt > 80 || a > abs + 3 || (a >= abs && a >= 20);
+          if (p.counting) {
+            p.px += a;
+            if (now - p.tick > 60) { p.ticks++; p.tick = now; } // o trackpad manda ~60 eventos/s: vale 1 clique a cada 60ms
+            if (p.ticks > EXTRA || p.px > EXTRA_PX) free(); // este evento já rola a página
+          }
+          if (pull) idle(p, 1000);
+        }
+        wheelAt = now; down = e.deltaY > 0; abs = a;
+      });
+
+      lenis.on("scroll", function () {
+        if (pull || !down || performance.now() - wheelAt > 200) return;
+        rows = rows || measure();
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          // a marca fica no card: a lista de linhas é refeita quando o layout muda
+          if (r.els[0].__pulled || lenis.animatedScroll >= r.y) continue; // já puxou, ou ficou para trás (âncora, recarregar)
+          // ainda não chega, ou já vai parar exatamente na linha (o scrollTo do Lenis para o mesmo alvo nem anda)
+          if (lenis.targetScroll <= r.y) return;
+          r.els[0].__pulled = true;
+          var p = pull = { at: 0, counting: false, ticks: 0, px: 0, tick: 0 };
+          idle(p, 2500); // rede de segurança: nada fica travado se o deslize for interrompido
+          // fora do evento do Lenis: trocar a animação dentro do próprio onUpdate dele seria desfeito pelo reset
+          queueMicrotask(function () {
+            lenis.scrollTo(r.y, { lerp: 0.08, lock: true, force: true, onComplete: function () {
+              if (pull !== p) return;
+              p.at = performance.now();
+              lenis.isLocked = true; // o fim do deslize destrava o Lenis; trava de novo para a parada leve
+              idle(p, 1000);
+            } });
+          });
+          return;
+        }
+      });
+    }
+  })();
+
   /* ── Chat: a janela do Claude, usada no hero e no banner da IA ──
      V3.chat(root) devolve { play(cenario, aoPasso), show(cenario), stop() }.
      cenario = { user: "texto", tools: [["nome_da_ferramenta", "argumento"]], reply: "HTML",
@@ -195,7 +283,7 @@
         msgs.innerHTML = "";
         if (field) {
           field.classList.add("is-typing");
-          for (var i = 1; i <= sc.user.length; i++) { field.textContent = sc.user.slice(0, i); await wait(typeMs, id, 8); }
+          for (var i = 1; i <= sc.user.length; i++) { field.textContent = sc.user.slice(0, i); await wait(typeMs, id, typeMs); } // um tique por letra: em passos de 8ms arredondava para cima
           await wait(700, id);
           field.textContent = placeholder; field.classList.remove("is-typing");
         }
@@ -350,7 +438,7 @@
       card: { title: "Quick Guide · +$7", big: ["41%", "of orders add it", "#1 of 3 bumps"], rows: [["Sales", "217"], ["Revenue", "$1,519"]] } },
   ];
 
-  var chat = V3.chat(root, 58); // digitação 20% mais rápida que a do hero (72ms)
+  var chat = V3.chat(root, 52); // 20% mais rápida que antes (65ms reais por letra)
   var chips = Array.prototype.slice.call(root.querySelectorAll(".ia__chip"));
   var send = root.querySelector(".chatwin__send");
   var touched = false;
