@@ -62,6 +62,11 @@
   ],
   "redirects": [
     {
+      "source": "/ig",
+      "destination": "https://www.snappcheckout.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [
         { "type": "host", "value": "snappcheckout.com" }
