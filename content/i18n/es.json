@@ -28,7 +28,6 @@
  "Criação de ofertas com IA": "Creación de ofertas con IA",
  "Assistente de IA no painel": "Asistente de IA en el panel",
  "Relatório de Meta Ads com a venda real": "Informe de Meta Ads con las ventas reales",
- "Sem mensalidade. 3% por venda aprovada.": "Sin mensualidad. 3% por venta aprobada.",
  "Criar conta": "Crear cuenta",
  "O que é o Snapp Checkout?": "¿Qué es Snapp Checkout?",
  "O Snapp Checkout é uma plataforma de checkout e link de pagamento para quem vende infoprodutos e outros produtos digitais. Você conecta a sua conta de pagamento, publica a oferta e recebe direto no gateway.": "Snapp Checkout es una plataforma de checkout y link de pago para quienes venden infoproductos y otros productos digitales. Conectas tu cuenta de pagos, publicas la oferta y recibes el dinero directamente en tu pasarela.",
@@ -41,7 +40,6 @@
  "O Snapp tem área de membros?": "¿Snapp tiene área de miembros?",
  "Sim. A área de membros faz parte de toda conta e libera o acesso do comprador quando o pagamento é confirmado.": "Sí. El área de miembros viene en todas las cuentas y libera el acceso del comprador cuando se confirma el pago.",
  "Tem mensalidade?": "¿Hay mensualidad?",
- "Não. O modelo é simples: você paga apenas 3% por transação aprovada. Se não vender, não paga nada. Sem mensalidade, sem taxa de setup, sem custo oculto.": "No. Pagas solo 3% por transacción aprobada. Si no vendes, no pagas nada. No hay mensualidad, costo de activación ni costos ocultos.",
  "Pular para o conteúdo": "Saltar al contenido",
  "Snapp Checkout, início": "Snapp Checkout, inicio",
  "Principal": "Principal",
@@ -471,5 +469,8 @@
  "Início": "Inicio",
  "Formas de pagamento": "Métodos de pago",
  "Checkout que converte": "Checkout que convierte",
- "Checkout com IA": "Checkout con IA"
+ "Checkout com IA": "Checkout con IA",
+ "Não. Você paga só por transação aprovada: 3% no começo, caindo até 2% conforme você vende. Se não vender, não paga nada. Sem mensalidade, sem taxa de setup, sem custo oculto.": "No. Pagas solo por transacción aprobada: 3% al inicio, bajando hasta 2% a medida que vendes. Si no vendes, no pagas nada. Sin mensualidad, sin costo de activación, sin costos ocultos.",
+ "Sem mensalidade. 3% por venda aprovada, caindo até 2% conforme o volume vendido.": "Sin mensualidad. 3% por venta aprobada, bajando hasta 2% a medida que crece el volumen vendido.",
+ "<b>Cai até 2%</b> conforme você vende": "<b>Baja hasta 2%</b> a medida que vendes"
 }

@@ -28,7 +28,6 @@
  "Criação de ofertas com IA": "AI offer creation",
  "Assistente de IA no painel": "AI assistant in the dashboard",
  "Relatório de Meta Ads com a venda real": "Meta Ads report with real sales",
- "Sem mensalidade. 3% por venda aprovada.": "No monthly fee. 3% per approved sale.",
  "Criar conta": "Sign up",
  "O que é o Snapp Checkout?": "What is Snapp Checkout?",
  "O Snapp Checkout é uma plataforma de checkout e link de pagamento para quem vende infoprodutos e outros produtos digitais. Você conecta a sua conta de pagamento, publica a oferta e recebe direto no gateway.": "Snapp Checkout is a checkout and payment link platform for people who sell courses, e-books and other digital products. You connect your payment account, publish your offer and get paid directly through your gateway.",
@@ -41,7 +40,6 @@
  "O Snapp tem área de membros?": "Does Snapp have a membership area?",
  "Sim. A área de membros faz parte de toda conta e libera o acesso do comprador quando o pagamento é confirmado.": "Yes. Every account includes a membership area, and it unlocks the buyer's access as soon as the payment is confirmed.",
  "Tem mensalidade?": "Is there a monthly fee?",
- "Não. O modelo é simples: você paga apenas 3% por transação aprovada. Se não vender, não paga nada. Sem mensalidade, sem taxa de setup, sem custo oculto.": "No. You pay 3% per approved transaction, and that's it. If you don't sell, you don't pay anything. There's no monthly fee, setup fee or hidden cost.",
  "Pular para o conteúdo": "Skip to content",
  "Snapp Checkout, início": "Snapp Checkout, home",
  "Principal": "Main",
@@ -471,5 +469,8 @@
  "Início": "Home",
  "Formas de pagamento": "Payment methods",
  "Checkout que converte": "High-converting checkout",
- "Checkout com IA": "AI checkout"
+ "Checkout com IA": "AI checkout",
+ "Não. Você paga só por transação aprovada: 3% no começo, caindo até 2% conforme você vende. Se não vender, não paga nada. Sem mensalidade, sem taxa de setup, sem custo oculto.": "No. You only pay per approved transaction: 3% to start, dropping to 2% as you sell. If you don't sell, you don't pay anything. No monthly fee, no setup fee, no hidden costs.",
+ "Sem mensalidade. 3% por venda aprovada, caindo até 2% conforme o volume vendido.": "No monthly fee. 3% per approved sale, dropping to 2% as your sales volume grows.",
+ "<b>Cai até 2%</b> conforme você vende": "<b>Drops to 2%</b> as you sell"
 }

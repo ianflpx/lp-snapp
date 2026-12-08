@@ -7,7 +7,7 @@
   var $ = function (s, el) { return (el || doc).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); };
 
-  /* ── Nav: painel (dropdown no desktop, menu no mobile) e botão de voltar ao topo ── */
+  /* ── Nav: painel (dropdown no desktop, menu no mobile), esconder ao rolar para baixo e voltar ao rolar para cima ── */
   (function () {
     var nav = $("[data-nav]");
     if (!nav) return;
@@ -41,7 +41,7 @@
       (toggles.filter(function (t) { return t.offsetParent; })[0] || toggles[0]).focus();
     });
 
-    // o header fica sempre visível, para o "Começar agora" estar à mão; longe do topo, ao rolar para cima aparece o "voltar ao topo"
+    // longe do topo o header some ao rolar para baixo e volta ao rolar para cima, junto do "voltar ao topo"
     var top = doc.createElement("button");
     top.type = "button";
     top.className = "totop";
@@ -58,9 +58,11 @@
     addEventListener("scroll", function () {
       var y = scrollY;
       var far = y > 240;
-      if (!far) top.removeAttribute("data-show");
+      if (!far) { top.removeAttribute("data-show"); nav.removeAttribute("data-hidden"); }
       if (Math.abs(y - last) > 6) {
-        top.toggleAttribute("data-show", far && y < last);
+        var up = y < last;
+        top.toggleAttribute("data-show", far && up);
+        nav.toggleAttribute("data-hidden", far && !up && !nav.hasAttribute("data-open") && !nav.contains(doc.activeElement));
         last = y;
       }
     }, { passive: true });

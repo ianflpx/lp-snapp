@@ -5,7 +5,7 @@
 Fatos principais:
 
 - **O que é**: checkout, link de pagamento, área de membros e automação de pós-venda sobre a conta de gateway do vendedor. O Snapp não segura o valor da venda, que cai direto na conta do vendedor no gateway.
-- **Preço**: 3% por venda aprovada. Sem mensalidade e sem taxa de adesão.
+- **Preço**: 3% por venda aprovada, caindo por nível conforme o total vendido na conta (convertido para dólar): 2,9% a partir de US$ 10 mil, 2,8% de US$ 50 mil, 2,7% de US$ 100 mil, 2,6% de US$ 500 mil, 2,5% de US$ 1 milhão, 2,4% de US$ 2 milhões, 2,2% de US$ 4 milhões e 2,0% a partir de US$ 10 milhões. O nível nunca cai. Sem mensalidade e sem taxa de adesão.
 - **Gateways**: Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag e dLocal Go. Mais de um gateway pode ficar ligado na mesma oferta.
 - **Formas de pagamento**: cartão, Apple Pay, Google Pay, Pix, boleto, PayPal e formas locais como Klarna, Affirm, Amazon Pay, Cash App Pay, Bancontact, BLIK, EPS, Satispay, MB WAY, Multibanco, Pay by Bank, OXXO e SPEI.
 - **Alcance**: ofertas em 16 moedas e checkout em 18 idiomas, com detecção opcional de idioma e moeda pelo país do comprador.

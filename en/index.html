@@ -168,7 +168,7 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "BRL",
-    "description": "No monthly fee. 3% per approved sale.",
+    "description": "No monthly fee. 3% per approved sale, dropping to 2% as your sales volume grows.",
     "url": "https://www.snappcheckout.com/en/pricing"
    },
    "provider": {
@@ -233,7 +233,7 @@
      "name": "Is there a monthly fee?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. You pay 3% per approved transaction, and that's it. If you don't sell, you don't pay anything. There's no monthly fee, setup fee or hidden cost."
+      "text": "No. You only pay per approved transaction: 3% to start, dropping to 2% as you sell. If you don't sell, you don't pay anything. No monthly fee, no setup fee, no hidden costs."
      }
     }
    ]
@@ -1261,6 +1261,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
       <p class="preco__rate"><strong>3%</strong><span>per approved sale</span></p>
       <ul class="preco__rows">
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>No monthly fee</b> and no setup fee</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Drops to 2%</b> as you sell</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Money straight to your</b> gateway account</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Multiple gateways</b> in one checkout</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Offers in 16 currencies</b> and checkout in 18 languages</span></li>
@@ -1606,7 +1607,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
       <details><summary>Do I need a payment gateway account?<i></i></summary><div class="a"><div><p>Yes. You connect your own Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag or dLocal Go account. That's where you get paid, backed by the gateway's security and infrastructure.</p></div></div></details>
       <details><summary>How do I create a payment link?<i></i></summary><div class="a"><div><p>Create an offer with a name, price and currency, then copy the checkout link. You can put it in an ad, on WhatsApp, in an email or behind the button on your sales page.</p></div></div></details>
       <details><summary>Does Snapp have a membership area?<i></i></summary><div class="a"><div><p>Yes. Every account includes a membership area, and it unlocks the buyer's access as soon as the payment is confirmed.</p></div></div></details>
-      <details><summary>Is there a monthly fee?<i></i></summary><div class="a"><div><p>No. You pay 3% per approved transaction, and that's it. If you don't sell, you don't pay anything. There's no monthly fee, setup fee or hidden cost.</p></div></div></details>
+      <details><summary>Is there a monthly fee?<i></i></summary><div class="a"><div><p>No. You only pay per approved transaction: 3% to start, dropping to 2% as you sell. If you don't sell, you don't pay anything. No monthly fee, no setup fee, no hidden costs.</p></div></div></details>
     </div>
   </div>
 </section>
@@ -1831,6 +1832,6 @@ const step=()=>{if(document.hidden)return;i=(i+1)%seq.length;
   seq[i].forEach((k,j)=>{if(k!==want[j])setTimeout(()=>swap(j,k),j*140)})};
 setTimeout(()=>{step();setInterval(step,2400)},1500)})();
 </script>
-<script src="/v4/v3.en.js?v=0cc8dfe18a"></script>
+<script src="/v4/v3.en.js?v=ea4dc70f45"></script>
 </body>
 </html>

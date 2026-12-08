@@ -1,10 +1,10 @@
 # 3% por venda aprovada, sem mensalidade
 
-> O Snapp cobra 3% por venda aprovada e não tem mensalidade nem taxa de adesão. Veja como a taxa é cobrada e o que faz parte de toda conta.
+> O Snapp cobra 3% por venda aprovada, caindo até 2% conforme você vende, sem mensalidade nem taxa de adesão. Veja como a taxa é cobrada.
 
 Página: https://www.snappcheckout.com/precos
 
-O Snapp cobra 3% sobre cada venda aprovada. Não há mensalidade nem taxa de adesão, então o custo só existe quando a venda acontece.
+O Snapp cobra 3% sobre cada venda aprovada, e a taxa cai até 2% conforme você vende. Não há mensalidade nem taxa de adesão, então o custo só existe quando a venda acontece.
 
 ## O que faz parte de toda conta
 
@@ -18,12 +18,30 @@ O Snapp cobra 3% sobre cada venda aprovada. Não há mensalidade nem taxa de ade
 - Pixel e API de Conversões, webhooks e chaves de API
 - Conexão com Claude e ChatGPT por MCP
 
+## A taxa cai conforme você vende
+
+A taxa começa em 3% e diminui conforme cresce o total de vendas aprovadas da conta, somado desde a criação e convertido para dólar. A conta sobe de nível sozinha e a taxa nova passa a valer em até 15 minutos depois da venda que cruza o nível. Nível alcançado não volta, nem com reembolso.
+
+| Vendas aprovadas acumuladas | Taxa do Snapp |
+| --- | --- |
+| A partir de US$ 0 | 3,0% |
+| A partir de US$ 10 mil | 2,9% |
+| A partir de US$ 50 mil | 2,8% |
+| A partir de US$ 100 mil | 2,7% |
+| A partir de US$ 500 mil | 2,6% |
+| A partir de US$ 1 milhão | 2,5% |
+| A partir de US$ 2 milhões | 2,4% |
+| A partir de US$ 4 milhões | 2,2% |
+| A partir de US$ 10 milhões | 2,0% |
+
+O nível da conta aparece no topo do menu do painel. Cada venda guarda a taxa do momento em que foi feita. Contas com taxa combinada com a equipe do Snapp seguem a taxa combinada.
+
 ## As duas taxas de uma venda
 
 1. **Taxa do gateway.** É cobrada pela Stripe, pelo PayPal ou pelo gateway que você conectou, na tabela dele. O Snapp não recebe nada dessa taxa.
-2. **Taxa do Snapp.** São os 3% sobre o valor da venda aprovada.
+2. **Taxa do Snapp.** É a taxa do nível da sua conta, de 3% a 2%, sobre o valor da venda aprovada.
 
-Em uma venda de R$ 100,00, a taxa do Snapp é de R$ 3,00.
+Com a taxa de 3%, em uma venda de R$ 100,00 a taxa do Snapp é de R$ 3,00.
 
 ## Como a taxa do Snapp é cobrada
 
@@ -37,7 +55,11 @@ Em Taxas e Pagamentos você vê, por venda, o valor, a taxa do Snapp, a taxa do 
 
 ### Tem mensalidade ou taxa de adesão?
 
-Não. O Snapp cobra apenas os 3% por venda aprovada.
+Não. O Snapp cobra apenas a taxa por venda aprovada, que começa em 3% e cai até 2% conforme você vende.
+
+### A taxa diminui quando eu vendo mais?
+
+Sim. A taxa cai por nível, de 3% até 2%, conforme o total de vendas aprovadas da conta. A tabela completa está nesta página.
 
 ### Venda recusada ou não paga gera taxa?
 

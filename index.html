@@ -168,7 +168,7 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "BRL",
-    "description": "Sem mensalidade. 3% por venda aprovada.",
+    "description": "Sem mensalidade. 3% por venda aprovada, caindo até 2% conforme o volume vendido.",
     "url": "https://www.snappcheckout.com/precos"
    },
    "provider": {
@@ -233,7 +233,7 @@
      "name": "Tem mensalidade?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Não. O modelo é simples: você paga apenas 3% por transação aprovada. Se não vender, não paga nada. Sem mensalidade, sem taxa de setup, sem custo oculto."
+      "text": "Não. Você paga só por transação aprovada: 3% no começo, caindo até 2% conforme você vende. Se não vender, não paga nada. Sem mensalidade, sem taxa de setup, sem custo oculto."
      }
     }
    ]
@@ -1261,6 +1261,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
       <p class="preco__rate"><strong>3%</strong><span>por venda aprovada</span></p>
       <ul class="preco__rows">
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>R$ 0 de mensalidade</b> e de taxa de adesão</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Cai até 2%</b> conforme você vende</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Dinheiro direto na sua conta</b> no gateway</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Vários gateways</b> no mesmo checkout</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Ofertas em 16 moedas</b> e checkout em 18 idiomas</span></li>
@@ -1606,7 +1607,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
       <details><summary>Preciso ter conta em um gateway de pagamento?<i></i></summary><div class="a"><div><p>Sim. Você conecta a sua própria conta da Stripe, do PayPal, do Mercado Pago, da Efí, da Pagar.me, da Whop, do XPag ou do dLocal Go. É nela que você recebe, com a segurança e a infraestrutura do gateway.</p></div></div></details>
       <details><summary>Como crio um link de pagamento?<i></i></summary><div class="a"><div><p>Crie uma oferta com nome, preço e moeda e copie o link do checkout. O link pode ir no anúncio, no WhatsApp, no e-mail ou no botão da sua página de vendas.</p></div></div></details>
       <details><summary>O Snapp tem área de membros?<i></i></summary><div class="a"><div><p>Sim. A área de membros faz parte de toda conta e libera o acesso do comprador quando o pagamento é confirmado.</p></div></div></details>
-      <details><summary>Tem mensalidade?<i></i></summary><div class="a"><div><p>Não. O modelo é simples: você paga apenas 3% por transação aprovada. Se não vender, não paga nada. Sem mensalidade, sem taxa de setup, sem custo oculto.</p></div></div></details>
+      <details><summary>Tem mensalidade?<i></i></summary><div class="a"><div><p>Não. Você paga só por transação aprovada: 3% no começo, caindo até 2% conforme você vende. Se não vender, não paga nada. Sem mensalidade, sem taxa de setup, sem custo oculto.</p></div></div></details>
     </div>
   </div>
 </section>
@@ -1831,6 +1832,6 @@ const step=()=>{if(document.hidden)return;i=(i+1)%seq.length;
   seq[i].forEach((k,j)=>{if(k!==want[j])setTimeout(()=>swap(j,k),j*140)})};
 setTimeout(()=>{step();setInterval(step,2400)},1500)})();
 </script>
-<script src="/v4/v3.js?v=3af617979f"></script>
+<script src="/v4/v3.js?v=ef1657652d"></script>
 </body>
 </html>

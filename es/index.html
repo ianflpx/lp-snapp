@@ -168,7 +168,7 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "BRL",
-    "description": "Sin mensualidad. 3% por venta aprobada.",
+    "description": "Sin mensualidad. 3% por venta aprobada, bajando hasta 2% a medida que crece el volumen vendido.",
     "url": "https://www.snappcheckout.com/es/precios"
    },
    "provider": {
@@ -233,7 +233,7 @@
      "name": "¿Hay mensualidad?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Pagas solo 3% por transacción aprobada. Si no vendes, no pagas nada. No hay mensualidad, costo de activación ni costos ocultos."
+      "text": "No. Pagas solo por transacción aprobada: 3% al inicio, bajando hasta 2% a medida que vendes. Si no vendes, no pagas nada. Sin mensualidad, sin costo de activación, sin costos ocultos."
      }
     }
    ]
@@ -1261,6 +1261,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
       <p class="preco__rate"><strong>3%</strong><span>por venta aprobada</span></p>
       <ul class="preco__rows">
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Sin mensualidad</b> ni costo de activación</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Baja hasta 2%</b> a medida que vendes</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Dinero directo en tu cuenta</b> de la pasarela</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Varias pasarelas</b> en el mismo checkout</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Ofertas en 16 monedas</b> y checkout en 18 idiomas</span></li>
@@ -1606,7 +1607,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
       <details><summary>¿Necesito una cuenta en una pasarela de pago?<i></i></summary><div class="a"><div><p>Sí. Conectas tu propia cuenta de Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag o dLocal Go. Ahí es donde recibes el dinero, con la seguridad y la infraestructura de la pasarela.</p></div></div></details>
       <details><summary>¿Cómo creo un link de pago?<i></i></summary><div class="a"><div><p>Crea una oferta con nombre, precio y moneda y copia el link del checkout. Puedes usarlo en un anuncio, en WhatsApp, en un correo o en el botón de tu página de ventas.</p></div></div></details>
       <details><summary>¿Snapp tiene área de miembros?<i></i></summary><div class="a"><div><p>Sí. El área de miembros viene en todas las cuentas y libera el acceso del comprador cuando se confirma el pago.</p></div></div></details>
-      <details><summary>¿Hay mensualidad?<i></i></summary><div class="a"><div><p>No. Pagas solo 3% por transacción aprobada. Si no vendes, no pagas nada. No hay mensualidad, costo de activación ni costos ocultos.</p></div></div></details>
+      <details><summary>¿Hay mensualidad?<i></i></summary><div class="a"><div><p>No. Pagas solo por transacción aprobada: 3% al inicio, bajando hasta 2% a medida que vendes. Si no vendes, no pagas nada. Sin mensualidad, sin costo de activación, sin costos ocultos.</p></div></div></details>
     </div>
   </div>
 </section>
@@ -1831,6 +1832,6 @@ const step=()=>{if(document.hidden)return;i=(i+1)%seq.length;
   seq[i].forEach((k,j)=>{if(k!==want[j])setTimeout(()=>swap(j,k),j*140)})};
 setTimeout(()=>{step();setInterval(step,2400)},1500)})();
 </script>
-<script src="/v4/v3.es.js?v=55ad59f97e"></script>
+<script src="/v4/v3.es.js?v=56dcabbe32"></script>
 </body>
 </html>

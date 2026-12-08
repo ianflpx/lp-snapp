@@ -1,6 +1,6 @@
 ---
 title: Precios y comisiones: 3% por venta aprobada | Snapp Checkout
-description: Snapp cobra 3% por venta aprobada y no tiene mensualidad ni costo de activación. Mira cómo se cobra la comisión y todo lo que viene en cada cuenta.
+description: Snapp cobra 3% por venta aprobada, bajando hasta 2% a medida que vendes, sin mensualidad ni costo de activación. Mira cómo se cobra.
 h1: 3% por venta aprobada, sin mensualidad
 nav: Precios
 card: 3% por venta aprobada, sin mensualidad ni costo de activación.
@@ -8,7 +8,7 @@ related: link-de-pagamento, checkout-para-infoprodutos, area-de-membros
 slug: precios
 ---
 
-Snapp cobra 3% sobre cada venta aprobada. No hay mensualidad ni costo de activación, así que solo pagas cuando vendes.
+Snapp cobra 3% sobre cada venta aprobada, y la comisión baja hasta 2% a medida que vendes. No hay mensualidad ni costo de activación, así que solo pagas cuando vendes.
 
 ## Lo que viene en todas las cuentas
 
@@ -22,12 +22,30 @@ Snapp cobra 3% sobre cada venta aprobada. No hay mensualidad ni costo de activac
 - Pixel y API de Conversiones, webhooks y claves de API
 - Conexión con Claude y ChatGPT por MCP
 
+## La comisión baja a medida que vendes
+
+La comisión empieza en 3% y baja a medida que crece el total de ventas aprobadas de la cuenta, sumado desde su creación y convertido a dólares. La cuenta sube de nivel sola y la nueva comisión rige en hasta 15 minutos después de la venta que cruza el nivel. El nivel alcanzado no vuelve atrás, ni con reembolsos.
+
+| Ventas aprobadas acumuladas | Comisión de Snapp |
+| --- | --- |
+| Desde US$ 0 | 3,0% |
+| Desde US$ 10 mil | 2,9% |
+| Desde US$ 50 mil | 2,8% |
+| Desde US$ 100 mil | 2,7% |
+| Desde US$ 500 mil | 2,6% |
+| Desde US$ 1 millón | 2,5% |
+| Desde US$ 2 millones | 2,4% |
+| Desde US$ 4 millones | 2,2% |
+| Desde US$ 10 millones | 2,0% |
+
+El nivel de la cuenta aparece arriba del menú del panel. Cada venta guarda la comisión vigente cuando se hizo. Las cuentas con una comisión acordada con el equipo de Snapp siguen con esa comisión.
+
 ## Las dos comisiones de una venta
 
 1. **Comisión de la pasarela.** La cobra Stripe, PayPal o la pasarela de pago que conectaste, según su tarifa. Snapp no recibe nada de esa comisión.
-2. **Comisión de Snapp.** Es el 3% sobre el valor de la venta aprobada.
+2. **Comisión de Snapp.** Es la comisión del nivel de tu cuenta, de 3% a 2%, sobre el valor de la venta aprobada.
 
-En una venta de R$ 100,00, la comisión de Snapp es de R$ 3,00.
+Con la comisión de 3%, en una venta de R$ 100,00 la comisión de Snapp es de R$ 3,00.
 
 ## Cómo se cobra la comisión de Snapp
 
@@ -41,7 +59,11 @@ En Tarifas y pagos ves, por venta, el monto, la comisión de Snapp, la comisión
 
 ### ¿Hay mensualidad o costo de activación?
 
-No. Snapp cobra solo el 3% por venta aprobada.
+No. Snapp cobra solo una comisión por venta aprobada, que empieza en 3% y baja hasta 2% a medida que vendes.
+
+### ¿La comisión baja cuando vendo más?
+
+Sí. La comisión baja por nivel, de 3% a 2%, a medida que crece el total de ventas aprobadas de la cuenta. La tabla completa está en esta página.
 
 ### ¿Una venta rechazada o sin pagar genera comisión?
 
