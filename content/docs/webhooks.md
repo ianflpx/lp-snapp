@@ -3,6 +3,7 @@ title: Referência do webhook do Snapp: eventos e payload
 description: Contrato completo do webhook do Snapp Checkout: eventos, campos do JSON, exemplos, assinatura HMAC, reenvio, atribuição e receitas de integração.
 h1: Referência do webhook
 nav: Referência do webhook
+published: 2026-11-28
 ---
 
 Esta página descreve o contrato completo do webhook do Snapp Checkout: como o envio é feito, quais eventos existem e quando cada um sai, quais gateways disparam cada evento, o significado de cada campo do JSON e como receber os eventos com segurança. Ela vale tanto para quem programa a integração quanto para a IA que vai montá-la.

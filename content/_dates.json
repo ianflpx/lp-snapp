@@ -1,0 +1,150 @@
+{
+  "content/area-de-membros.md": {
+    "hash": "0f08f7dac1ad6253",
+    "date": "2026-12-02"
+  },
+  "content/chargeback.md": {
+    "hash": "a9c07fed591d1100",
+    "date": "2026-11-28"
+  },
+  "content/checkout-para-infoprodutos.md": {
+    "hash": "a7bfb3aee273d916",
+    "date": "2026-12-02"
+  },
+  "content/checkout-paypal.md": {
+    "hash": "836ff123e6e250ef",
+    "date": "2026-11-28"
+  },
+  "content/checkout-stripe.md": {
+    "hash": "da944cc3518cf6f0",
+    "date": "2026-11-28"
+  },
+  "content/link-de-pagamento.md": {
+    "hash": "43850385b628f7af",
+    "date": "2026-12-02"
+  },
+  "content/personalizar-checkout.md": {
+    "hash": "3081f0884d628eba",
+    "date": "2026-12-02"
+  },
+  "content/precos.md": {
+    "hash": "d22f7162ebc84233",
+    "date": "2026-12-02"
+  },
+  "content/upsell-e-order-bump.md": {
+    "hash": "e8363eff3a242f72",
+    "date": "2026-11-28"
+  },
+  "content/vender-no-exterior.md": {
+    "hash": "114c5568dea18e33",
+    "date": "2026-12-02"
+  },
+  "content/webhooks.md": {
+    "hash": "5039b034d801435d",
+    "date": "2026-11-29"
+  },
+  "content/en/area-de-membros.md": {
+    "hash": "b95396cd2b99b51f",
+    "date": "2026-12-02"
+  },
+  "content/en/chargeback.md": {
+    "hash": "2a88b2c70312d494",
+    "date": "2026-11-28"
+  },
+  "content/en/checkout-para-infoprodutos.md": {
+    "hash": "48945835ea049b43",
+    "date": "2026-12-02"
+  },
+  "content/en/checkout-paypal.md": {
+    "hash": "d789c5af46bf2a1e",
+    "date": "2026-11-28"
+  },
+  "content/en/checkout-stripe.md": {
+    "hash": "de57a1be205d290a",
+    "date": "2026-11-28"
+  },
+  "content/en/link-de-pagamento.md": {
+    "hash": "1770df8381ba2e93",
+    "date": "2026-12-02"
+  },
+  "content/en/personalizar-checkout.md": {
+    "hash": "6c2571cf26bc22ba",
+    "date": "2026-12-02"
+  },
+  "content/en/precos.md": {
+    "hash": "d3ec96bee7b8c6b9",
+    "date": "2026-12-02"
+  },
+  "content/en/upsell-e-order-bump.md": {
+    "hash": "5885abb0e6ba3bf6",
+    "date": "2026-11-28"
+  },
+  "content/en/vender-no-exterior.md": {
+    "hash": "b799314d9539f8c3",
+    "date": "2026-12-02"
+  },
+  "content/en/webhooks.md": {
+    "hash": "1f25d27696f425ee",
+    "date": "2026-11-29"
+  },
+  "content/es/area-de-membros.md": {
+    "hash": "ebbdb92c6ef52090",
+    "date": "2026-12-02"
+  },
+  "content/es/chargeback.md": {
+    "hash": "6dcf148de35bd47e",
+    "date": "2026-11-28"
+  },
+  "content/es/checkout-para-infoprodutos.md": {
+    "hash": "6c51924aecc52edc",
+    "date": "2026-12-02"
+  },
+  "content/es/checkout-paypal.md": {
+    "hash": "e90a031a40a2b8fa",
+    "date": "2026-11-28"
+  },
+  "content/es/checkout-stripe.md": {
+    "hash": "f9ddeada8a892656",
+    "date": "2026-11-28"
+  },
+  "content/es/link-de-pagamento.md": {
+    "hash": "ed0df7798b3c0c80",
+    "date": "2026-12-02"
+  },
+  "content/es/personalizar-checkout.md": {
+    "hash": "e52e3fa1998ef1a7",
+    "date": "2026-12-02"
+  },
+  "content/es/precos.md": {
+    "hash": "846ddea5e10e6924",
+    "date": "2026-12-02"
+  },
+  "content/es/upsell-e-order-bump.md": {
+    "hash": "1668f6670364ce23",
+    "date": "2026-11-28"
+  },
+  "content/es/vender-no-exterior.md": {
+    "hash": "fb41cf24dc190619",
+    "date": "2026-12-02"
+  },
+  "content/es/webhooks.md": {
+    "hash": "024be02dfde2c34d",
+    "date": "2026-11-29"
+  },
+  "content/docs/webhooks.md": {
+    "hash": "9ed0b9c7664026de",
+    "date": "2026-12-02"
+  },
+  "index.html": {
+    "hash": "3325ebebc769b888",
+    "date": "2026-12-02"
+  },
+  "home:en": {
+    "hash": "f23a17a8d1be1fd1",
+    "date": "2026-12-02"
+  },
+  "home:es": {
+    "hash": "1166732d242a0282",
+    "date": "2026-12-02"
+  }
+}

@@ -37,6 +37,17 @@ const write = (path, text) => {
   writeFileSync(join(ROOT, path), text);
 };
 
+// Data de modificação por página: só muda quando a fonte dela muda (hash em content/_dates.json). Assim o lastmod
+// do sitemap e o dateModified do JSON-LD não dizem "hoje" em toda página a cada build, e o Google confia neles.
+const DATES_FILE = "content/_dates.json";
+const dates = JSON.parse(read(DATES_FILE));
+const modified = (key, source) => {
+  const hash = createHash("sha256").update(source).digest("hex").slice(0, 16);
+  if (dates[key]?.hash !== hash) dates[key] = { hash, date: UPDATED };
+  return dates[key].date;
+};
+const HOME_DATE_RE = /"dateModified": "[\d-]+"/;
+
 /* ---------- Idiomas ---------- */
 const LANGS = {
   pt: { html: "pt-BR", og: "pt_BR", prefix: "", name: "Português", support: "/support" },
@@ -162,7 +173,9 @@ const block = (text) => {
 const FAQ_HEADING = "## Perguntas frequentes";
 // key = slug em PT (liga as traduções da mesma página); slug = caminho publicado (en/payment-link).
 const parse = (file, lang = "pt") => {
-  const [, front, body] = read(`content/${lang === "pt" ? "" : `${lang}/`}${file}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const path = `content/${lang === "pt" ? "" : `${lang}/`}${file}`;
+  const raw = read(path);
+  const [, front, body] = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   const meta = Object.fromEntries(front.split("\n").map((l) => [l.slice(0, l.indexOf(": ")), l.slice(l.indexOf(": ") + 2).trim()]));
   const blocks = body.trim().split(/\n{2,}/);
   const faqAt = blocks.indexOf(`## ${UI[lang].faq}`);
@@ -178,6 +191,7 @@ const parse = (file, lang = "pt") => {
     lang,
     key,
     slug: lang === "pt" ? key : `${lang}/${meta.slug}`,
+    updated: modified(path, raw),
     related: meta.related.split(",").map((s) => s.trim()),
     lead: blocks[0],
     blocks: blocks.slice(1, faqAt),
@@ -207,7 +221,7 @@ const page = (p, all) => {
         headline: p.h1,
         description: p.description,
         inLanguage: LANGS[p.lang].html,
-        dateModified: UPDATED,
+        dateModified: p.updated,
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@id": `${SITE}/#software` },
         publisher: { "@id": `${SITE}/#organization` },
@@ -257,7 +271,7 @@ const page = (p, all) => {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(u.ogAlt)}">
-<meta property="article:modified_time" content="${UPDATED}">
+<meta property="article:modified_time" content="${p.updated}">
 <meta property="article:publisher" content="${SITE}/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.title)}">
@@ -322,7 +336,8 @@ ${c.footer}
 // Referências para integradores e para IAs: aceitam bloco de código (```lang), têm sumário e o botão
 // "Copiar para IA", que copia a página inteira em Markdown com uma instrução de uso no topo.
 const parseDoc = (file) => {
-  const [, front, body] = read(`content/docs/${file}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const raw = read(`content/docs/${file}`);
+  const [, front, body] = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   const meta = Object.fromEntries(front.split("\n").map((l) => [l.slice(0, l.indexOf(": ")), l.slice(l.indexOf(": ") + 2).trim()]));
   // Blocos separados por linha em branco, sem quebrar um bloco de código que tenha linhas em branco.
   const blocks = [];
@@ -344,7 +359,7 @@ const parseDoc = (file) => {
     if (typeof b === "string" && b.startsWith("### ")) faq.push({ q: b.slice(4), a: [] });
     else faq.at(-1).a.push(b);
   }
-  return { ...meta, slug: `docs/${file.replace(/\.md$/, "")}`, lead: blocks[0], blocks: blocks.slice(1, faqAt), faq, markdown: body.trim() };
+  return { ...meta, updated: modified(`content/docs/${file}`, raw), slug: `docs/${file.replace(/\.md$/, "")}`, lead: blocks[0], blocks: blocks.slice(1, faqAt), faq, markdown: body.trim() };
 };
 
 const docBlock = (b) => {
@@ -355,7 +370,7 @@ const docBlock = (b) => {
 };
 
 const docMirror = (d) =>
-  `# ${d.h1}\n\n> ${d.description}\n\nPágina: ${SITE}/${d.slug}\nMarkdown: ${SITE}/${d.slug}.md\nAtualizado em ${UPDATED}.\n\n${absolute(d.markdown)}\n`;
+  `# ${d.h1}\n\n> ${d.description}\n\nPágina: ${SITE}/${d.slug}\nMarkdown: ${SITE}/${d.slug}.md\nAtualizado em ${d.updated}.\n\n${absolute(d.markdown)}\n`;
 
 // Texto que vai na área de transferência: a instrução diz à IA para não inventar o que a referência não cobre.
 const aiPrompt = (d) =>
@@ -377,7 +392,10 @@ const docPage = (d) => {
         headline: d.h1,
         description: d.description,
         inLanguage: "pt-BR",
-        dateModified: UPDATED,
+        datePublished: d.published,
+        dateModified: d.updated,
+        author: { "@id": `${SITE}/#organization` },
+        image: { "@type": "ImageObject", url: OG, width: 1200, height: 630 },
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@id": `${SITE}/#software` },
         publisher: { "@id": `${SITE}/#organization` },
@@ -468,7 +486,7 @@ ${toc.map((h) => `        <li><a href="#${anchor(h)}">${inline(h)}</a></li>`).jo
 ${d.blocks.map(docBlock).join("\n")}
 <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
 ${d.faq.map(({ q, a }) => `<details><summary>${inline(q)}<i></i></summary>${a.map(docBlock).join("")}</details>`).join("\n")}
-      <p class="doc__updated">Atualizado em ${UPDATED}.</p>
+      <p class="doc__updated">Atualizado em ${d.updated}.</p>
     </article>
   </div>
 </main>
@@ -494,10 +512,10 @@ ${[
       const links = [...Object.keys(LANGS).map((l) => [LANGS[l].html, alts[l]]), ["x-default", alts.en]]
         .map(([l, href]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${href}"/>`)
         .join("");
-      return `  <url><loc>${SITE}${alts[lang]}</loc><lastmod>${UPDATED}</lastmod>${links}</url>`;
+      return `  <url><loc>${SITE}${alts[lang]}</loc><lastmod>${LASTMOD[alts[lang]]}</lastmod>${links}</url>`;
     })
   ),
-  ...docs.map((d) => `  <url><loc>${SITE}/${d.slug}</loc><lastmod>${UPDATED}</lastmod></url>`),
+  ...docs.map((d) => `  <url><loc>${SITE}/${d.slug}</loc><lastmod>${d.updated}</lastmod></url>`),
 ].join("\n")}
 </urlset>
 `;
@@ -547,7 +565,7 @@ ${docs.map((d) => `- [${d.nav}](${SITE}/${d.slug}.md): ${d.description}`).join("
 `;
 
 const llmsFull = (all, docs) =>
-  `${read("content/_llms.md").trim()}\n\nContato: snappcheckout@gmail.com · Site: ${SITE}/ · Painel: ${REGISTER}\nAtualizado em ${UPDATED}.\n\n` +
+  `${read("content/_llms.md").trim()}\n\nContato: snappcheckout@gmail.com · Site: ${SITE}/ · Painel: ${REGISTER}\nAtualizado em ${Object.values(dates).map((x) => x.date).sort().at(-1)}.\n\n` +
   [...all.map(mirror), ...docs.map(docMirror)].map((md) => `---\n\n${md.replace(/^(#+) /gm, "#$1 ")}`).join("\n");
 
 /* ---------- Conferência ---------- */
@@ -633,13 +651,19 @@ check([...pages, ...Object.values(translated).flat()], docs);
 const STATIC_FILES = STATIC_PATHS.filter((p) => p !== "/").map((p) => `${p.slice(1)}/index.html`);
 for (const file of STATIC_FILES) syncStatic(file);
 
+// A home é escrita à mão: o dateModified dela sai do hash do próprio HTML (sem a data e sem os ?v= dos assets).
+const homeSource = read("index.html").replace(HOME_DATE_RE, "").replace(/\?v=[0-9a-f]+/g, "");
+const HOME_DATE = { pt: modified("index.html", homeSource) };
+for (const lang of OTHER) HOME_DATE[lang] = modified(`home:${lang}`, homeSource + read(`content/i18n/${lang}.json`));
+write("index.html", read("index.html").replace(HOME_DATE_RE, `"dateModified": "${HOME_DATE.pt}"`));
+
 // Home, suporte e v3.js traduzidos pelo dicionário. Falha antes de gravar se faltar tradução ou se uma tag mudar.
 const out = {};
 for (const lang of OTHER) {
   const dict = JSON.parse(read(`content/i18n/${lang}.json`));
   const ctx = context(dict, lang, LANGS[lang].html, localizeUrl(lang));
   out[lang] = {
-    home: translateHtml(emptySwitch(read("index.html")), ctx),
+    home: translateHtml(emptySwitch(read("index.html")), ctx).replace(HOME_DATE_RE, `"dateModified": "${HOME_DATE[lang]}"`),
     support: translateHtml(emptySwitch(read("support/index.html")), ctx),
     js: translateJs(read("v4/v3.js"), ctx),
   };
@@ -678,9 +702,12 @@ for (const lang of OTHER) {
   write(`v4/v3.${lang}.js`, out[lang].js);
   TRANSLATED_FILES.push(`${lang}/index.html`, support);
 }
+const LASTMOD = { "/": HOME_DATE.pt, ...Object.fromEntries(OTHER.map((l) => [`/${l}`, HOME_DATE[l]])) };
+for (const p of [...pages, ...Object.values(translated).flat()]) LASTMOD[`/${p.slug}`] = p.updated;
 write("sitemap.xml", sitemap(["/", ...pages.map((p) => `/${p.key}`)], docs));
 write("llms.txt", llms(pages, docs, translated));
 write("llms-full.txt", llmsFull(pages, docs));
+write(DATES_FILE, `${JSON.stringify(dates, null, 2)}\n`);
 
 // Versão dos CSS/JS locais: ?v=<hash do conteúdo> em todo HTML (home inclusive), para o vercel.json cachear esses
 // arquivos por 1 ano. Por isso rode o build também depois de mexer em qualquer .css/.js do site.
