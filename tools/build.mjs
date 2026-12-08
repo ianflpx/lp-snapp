@@ -5,6 +5,7 @@
 // e copia o header, o footer e o CTA final da home para essas páginas (o CTA só nas de content/) e para as estáticas (support, termos, privacidade,
 // proteção de dados), entre os marcadores <!-- chrome:header --> / <!-- chrome:footer -->.
 // Uso: node tools/build.mjs   (sem dependências; rode depois de editar content/ ou a home)
+// Depois do deploy no ar: node tools/indexnow.mjs <AAAA-MM-DD> avisa o Bing (e o ChatGPT) das páginas que mudaram.
 //
 // Idiomas (28/11/2026): o PT-BR fica na raiz e é a versão principal; /en (inglês dos EUA) e /es (espanhol
 // neutro da América Latina) são páginas estáticas próprias, indexadas e ligadas por hreflang (x-default = /en).
