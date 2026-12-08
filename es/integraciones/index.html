@@ -1,0 +1,250 @@
+<!doctype html>
+<!-- Gerado por tools/build.mjs a partir de content/es/integracoes.md. Não edite este arquivo. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integraciones: Meta, TikTok, Google Ads y webhooks | Snapp</title>
+<meta name="description" content="Píxel y API de Conversiones de Meta, TikTok, Google Ads, Taboola, UTMify, webhooks, clave de API, iframe y dominio propio en el checkout de Snapp.">
+<meta name="author" content="Snapp Checkout">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://www.snappcheckout.com/es/integraciones">
+<link rel="alternate" hreflang="pt-BR" href="https://www.snappcheckout.com/integracoes">
+<link rel="alternate" hreflang="en" href="https://www.snappcheckout.com/en/integrations">
+<link rel="alternate" hreflang="es" href="https://www.snappcheckout.com/es/integraciones">
+<link rel="alternate" hreflang="x-default" href="https://www.snappcheckout.com/en/integrations">
+<link rel="alternate" type="text/markdown" href="https://www.snappcheckout.com/es/integraciones.md" title="Integraciones del checkout con anuncios, automatizaciones y tu sistema (Markdown)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Snapp Checkout">
+<meta property="og:locale" content="es_LA">
+<meta property="og:url" content="https://www.snappcheckout.com/es/integraciones">
+<meta property="og:title" content="Integraciones: Meta, TikTok, Google Ads y webhooks | Snapp">
+<meta property="og:description" content="Píxel y API de Conversiones de Meta, TikTok, Google Ads, Taboola, UTMify, webhooks, clave de API, iframe y dominio propio en el checkout de Snapp.">
+<meta property="og:image" content="https://www.snappcheckout.com/brand/og-snapp.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Snapp Checkout: checkout y link de pago para vender en todo el mundo">
+<meta property="article:modified_time" content="2026-12-08">
+<meta property="article:publisher" content="https://www.snappcheckout.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Integraciones: Meta, TikTok, Google Ads y webhooks | Snapp">
+<meta name="twitter:description" content="Píxel y API de Conversiones de Meta, TikTok, Google Ads, Taboola, UTMify, webhooks, clave de API, iframe y dominio propio en el checkout de Snapp.">
+<meta name="twitter:image" content="https://www.snappcheckout.com/brand/og-snapp.png">
+<meta name="twitter:image:alt" content="Snapp Checkout: checkout y link de pago para vender en todo el mundo">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pages.css?v=bcdc92b579">
+<link rel="stylesheet" href="/v4/v3.css?v=5daff11d93">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.snappcheckout.com/#organization","name":"Snapp Checkout","alternateName":["Snapp","SnappCheckout","snappcheckout.com"],"url":"https://www.snappcheckout.com/","logo":{"@type":"ImageObject","@id":"https://www.snappcheckout.com/#logo","url":"https://www.snappcheckout.com/brand/snapp-icon-512.png","width":512,"height":512,"caption":"Snapp Checkout"},"image":"https://www.snappcheckout.com/brand/snapp-logo-on-white.png","description":"Plataforma brasileña de checkout y link de pago para infoproductos y otros productos digitales.","foundingDate":"2025","sameAs":["https://www.instagram.com/snappcheckout/"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"snappcheckout@gmail.com","url":"https://www.snappcheckout.com/es/soporte","availableLanguage":["Portuguese","English","Spanish"]}},{"@type":"WebSite","@id":"https://www.snappcheckout.com/#website","url":"https://www.snappcheckout.com/","name":"Snapp Checkout","alternateName":["SnappCheckout","snappcheckout.com"],"description":"Checkout y link de pago para infoproductos","publisher":{"@id":"https://www.snappcheckout.com/#organization"},"inLanguage":"es"},{"@type":"SoftwareApplication","@id":"https://www.snappcheckout.com/#software","name":"Snapp Checkout","alternateName":["SnappCheckout","Snapp"],"url":"https://www.snappcheckout.com/","image":"https://www.snappcheckout.com/brand/og-snapp.png","applicationCategory":"BusinessApplication","applicationSubCategory":"Checkout y link de pago","operatingSystem":"Web","description":"Checkout y link de pago para infoproductos. El vendedor conecta su propia cuenta de Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag o dLocal Go y recibe el dinero directamente en ella. Incluye order bump, upsell y downsell en un clic, suscripciones, pruebas A/B, área de miembros, correos automáticos, checkout en 18 idiomas y servidor MCP para Claude y ChatGPT. 3% por venta aprobada, sin mensualidad.","featureList":["Link de pago","Checkout en 18 idiomas","Ofertas en 16 monedas","Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag y dLocal Go","Tarjeta, Pix, boleto, PayPal, Apple Pay y Google Pay","Cobro directo en la cuenta del vendedor","Order bump","Upsell y downsell en un clic","Suscripciones recurrentes","Pruebas A/B de checkout","Seis plantillas de checkout","Área de miembros","Correos automáticos y recuperación de carritos","Píxel y API de Conversiones de Meta, TikTok, Google Ads y Taboola","Dominio propio y checkout incrustado por iframe","Webhooks y claves de API","Servidor MCP para Claude y ChatGPT","Creación de ofertas con IA","Asistente de IA en el panel","Informe de Meta Ads con las ventas reales"],"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL","description":"Sin mensualidad. 3% por venta aprobada.","url":"https://www.snappcheckout.com/es/precios"},"provider":{"@id":"https://www.snappcheckout.com/#organization"},"inLanguage":"es","potentialAction":{"@type":"RegisterAction","name":"Crear cuenta","target":"https://admin.snappcheckout.com/login"}},{"@type":["WebPage","FAQPage"],"@id":"https://www.snappcheckout.com/es/integraciones#webpage","url":"https://www.snappcheckout.com/es/integraciones","name":"Integraciones: Meta, TikTok, Google Ads y webhooks | Snapp","headline":"Integraciones del checkout con anuncios, automatizaciones y tu sistema","description":"Píxel y API de Conversiones de Meta, TikTok, Google Ads, Taboola, UTMify, webhooks, clave de API, iframe y dominio propio en el checkout de Snapp.","inLanguage":"es","dateModified":"2026-12-08","isPartOf":{"@id":"https://www.snappcheckout.com/#website"},"about":{"@id":"https://www.snappcheckout.com/#software"},"publisher":{"@id":"https://www.snappcheckout.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.snappcheckout.com/brand/og-snapp.png","width":1200,"height":630},"breadcrumb":{"@id":"https://www.snappcheckout.com/es/integraciones#breadcrumb"},"mainEntity":[{"@type":"Question","name":"¿Snapp tiene API de Conversiones de Meta?","acceptedAnswer":{"@type":"Answer","text":"Sí. Los eventos también salen desde el servidor, con deduplicación, y el Purchase lleva el valor final del pedido con los upsells."}},{"@type":"Question","name":"¿Puedo usar más de un píxel en la misma oferta?","acceptedAnswer":{"@type":"Answer","text":"Sí. La oferta acepta más de un píxel de Meta."}},{"@type":"Question","name":"¿Snapp se integra con Zapier o n8n?","acceptedAnswer":{"@type":"Answer","text":"No hay una integración lista. Usa los webhooks: las dos herramientas reciben webhooks y siguen la automatización desde ahí."}},{"@type":"Question","name":"¿Hay integración con Google Analytics?","acceptedAnswer":{"@type":"Answer","text":"No hay conector de Google Analytics. Para Google Ads, el checkout usa la etiqueta de Google con los eventos de conversión."}},{"@type":"Question","name":"¿Necesito saber programar para usar las integraciones?","acceptedAnswer":{"@type":"Answer","text":"No. Los píxeles, UTMify y las otras herramientas se configuran en el panel. Solo los webhooks y la clave de API necesitan a alguien que conecte tu sistema."}}]},{"@type":"BreadcrumbList","@id":"https://www.snappcheckout.com/es/integraciones#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.snappcheckout.com/es"},{"@type":"ListItem","position":2,"name":"Integraciones","item":"https://www.snappcheckout.com/es/integraciones"}]}]}</script>
+<script src="/attribution.js?v=c7d5f976bb" defer></script>
+<script src="/v4/v3.es.js?v=55ad59f97e" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h3"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></symbol>
+<symbol id="i-upsell" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="i-play-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="m10.5 8.5 4.5 2.5-4.5 2.5z"/><path d="M8 21h8"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></symbol>
+<symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.75"/><path d="M17 7h.01"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<div class="v3x">
+<a class="skip" href="#conteudo">Saltar al contenido</a>
+
+<header class="nav" data-nav>
+  <div class="nav__scrim" data-nav-close></div>
+  <div class="nav__bar">
+    <a class="nav__logo" href="/es" aria-label="Snapp Checkout, inicio"><img src="/v4/images/logo-snapp-white.svg" width="88" height="21" alt="Snapp Checkout"></a>
+    <nav class="nav__links" aria-label="Principal">
+      <button class="nav__link" type="button" aria-expanded="false" aria-controls="nav-painel" data-nav-toggle>Funciones<svg class="ico"><use href="#i-chevron-down"/></svg></button>
+      <a class="nav__link" href="/es#precos">Precio</a>
+      <a class="nav__link" href="/es#faq">FAQ</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link nav__login" href="https://admin.snappcheckout.com/login">Ingresar</a>
+      <a class="btn nav__cta" href="https://admin.snappcheckout.com/login">Comenzar ahora</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-painel" aria-label="Abrir menú" data-nav-toggle>
+        <svg class="ico"><use href="#i-menu"/></svg><svg class="ico"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="nav__panel" id="nav-painel">
+      <span class="nav__group-label t-mono">Funciones</span>
+      <div class="nav__grid">
+        <a class="nav__item" href="/es/link-de-pago"><span class="ico-sq"><svg class="ico"><use href="#i-copy"/></svg></span><span><b>Link de pago</b><small>Crea el link, compártelo y cobra con tarjeta, Pix, boleto o PayPal.</small></span></a>
+        <a class="nav__item" href="/es/checkout-para-infoproductos"><span class="ico-sq"><svg class="ico"><use href="#i-layers"/></svg></span><span><b>Checkout para infoproductos</b><small>Lo que Snapp hace por quienes venden cursos, <span class="nw">e-books</span>, mentorías y suscripciones.</small></span></a>
+        <a class="nav__item" href="/es/personalizar-checkout"><span class="ico-sq"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span><b>Personalizar checkout</b><small>Plantilla, colores, banners, campos del comprador y dominio propio, con vista previa en vivo.</small></span></a>
+        <a class="nav__item" href="/es/checkout-stripe"><span class="ico-sq"><svg class="ico"><use href="#i-card"/></svg></span><span><b>Checkout para Stripe</b><small>Usa tu cuenta de Stripe con upsell en un clic, Apple Pay, Google Pay y suscripciones.</small></span></a>
+        <a class="nav__item" href="/es/checkout-paypal"><span class="ico-sq"><svg class="ico"><use href="#i-bank"/></svg></span><span><b>Checkout con PayPal</b><small>PayPal en el mismo checkout que la tarjeta, con suscripciones y entrega automática.</small></span></a>
+        <a class="nav__item" href="/es/upsell-y-order-bump"><span class="ico-sq"><svg class="ico"><use href="#i-upsell"/></svg></span><span><b>Upsell y order bump</b><small>Order bump en la pantalla de pago y embudo de upsell y downsell después de la compra.</small></span></a>
+        <a class="nav__item" href="/es/area-de-miembros"><span class="ico-sq"><svg class="ico"><use href="#i-play-screen"/></svg></span><span><b>Área de miembros</b><small>Clases y archivos en un área propia, que se libera cuando se confirma el pago.</small></span></a>
+        <a class="nav__item" href="/es/contracargos"><span class="ico-sq"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Contracargos y disputas</b><small>Plazo de cada disputa, pruebas de la venta, expediente en PDF y envío de la defensa a la pasarela.</small></span></a>
+        <a class="nav__item" href="/es/webhooks"><span class="ico-sq"><svg class="ico"><use href="#i-send"/></svg></span><span><b>Webhooks</b><small>Ventas, reembolsos, suscripciones y embudo en JSON, con registro y reenvío de cada envío.</small></span></a>
+        <a class="nav__item" href="/es/vender-internacionalmente"><span class="ico-sq"><svg class="ico"><use href="#i-globe"/></svg></span><span><b>Vender en otros países</b><small>Ofertas en 16 monedas y checkout en 18 idiomas, con medios de pago locales.</small></span></a>
+        <a class="nav__item nav__item--desk" href="/es/precios"><span class="ico-sq"><svg class="ico"><use href="#i-percent"/></svg></span><span><b>Precios y tarifas</b><small>3% por venta aprobada, sin mensualidad ni costo de activación.</small></span></a>
+      </div>
+      <div class="nav__menu-links">
+        <a class="nav__link" href="/es/precios">Precios y tarifas</a>
+        <a class="nav__link" href="/es#faq">FAQ</a>
+      </div>
+      <div class="nav__menu-foot">
+        <a class="btn btn--secondary btn--sm" href="https://admin.snappcheckout.com/login">Ingresar</a>
+        <a class="btn btn--sm" href="https://admin.snappcheckout.com/login">Comenzar ahora</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+</div>
+
+<main id="conteudo">
+  <article>
+  <header class="read head">
+    <nav aria-label="Estás aquí"><ol class="crumb"><li><a href="/es">Inicio</a></li><li aria-current="page">Integraciones</li></ol></nav>
+    <h1>Integraciones del checkout con anuncios, automatizaciones y tu sistema</h1>
+    <p class="lead">Snapp envía cada venta a tus plataformas de anuncios, a tus herramientas de automatización y a tu sistema. Configuras las integraciones en el panel, sin código, y eliges cuáles valen en cada oferta.</p>
+    <div class="cta-row">
+      <a class="cta-btn cta-btn--yellow" href="https://admin.snappcheckout.com/login">Crear mi cuenta<span class="cta-btn__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="cta-btn cta-btn--ghost" href="/es/precios">Ver precios<span class="cta-btn__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </header>
+
+  <div class="read prose">
+<h2 id="pasarelas-de-pago">Pasarelas de pago</h2>
+<p>Stripe, PayPal, Mercado Pago, Efí, Pagar.me, Whop, XPag y dLocal Go. Conectas tu propia cuenta y el dinero de la venta cae directo en ella. Los métodos de cada pasarela están en <a href="/es/metodos-de-pago">métodos de pago</a>.</p>
+<h2 id="meta-pixel-y-api-de-conversiones">Meta: Píxel y API de Conversiones</h2>
+<p>La oferta puede tener más de un píxel de Meta. Los eventos salen desde el navegador y desde el servidor con el mismo identificador, para que Meta no cuente la misma venta dos veces.</p>
+<ul><li><strong>Desde el navegador:</strong> PageView, InitiateCheckout y AddPaymentInfo.</li><li><strong>Desde el servidor:</strong> InitiateCheckout y Purchase.</li></ul>
+<p>El Purchase sale 10 minutos después de la compra, ya con el valor de los upsells aceptados, para que Meta optimice por el valor real del pedido. El teléfono y la fecha de nacimiento, cuando los pides en el checkout, mejoran la coincidencia de los eventos con los perfiles.</p>
+<h2 id="tiktok-google-ads-y-taboola">TikTok, Google Ads y Taboola</h2>
+<ul><li><strong>TikTok:</strong> Píxel y Events API, con ViewContent, AddPaymentInfo y CompletePayment.</li><li><strong>Google Ads:</strong> etiqueta de Google con view_item, begin_checkout, add_payment_info y purchase, con conversiones mejoradas.</li><li><strong>Taboola:</strong> píxel y envío de la venta desde el servidor.</li></ul>
+<h2 id="utmify-y-otras-herramientas">UTMify y otras herramientas</h2>
+<ul><li><strong>UTMify</strong>, por la API oficial o por webhook, con los valores convertidos a reales.</li><li><strong>vTurb</strong>, para tu video de ventas.</li><li><strong>FasterChat</strong>, para automatización de WhatsApp.</li><li><strong>SPEDY</strong>, para emitir facturas en Brasil.</li></ul>
+<h2 id="webhooks-y-clave-de-api">Webhooks y clave de API</h2>
+<p>Los webhooks envían a tu sistema, en JSON, cada venta aprobada, reembolso, contracargo, disputa y cambio de suscripción. En el modo de tracking completo también envían la visita al checkout, el inicio del formulario, el pago pendiente, el pago rechazado y el carrito abandonado. Cada envío puede ir firmado con HMAC para que verifiques el origen.</p>
+<p>La lista de eventos y el formato de cada uno están en <a href="/es/webhooks">webhooks</a> y en la <a href="/docs/webhooks">referencia del webhook</a>. La clave de API tiene tres niveles de permiso y también sirve para conectar Snapp a un asistente de IA.</p>
+<h2 id="checkout-en-tu-sitio-y-en-tu-dominio">Checkout en tu sitio y en tu dominio</h2>
+<ul><li><strong>Iframe:</strong> el checkout abre dentro de tu página de ventas.</li><li><strong>Dominio propio:</strong> el checkout abre en una dirección tuya, como <code>checkout.tumarca.com</code>, con un registro CNAME en tu DNS.</li></ul>
+<h2 id="correos-automaticos">Correos automáticos</h2>
+<p>Snapp envía al comprador la confirmación de compra con el entregable, hasta 2 recordatorios de carrito abandonado, la recuperación de pago rechazado, la recuperación de upsell, el correo de renovación y el recibo en PDF. Para usar tu propio HTML en esos correos, conecta tu cuenta de Resend.</p>
+<section aria-labelledby="preguntas-frecuentes">
+<h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+<details><summary>¿Snapp tiene API de Conversiones de Meta?<i></i></summary><p>Sí. Los eventos también salen desde el servidor, con deduplicación, y el Purchase lleva el valor final del pedido con los upsells.</p></details>
+<details><summary>¿Puedo usar más de un píxel en la misma oferta?<i></i></summary><p>Sí. La oferta acepta más de un píxel de Meta.</p></details>
+<details><summary>¿Snapp se integra con Zapier o n8n?<i></i></summary><p>No hay una integración lista. Usa los webhooks: las dos herramientas reciben webhooks y siguen la automatización desde ahí.</p></details>
+<details><summary>¿Hay integración con Google Analytics?<i></i></summary><p>No hay conector de Google Analytics. Para Google Ads, el checkout usa la etiqueta de Google con los eventos de conversión.</p></details>
+<details><summary>¿Necesito saber programar para usar las integraciones?<i></i></summary><p>No. Los píxeles, UTMify y las otras herramientas se configuran en el panel. Solo los webhooks y la clave de API necesitan a alguien que conecte tu sistema.</p></details>
+</section>
+  </div>
+  </article>
+
+  <nav class="more" aria-labelledby="ver-tambien">
+    <div class="wide">
+      <h2 id="ver-tambien">Ver también</h2>
+      <ul class="cards">
+        <li><a href="/es/webhooks"><b>Webhooks</b><span>Ventas, reembolsos, suscripciones y embudo en JSON, con registro y reenvío de cada envío.</span></a></li>
+        <li><a href="/es/metodos-de-pago"><b>Métodos de pago</b><span>Tarjeta, PayPal, Apple Pay, Google Pay, SPEI, Pix y métodos locales de otros países.</span></a></li>
+        <li><a href="/es/checkout-con-ia"><b>Checkout con IA</b><span>Servidor MCP para Claude y ChatGPT: crea ofertas, ve ventas y arma tests desde el chat.</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+<div class="v3x">
+<section class="section wide endcta" id="comecar" aria-labelledby="cta-titulo">
+  <div class="endcta__card" data-reveal="up">
+    <div class="endcta__text">
+      <h2 class="endcta__title" id="cta-titulo">¿Listo para vender con Snapp?</h2>
+      <p class="endcta__sub">Conecta tu cuenta de pagos, publica la oferta y recibe directo en tu pasarela.</p>
+      <div class="endcta__actions">
+        <a class="cta-btn cta-btn--yellow" href="https://admin.snappcheckout.com/login">Crear cuenta<span class="cta-btn__go"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+        <a class="cta-btn cta-btn--ghost" href="https://wa.me/554896320504?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Snapp%20Checkout.">Hablar por WhatsApp<span class="cta-btn__go"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+      </div>
+    </div>
+    <div class="endcta__art" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 799px)" srcset="/v4/images/snapp-s-silver-sm.webp">
+        <img src="/v4/images/snapp-s-silver.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async" draggable="false">
+      </picture>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<div class="v3x">
+<footer class="footer">
+  <div class="footer__top">
+    <img src="/v4/images/logo-snapp-white.svg" width="117" height="28" alt="Snapp Checkout" loading="lazy">
+    <a class="footer__social" href="https://www.instagram.com/snappcheckout/" aria-label="Snapp Checkout en Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a>
+  </div>
+  <nav class="footer__cols" aria-label="Pie de página">
+    <div class="footer__col">
+      <h2 class="t-mono">Producto</h2>
+      <ul>
+        <li><a href="/es#recursos">Herramientas</a></li>
+        <li><a href="/es#por-que">Por qué Snapp</a></li>
+        <li><a href="/es#integracoes">Integraciones</a></li>
+        <li><a href="/es#precos">Precio</a></li>
+        <li><a href="/es#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="t-mono">Funciones</h2>
+      <ul>
+        <li><a href="/es/link-de-pago">Link de pago</a></li>
+        <li><a href="/es/checkout-para-infoproductos">Checkout para infoproductos</a></li>
+        <li><a href="/es/personalizar-checkout">Personalizar checkout</a></li>
+        <li><a href="/es/checkout-stripe">Checkout para Stripe</a></li>
+        <li><a href="/es/checkout-paypal">Checkout con PayPal</a></li>
+        <li><a href="/es/metodos-de-pago">Métodos de pago</a></li>
+        <li><a href="/es/vender-internacionalmente">Vender en otros países</a></li>
+        <li><a href="/es/checkout-que-convierte">Checkout que convierte</a></li>
+        <li><a href="/es/upsell-y-order-bump">Upsell y order bump</a></li>
+        <li><a href="/es/area-de-miembros">Área de miembros</a></li>
+        <li><a href="/es/integraciones">Integraciones</a></li>
+        <li><a href="/es/checkout-con-ia">Checkout con IA</a></li>
+        <li><a href="/es/contracargos">Contracargos y disputas</a></li>
+        <li><a href="/es/webhooks">Webhooks</a></li>
+        <li><a href="/es/precios">Precios y tarifas</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="t-mono">Soporte y legal</h2>
+      <ul>
+        <li><a href="/es/soporte">Soporte</a></li>
+        <li><a href="/terms-of-use">Términos de uso</a></li>
+        <li><a href="/privacy-policy">Privacidad</a></li>
+        <li><a href="/data-protection">Protección de datos</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="t-mono">Cuenta</h2>
+      <ul>
+        <li><a href="https://admin.snappcheckout.com/login">Ingresar</a></li>
+        <li><a href="https://admin.snappcheckout.com/login">Crear cuenta</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="footer__bottom">
+    <p class="t-fine">Hecho para quienes venden al mundo.</p>
+    <p class="t-mono">© 2026 Snapp Checkout. Todos los derechos reservados.</p>
+    <details class="lang"><summary aria-label="Idioma: Español"><img src="/images/flags/es.svg" width="20" height="14" alt="">Español<svg class="ico"><use href="#i-chevron-down"/></svg></summary><nav aria-label="Idioma"><a href="/integracoes" hreflang="pt-BR" lang="pt-BR"><img src="/images/flags/br.svg" width="20" height="14" alt="">Português</a><a href="/en/integrations" hreflang="en" lang="en"><img src="/images/flags/us.svg" width="20" height="14" alt="">English</a><a href="/es/integraciones" hreflang="es" lang="es" aria-current="page"><img src="/images/flags/es.svg" width="20" height="14" alt="">Español</a></nav></details>
+  </div>
+</footer>
+</div>
+</body>
+</html>

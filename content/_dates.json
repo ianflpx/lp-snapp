@@ -136,15 +136,63 @@
     "date": "2026-12-02"
   },
   "index.html": {
-    "hash": "222fb4cd41231420",
+    "hash": "9dfea0ca3723a4fd",
     "date": "2026-12-08"
   },
   "home:en": {
-    "hash": "2e5b7ca0bea43b5f",
+    "hash": "f9525e7878b01fd4",
     "date": "2026-12-08"
   },
   "home:es": {
-    "hash": "e4a2b3cd42a33963",
+    "hash": "5a72f84f6dbe17ea",
+    "date": "2026-12-08"
+  },
+  "content/checkout-com-ia.md": {
+    "hash": "28721272182297b4",
+    "date": "2026-12-08"
+  },
+  "content/checkout-que-converte.md": {
+    "hash": "815dbdc8ac1a437a",
+    "date": "2026-12-08"
+  },
+  "content/formas-de-pagamento.md": {
+    "hash": "1d26b03392aa3d70",
+    "date": "2026-12-08"
+  },
+  "content/integracoes.md": {
+    "hash": "158a65cba393b5b1",
+    "date": "2026-12-08"
+  },
+  "content/en/checkout-com-ia.md": {
+    "hash": "bf63c082ee4b7665",
+    "date": "2026-12-08"
+  },
+  "content/en/checkout-que-converte.md": {
+    "hash": "5ba5cacd6c0171ee",
+    "date": "2026-12-08"
+  },
+  "content/en/formas-de-pagamento.md": {
+    "hash": "26e2c11bd1d9ed44",
+    "date": "2026-12-08"
+  },
+  "content/en/integracoes.md": {
+    "hash": "bc8e507b0342b45a",
+    "date": "2026-12-08"
+  },
+  "content/es/checkout-com-ia.md": {
+    "hash": "c6d57c6e4e9e26be",
+    "date": "2026-12-08"
+  },
+  "content/es/checkout-que-converte.md": {
+    "hash": "52322894d594efa9",
+    "date": "2026-12-08"
+  },
+  "content/es/formas-de-pagamento.md": {
+    "hash": "a76ac7e2d651bf3f",
+    "date": "2026-12-08"
+  },
+  "content/es/integracoes.md": {
+    "hash": "e6e36195902a58cb",
     "date": "2026-12-08"
   }
 }

@@ -21,9 +21,13 @@ Fatos principais:
 - [Checkout para infoprodutos](https://www.snappcheckout.com/checkout-para-infoprodutos.md): O que o Snapp faz para quem vende curso, e-book, mentoria e assinatura.
 - [Checkout para Stripe](https://www.snappcheckout.com/checkout-stripe.md): Use a sua conta Stripe com upsell em um clique, Apple Pay, Google Pay e assinaturas.
 - [Checkout com PayPal](https://www.snappcheckout.com/checkout-paypal.md): PayPal no mesmo checkout do cartão, com assinatura e entrega automática.
+- [Formas de pagamento](https://www.snappcheckout.com/formas-de-pagamento.md): Pix, cartão em até 12x, boleto, PayPal, Apple Pay, Google Pay e formas locais de outros países.
 - [Vender no exterior](https://www.snappcheckout.com/vender-no-exterior.md): Ofertas em 16 moedas e checkout em 18 idiomas, com formas de pagamento locais.
+- [Checkout que converte](https://www.snappcheckout.com/checkout-que-converte.md): Seis modelos, teste A/B, recuperação de carrinho, pagamento expresso e upsell em um clique.
 - [Upsell e order bump](https://www.snappcheckout.com/upsell-e-order-bump.md): Order bump na tela do pagamento e funil de upsell e downsell depois da compra.
 - [Área de membros](https://www.snappcheckout.com/area-de-membros.md): Aulas e arquivos em uma área própria, liberada quando o pagamento é confirmado.
+- [Integrações](https://www.snappcheckout.com/integracoes.md): Meta, TikTok, Google Ads, Taboola, UTMify, webhooks, chave de API, iframe e domínio próprio.
+- [Checkout com IA](https://www.snappcheckout.com/checkout-com-ia.md): Servidor MCP para Claude e ChatGPT: crie ofertas, veja vendas e monte testes pelo chat.
 - [Preços](https://www.snappcheckout.com/precos.md): 3% por venda aprovada, sem mensalidade nem taxa de adesão.
 - [Chargeback e disputas](https://www.snappcheckout.com/chargeback.md): Prazo de cada disputa, provas da venda, dossiê em PDF e envio da defesa ao gateway.
 - [Personalizar checkout](https://www.snappcheckout.com/personalizar-checkout.md): Modelo, cores, banners, campos do comprador e domínio próprio, com prévia ao vivo.
@@ -36,9 +40,13 @@ Fatos principais:
 - [Checkout for digital products](https://www.snappcheckout.com/en/checkout-for-digital-products.md): What Snapp does for people who sell courses, e-books, mentoring and subscriptions.
 - [Stripe checkout](https://www.snappcheckout.com/en/stripe-checkout.md): Use your own Stripe account with one-click upsells, Apple Pay, Google Pay and subscriptions.
 - [PayPal checkout](https://www.snappcheckout.com/en/paypal-checkout.md): PayPal in the same checkout as cards, with subscriptions and automatic delivery.
+- [Payment methods](https://www.snappcheckout.com/en/payment-methods.md): Cards, PayPal, Apple Pay, Google Pay, Pix, boleto and local methods from other countries.
 - [Sell internationally](https://www.snappcheckout.com/en/sell-internationally.md): Offers in 16 currencies and a checkout in 18 languages, with local payment methods.
+- [High-converting checkout](https://www.snappcheckout.com/en/high-converting-checkout.md): Six templates, A/B tests, cart recovery, express payment and one-click upsells.
 - [Upsell and order bump](https://www.snappcheckout.com/en/upsell-and-order-bump.md): Order bumps on the payment screen and an upsell and downsell funnel after the purchase.
 - [Membership area](https://www.snappcheckout.com/en/membership-area.md): Lessons and files in your own area, unlocked when the payment is confirmed.
+- [Integrations](https://www.snappcheckout.com/en/integrations.md): Meta, TikTok, Google Ads, Taboola, UTMify, webhooks, API keys, iframe and your own domain.
+- [AI checkout](https://www.snappcheckout.com/en/ai-checkout.md): MCP server for Claude and ChatGPT: create offers, check sales and run tests from the chat.
 - [Pricing](https://www.snappcheckout.com/en/pricing.md): 3% per approved sale, with no monthly fee or setup fee.
 - [Chargebacks and disputes](https://www.snappcheckout.com/en/chargebacks.md): Deadline for each dispute, sale evidence, a PDF dossier and sending the defense to the gateway.
 - [Customize checkout](https://www.snappcheckout.com/en/customize-checkout.md): Template, colors, banners, buyer fields and your own domain, with a live preview.
@@ -51,9 +59,13 @@ Fatos principais:
 - [Checkout para infoproductos](https://www.snappcheckout.com/es/checkout-para-infoproductos.md): Lo que hace Snapp por quien vende cursos, e-books, mentorías y suscripciones.
 - [Checkout para Stripe](https://www.snappcheckout.com/es/checkout-stripe.md): Usa tu cuenta de Stripe con upsell en un clic, Apple Pay, Google Pay y suscripciones.
 - [Checkout con PayPal](https://www.snappcheckout.com/es/checkout-paypal.md): PayPal en el mismo checkout de la tarjeta, con suscripciones y entrega automática.
+- [Métodos de pago](https://www.snappcheckout.com/es/metodos-de-pago.md): Tarjeta, PayPal, Apple Pay, Google Pay, SPEI, Pix y métodos locales de otros países.
 - [Vender en otros países](https://www.snappcheckout.com/es/vender-internacionalmente.md): Ofertas en 16 monedas y checkout en 18 idiomas, con métodos de pago locales.
+- [Checkout que convierte](https://www.snappcheckout.com/es/checkout-que-convierte.md): Seis modelos, test A/B, recuperación de carrito, pago exprés y upsell en un clic.
 - [Upsell y order bump](https://www.snappcheckout.com/es/upsell-y-order-bump.md): Order bump en la pantalla de pago y embudo de upsell y downsell después de la compra.
 - [Área de miembros](https://www.snappcheckout.com/es/area-de-miembros.md): Clases y archivos en un área propia, que se habilita cuando se confirma el pago.
+- [Integraciones](https://www.snappcheckout.com/es/integraciones.md): Meta, TikTok, Google Ads, Taboola, UTMify, webhooks, clave de API, iframe y dominio propio.
+- [Checkout con IA](https://www.snappcheckout.com/es/checkout-con-ia.md): Servidor MCP para Claude y ChatGPT: crea ofertas, ve ventas y arma tests desde el chat.
 - [Precios](https://www.snappcheckout.com/es/precios.md): 3% por venta aprobada, sin mensualidad ni costo de activación.
 - [Contracargos y disputas](https://www.snappcheckout.com/es/contracargos.md): Plazo de cada disputa, pruebas de la venta, expediente en PDF y envío de la defensa a la pasarela.
 - [Personalizar checkout](https://www.snappcheckout.com/es/personalizar-checkout.md): Modelo, colores, banners, campos del comprador y dominio propio, con vista previa en vivo.

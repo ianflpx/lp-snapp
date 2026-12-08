@@ -631,7 +631,7 @@ const check = (all, docs) => {
 };
 
 /* ---------- Execução ---------- */
-const ORDER = ["link-de-pagamento", "checkout-para-infoprodutos", "checkout-stripe", "checkout-paypal", "vender-no-exterior", "upsell-e-order-bump", "area-de-membros", "precos"];
+const ORDER = ["link-de-pagamento", "checkout-para-infoprodutos", "checkout-stripe", "checkout-paypal", "formas-de-pagamento", "vender-no-exterior", "checkout-que-converte", "upsell-e-order-bump", "area-de-membros", "integracoes", "checkout-com-ia", "precos"];
 const sortPages = (list) => list.sort((a, b) => (ORDER.indexOf(a.key) + 1 || 99) - (ORDER.indexOf(b.key) + 1 || 99));
 const files = readdirSync(join(ROOT, "content")).filter((f) => f.endsWith(".md") && !f.startsWith("_"));
 const pages = sortPages(files.map((f) => parse(f)));
