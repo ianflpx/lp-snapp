@@ -7,7 +7,7 @@
   var $ = function (s, el) { return (el || doc).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); };
 
-  /* ── Nav: painel (dropdown no desktop, menu no mobile) e esconder ao rolar para baixo ── */
+  /* ── Nav: painel (dropdown no desktop, menu no mobile) e botão de voltar ao topo ── */
   (function () {
     var nav = $("[data-nav]");
     if (!nav) return;
@@ -41,7 +41,7 @@
       (toggles.filter(function (t) { return t.offsetParent; })[0] || toggles[0]).focus();
     });
 
-    // longe do topo o header some de vez; ao rolar para cima aparece o "voltar ao topo" no lugar dele
+    // o header fica sempre visível, para o "Começar agora" estar à mão; longe do topo, ao rolar para cima aparece o "voltar ao topo"
     var top = doc.createElement("button");
     top.type = "button";
     top.className = "totop";
@@ -59,7 +59,6 @@
       var y = scrollY;
       var far = y > 240;
       if (!far) top.removeAttribute("data-show");
-      nav.toggleAttribute("data-hidden", far && !nav.hasAttribute("data-open") && !nav.contains(doc.activeElement));
       if (Math.abs(y - last) > 6) {
         top.toggleAttribute("data-show", far && y < last);
         last = y;
@@ -132,7 +131,7 @@
   })();
 
   /* ── Ímã na descida: na primeira vez que a rolagem passa por uma linha de cards dos Recursos, ela desliza até
-     a linha ficar no centro da tela e segura de leve: para seguir, a roda precisa de uns cliques a mais. Subir,
+     a linha ficar no centro da tela e segura de leve: para seguir, a roda precisa de um clique a mais. Subir,
      clicar ou teclar soltam na hora; parado 1 s no card, solta sozinho. A barra de rolagem nunca some.
      Só onde o Lenis roda (desktop com mouse, sem "reduzir movimento"). Só a roda/trackpad para baixo engata:
      subir, teclado, barra de rolagem e link de âncora passam direto. */
@@ -145,7 +144,7 @@
 
     function init(lenis) {
       var rows = null, pull = null, timer = 0, wheelAt = 0, down = false, abs = 0;
-      var EXTRA = 2, EXTRA_PX = 200; // cliques de roda absorvidos no card (o 3º segue), ou ~200px de trackpad
+      var EXTRA = 1, EXTRA_PX = 120; // cliques de roda absorvidos no card (o 2º segue), ou ~120px de trackpad
       // shortcut: mede o card como aparece, com o transform (hoje igual antes e depois de abrir); se o reveal
       // passar a mover o banner ao abrir, a medida feita antes do .is-in sai deslocada
       function measure() {
@@ -206,7 +205,7 @@
           idle(p, 2500); // rede de segurança: nada fica travado se o deslize for interrompido
           // fora do evento do Lenis: trocar a animação dentro do próprio onUpdate dele seria desfeito pelo reset
           queueMicrotask(function () {
-            lenis.scrollTo(r.y, { lerp: 0.08, lock: true, force: true, onComplete: function () {
+            lenis.scrollTo(r.y, { lerp: 0.14, lock: true, force: true, onComplete: function () {
               if (pull !== p) return;
               p.at = performance.now();
               lenis.isLocked = true; // o fim do deslize destrava o Lenis; trava de novo para a parada leve

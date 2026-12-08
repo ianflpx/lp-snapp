@@ -126,7 +126,7 @@
     "height": 630
    },
    "inLanguage": "es",
-   "dateModified": "2026-12-02"
+   "dateModified": "2026-12-08"
   },
   {
    "@type": "SoftwareApplication",
@@ -444,7 +444,7 @@ html.lenis:where(:not(.v3x *)),html.lenis body:where(:not(.v3x *)){height:auto}
 <link rel="stylesheet" href="/v4/v3.css?v=5daff11d93">
 <style>
 /* ── ajustes da v4 (os blocos .v3x vêm de /v4/v3.css, gerado da v3) ── */
-html{scroll-padding-top:96px}
+html{scroll-padding-top:112px}
 
 /* Título de seção: um padrão só na home inteira (grande, gradiente, centralizado, sem descrição) */
 .sec-title,.v3x .sec-title{margin:0 auto clamp(40px,5vw,64px);padding-bottom:.16em;text-align:center;text-wrap:balance;
@@ -573,6 +573,9 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
   .v3x .endcta .cta-btn{min-height:calc(68 * var(--u));padding:calc(10 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u)) calc(30 * var(--u));font-size:calc(19 * var(--u))}
   .v3x .endcta .cta-btn__go{width:calc(48 * var(--u));height:calc(48 * var(--u));font-size:calc(22 * var(--u))}
 }
+/* Como funciona: os cards da seção "Por que", com o número do passo no lugar do ícone */
+.v3x .steps .ico-sq{font:600 .875em/1 "Outfit","Outfit Fallback",system-ui,sans-serif}
+.v3x .steps__cta{display:flex;justify-content:center;margin-top:var(--s7)}
 </style>
   <script src="/attribution.js?v=c7d5f976bb" defer></script>
 </head>
@@ -1225,6 +1228,30 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
 
 
 <div class="v3x">
+<section class="section wrap" id="como-funciona">
+  <h2 class="sec-title" data-reveal>Cómo funciona.</h2>
+  <ol class="cards steps">
+    <li class="card" data-reveal style="--i:1">
+      <span class="ico-sq" aria-hidden="true">1</span>
+      <h3 class="t-title">Crea tu cuenta</h3>
+      <p class="t-body card__text">Registro gratuito, sin mensualidad ni costo de activación.</p>
+    </li>
+    <li class="card" data-reveal style="--i:2">
+      <span class="ico-sq" aria-hidden="true">2</span>
+      <h3 class="t-title">Conecta tu pasarela</h3>
+      <p class="t-body card__text">Stripe, PayPal, Mercado Pago y otros. El dinero llega directo a tu cuenta.</p>
+    </li>
+    <li class="card" data-reveal style="--i:3">
+      <span class="ico-sq" aria-hidden="true">3</span>
+      <h3 class="t-title">Crea la oferta y vende</h3>
+      <p class="t-body card__text">Define nombre, precio y moneda, copia el link y compártelo.</p>
+    </li>
+  </ol>
+  <div class="steps__cta" data-reveal>
+    <a class="cta-btn cta-btn--yellow" href="https://admin.snappcheckout.com/login">Comenzar ahora<span class="cta-btn__go"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+  </div>
+</section>
+
 <section class="section wrap preco" id="precos">
   <h2 class="sec-title" data-reveal>Paga solo cuando vendas.</h2>
 
@@ -1592,8 +1619,8 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
       <h2 class="endcta__title" id="cta-titulo">¿Listo para vender con Snapp?</h2>
       <p class="endcta__sub">Conecta tu cuenta de pagos, publica la oferta y recibe directo en tu pasarela.</p>
       <div class="endcta__actions">
-        <a class="cta-btn cta-btn--yellow" href="https://admin.snappcheckout.com/login">Acceder a Snapp<span class="cta-btn__go"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
-        <a class="cta-btn cta-btn--ghost" href="https://wa.me/554896320504?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20o%20Snapp%20Checkout.">Hablar por WhatsApp<span class="cta-btn__go"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+        <a class="cta-btn cta-btn--yellow" href="https://admin.snappcheckout.com/login">Crear cuenta<span class="cta-btn__go"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+        <a class="cta-btn cta-btn--ghost" href="https://wa.me/554896320504?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Snapp%20Checkout.">Hablar por WhatsApp<span class="cta-btn__go"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
       </div>
     </div>
     <div class="endcta__art" aria-hidden="true">
@@ -1780,7 +1807,7 @@ ds.forEach(d=>d.addEventListener("toggle",()=>{if(d.open)ds.forEach(o=>{if(o!==d
 })();
 </script>
 <script src="/v4/vendor/d3-geo.min.js?v=2f2b57b848"></script>
-<script src="/v4/app.js?v=9ddf8a0add"></script>
+<script src="/v4/app.js?v=0597fa2fcc"></script>
 <script>
 /* hero: troca os pares de formas de pagamento nos tiles (roleta) */
 (()=>{const pay=document.querySelector('.hero h1 .pay');if(!pay||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1800,6 +1827,6 @@ const step=()=>{if(document.hidden)return;i=(i+1)%seq.length;
   seq[i].forEach((k,j)=>{if(k!==want[j])setTimeout(()=>swap(j,k),j*140)})};
 setTimeout(()=>{step();setInterval(step,2400)},1500)})();
 </script>
-<script src="/v4/v3.es.js?v=c225ce0b75"></script>
+<script src="/v4/v3.es.js?v=55ad59f97e"></script>
 </body>
 </html>

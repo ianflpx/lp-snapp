@@ -128,7 +128,7 @@
       targetTilt = -14 * Math.sin(pinned / PIN * Math.PI * 0.85);
     }
     function pinSize() {
-      PIN = innerHeight * 0.9;
+      PIN = innerHeight * 0.63;
       const h = sec.offsetHeight;
       // trava com o título a 24px do topo; em tela baixa o pé do globo (que já some em fade) fica de fora
       stickyTop = 24;

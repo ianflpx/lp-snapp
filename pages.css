@@ -53,7 +53,7 @@ h1{font-size:clamp(36px,5.6vw,64px);font-weight:600;letter-spacing:-.04em;line-h
 
 /* texto */
 .prose{padding-bottom:clamp(40px,6vw,72px)}
-.prose h2{font-size:clamp(26px,3vw,36px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:clamp(48px,6vw,72px) 0 18px;text-wrap:balance;scroll-margin-top:90px}
+.prose h2{font-size:clamp(26px,3vw,36px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:clamp(48px,6vw,72px) 0 18px;text-wrap:balance;scroll-margin-top:112px}
 .prose h3{font-size:20px;font-weight:600;letter-spacing:-.015em;margin:32px 0 10px}
 .prose p,.prose li{color:var(--ink-2);font-size:17px;line-height:1.7}
 .prose p+p,.prose ul+p,.prose ol+p,.prose .tbl+p{margin-top:16px}
@@ -155,7 +155,7 @@ details p{padding:0 52px 22px 0}
 .toc a{color:var(--ink-3);font-size:14.5px;line-height:1.4}
 .toc a:hover{color:var(--ink)}
 .doc .prose{padding-bottom:0}
-.doc .prose h3{scroll-margin-top:90px}
+.doc .prose h3{scroll-margin-top:112px}
 .doc .prose .tbl+p,.doc .prose .code+p,.doc .prose p+.code,.doc .prose ul+.code{margin-top:16px}
 .code{margin-top:20px;border:1px solid var(--line-2);border-radius:16px;background:var(--bg-2);overflow:hidden}
 .code__bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 16px;border-bottom:1px solid var(--line);color:var(--ink-4);font-size:13px}
