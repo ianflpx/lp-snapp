@@ -267,8 +267,6 @@
  "Outros checkouts": "Otros checkouts",
  "% + extras": "% + extras",
  "e o resto vem na letra miúda": "y el resto viene en la letra pequeña",
- "Mensalidade ou taxa fixa": "Mensualidad o tarifa fija",
- "O dinheiro pode ficar preso na plataforma": "El dinero puede quedar retenido en la plataforma",
  "Um gateway só ou processadores limitados": "Una sola pasarela o procesadores limitados",
  "Menos moedas para vender fora": "Menos monedas para vender al exterior",
  "Também vem em toda conta": "También viene en todas las cuentas",
@@ -472,5 +470,8 @@
  "Checkout com IA": "Checkout con IA",
  "Não. Você paga só por transação aprovada: 3% no começo, caindo até 2% conforme você vende. Se não vender, não paga nada. Sem mensalidade, sem taxa de setup, sem custo oculto.": "No. Pagas solo por transacción aprobada: 3% al inicio, bajando hasta 2% a medida que vendes. Si no vendes, no pagas nada. Sin mensualidad, sin costo de activación, sin costos ocultos.",
  "Sem mensalidade. 3% por venda aprovada, caindo até 2% conforme o volume vendido.": "Sin mensualidad. 3% por venta aprobada, bajando hasta 2% a medida que crece el volumen vendido.",
- "<b>Cai até 2%</b> conforme você vende": "<b>Baja hasta 2%</b> a medida que vendes"
+ "<b>Cai até 2%</b> conforme você vende": "<b>Baja hasta 2%</b> a medida que vendes",
+ "Até 9,9% + taxa fixa em cada venda": "Hasta 9,9% + tarifa fija en cada venta",
+ "Taxa a cada saque": "Tarifa en cada retiro",
+ "Antecipação cobrada à parte": "Adelanto de pagos cobrado aparte"
 }

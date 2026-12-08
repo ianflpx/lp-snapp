@@ -267,8 +267,6 @@
  "Outros checkouts": "Other checkouts",
  "% + extras": "% + extras",
  "e o resto vem na letra miúda": "and the rest is in the fine print",
- "Mensalidade ou taxa fixa": "Monthly or flat fees",
- "O dinheiro pode ficar preso na plataforma": "Your money can get held by the platform",
  "Um gateway só ou processadores limitados": "A single gateway or limited processors",
  "Menos moedas para vender fora": "Fewer currencies for selling abroad",
  "Também vem em toda conta": "Also in every account",
@@ -472,5 +470,8 @@
  "Checkout com IA": "AI checkout",
  "Não. Você paga só por transação aprovada: 3% no começo, caindo até 2% conforme você vende. Se não vender, não paga nada. Sem mensalidade, sem taxa de setup, sem custo oculto.": "No. You only pay per approved transaction: 3% to start, dropping to 2% as you sell. If you don't sell, you don't pay anything. No monthly fee, no setup fee, no hidden costs.",
  "Sem mensalidade. 3% por venda aprovada, caindo até 2% conforme o volume vendido.": "No monthly fee. 3% per approved sale, dropping to 2% as your sales volume grows.",
- "<b>Cai até 2%</b> conforme você vende": "<b>Drops to 2%</b> as you sell"
+ "<b>Cai até 2%</b> conforme você vende": "<b>Drops to 2%</b> as you sell",
+ "Até 9,9% + taxa fixa em cada venda": "Up to 9.9% + a flat fee on every sale",
+ "Taxa a cada saque": "A fee on every withdrawal",
+ "Antecipação cobrada à parte": "Early payout charged separately"
 }
