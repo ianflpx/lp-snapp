@@ -97,7 +97,7 @@
           <p class="policy-hero__intro" data-copy="intro">
             O que fazemos — e o que nunca fazemos — com os dados que passam pela Snapp Checkout. Este documento complementa a Política de Privacidade e integra os Termos de Uso.
           </p>
-          <p class="updated" data-copy="updated">Última atualização: 29 de julho de 2026</p>
+          <p class="updated" data-copy="updated">Última atualização: 8 de dezembro de 2026</p>
         </div>
       </section>
 
@@ -141,7 +141,7 @@
                   <ul>
                     <li>Coletar no checkout os campos que você habilitou e transmiti-los ao gateway de pagamento que você conectou.</li>
                     <li>Registrar a venda, o status do pagamento e o histórico de assinatura para você consultar no painel.</li>
-                    <li>Disparar os e-mails que você configurou (confirmação, recibo, recuperação de carrinho, remarketing).</li>
+                    <li>Disparar os e-mails que você configurou (confirmação, recibo, recuperação de carrinho, remarketing); os lembretes de carrinho e de follow-up levam um link para o comprador deixar de recebê-los.</li>
                     <li>Enviar eventos de conversão às plataformas de anúncio que <em>você</em> conectou na oferta.</li>
                     <li>Guardar registros de acesso e logs técnicos para segurança, diagnóstico e obrigação legal.</li>
                     <li>Criptografar credenciais e segredos que você cadastra, em repouso e em trânsito.</li>
@@ -182,7 +182,7 @@
                 Pixels, APIs de conversão, webhooks e ferramentas de automação são <strong>opcionais e configurados por você</strong>. Quando você ativa uma dessas integrações, instrui a Snapp a transmitir dados de conversão ao destino escolhido — e passa a ser responsável por essa transmissão perante os seus compradores.
               </p>
               <p>
-                Onde a plataforma de destino exige identificadores do comprador para correspondência de eventos, esses dados são enviados com <strong>hash SHA-256</strong> (nunca em texto puro), no formato exigido pela própria plataforma. O tratamento posterior é regido pelas políticas dessa plataforma.
+                Nas APIs de conversão da Meta e do TikTok, os dados de contato do comprador (e-mail, telefone e, na Meta, também nome e endereço) vão com <strong>hash SHA-256</strong>; IP, navegador e os identificadores de clique da própria plataforma vão sem hash, como ela exige. Outras integrações recebem os dados sem hash porque precisam deles para funcionar: a Utmify, quando você a liga, recebe nome, e-mail, telefone, documento e IP do comprador; webhooks e automações recebem os dados do pedido descritos na documentação de cada um. O tratamento posterior é regido pelas políticas de cada destino.
               </p>
               <p class="policy-note">
                 Se você opera com compradores na União Europeia ou no Reino Unido, o GDPR exige consentimento prévio para pixels e APIs de conversão. Obter e registrar esse consentimento é responsabilidade sua como controlador.
@@ -209,6 +209,8 @@
                     <tr><td>Efí</td><td>Processamento de pagamentos (cartão e PIX)</td></tr>
                     <tr><td>Pagar.me</td><td>Processamento de pagamentos (PIX)</td></tr>
                     <tr><td>dLocal Go</td><td>Processamento de pagamentos internacionais</td></tr>
+                    <tr><td>Whop</td><td>Processamento de pagamentos (cartão, carteiras e formas locais), quando o vendedor conecta. Dados: comprador e pedido necessários à cobrança. País: EUA.</td></tr>
+                    <tr><td>XPag</td><td>Processamento de pagamentos (PIX), quando o vendedor conecta. Dados: comprador e pedido necessários à cobrança. País: Brasil.</td></tr>
                     <tr><td>MongoDB Atlas</td><td>Banco de dados da aplicação</td></tr>
                     <tr><td>Vercel</td><td>Hospedagem das interfaces web</td></tr>
                     <tr><td>Cloudflare</td><td>CDN, proteção contra abuso e detecção de país por IP</td></tr>
@@ -216,7 +218,13 @@
                     <tr><td>Cloudinary</td><td>Armazenamento e entrega de imagens das ofertas</td></tr>
                     <tr><td>Spedy</td><td>Emissão de nota fiscal, quando o vendedor ativa</td></tr>
                     <tr><td>Google</td><td>Autenticação por conta Google, quando o vendedor usa</td></tr>
-                    <tr><td>OpenAI</td><td>Conector MCP, apenas quando o vendedor conecta</td></tr>
+                    <tr><td>OpenAI</td><td>Geração das imagens da Criação com IA (recebe só a descrição da imagem, sem dados de comprador) e conector MCP, apenas quando o vendedor conecta. País: EUA.</td></tr>
+                    <tr><td>Anthropic</td><td>Assistente do painel, Criação com IA e texto da defesa de disputa. Dados: as mensagens do vendedor e os dados da conta que a resposta consulta (ofertas, vendas, compradores e métricas); na defesa de disputa, os fatos do caso sem nome, e-mail nem IP do comprador. País: EUA.</td></tr>
+                    <tr><td>Google Gemini</td><td>Reserva do assistente e da Criação com IA quando a Anthropic não responde, e reserva da geração de imagens. Dados: os mesmos da Anthropic e da OpenAI nessas funções. País: EUA.</td></tr>
+                    <tr><td>Sentry</td><td>Registro de erros do painel, do checkout e do servidor, e gravação (Session Replay) das sessões do painel com erro, com texto, campos e mídia mascarados. Dados: dados técnicos do erro (navegador, página, rota) e o identificador da conta do vendedor. País: EUA.</td></tr>
+                    <tr><td>Microsoft Clarity</td><td>Métricas de uso e gravação das telas do painel do vendedor, com o conteúdo mascarado. Dados: cliques, rolagem, navegador e país aproximado. País: EUA.</td></tr>
+                    <tr><td>Google Analytics 4</td><td>Métricas de uso do painel do vendedor. Dados: páginas e ações no painel, navegador, país aproximado e o identificador da conta. País: EUA.</td></tr>
+                    <tr><td>FasterChat</td><td>Atendimento e avisos do Snapp ao vendedor pelo WhatsApp. Dados: nome, telefone e idioma do vendedor e o aviso da conta (como marcos de venda e pendências).</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -247,6 +255,8 @@
                 <li><strong>Registros de venda e fiscais:</strong> 5 anos, para atender obrigações fiscais e prazos de contestação e cobrança.</li>
                 <li><strong>Dados de conta:</strong> pelo período da relação contratual e pelos prazos legais posteriores.</li>
                 <li><strong>Dados de compradores:</strong> enquanto necessários à sua operação, respeitados os prazos legais acima.</li>
+                <li><strong>Endereço IP e navegador do comprador e identificadores de clique (fbp/fbc) das vendas:</strong> apagados 180 dias após a compra.</li>
+                <li><strong>Tentativas de pagamento não concluídas:</strong> os dados pessoais do comprador são apagados em 30 dias.</li>
               </ul>
               <p>
                 Encerrada a conta e vencidos os prazos legais, os dados são eliminados ou anonimizados. Registros que a lei obriga a manter permanecem apenas com essa finalidade e acesso restrito.
@@ -276,7 +286,7 @@
                 <strong>Se você é comprador:</strong> procure o vendedor de quem comprou — ele é o controlador dos seus dados. Se não souber como contatá-lo, escreva para nós e encaminharemos ao vendedor responsável.
               </p>
               <p>
-                <strong>Se você é vendedor:</strong> recebendo uma solicitação de um comprador, você pode atendê-la pelo próprio painel. Quando precisar de apoio para exportar, corrigir ou eliminar dados, nos acione e atuaremos como operadora.
+                <strong>Se você é vendedor:</strong> recebendo uma solicitação de um comprador, você pode atendê-la pelo próprio painel. Quando precisar de apoio para exportar, corrigir ou eliminar dados, nos acione e atuaremos como operadora. No perfil do cliente, &ldquo;Anonimizar dados&rdquo; apaga os dados pessoais do comprador nas vendas e nos carrinhos da sua conta, mantendo valor, data e status das vendas.
               </p>
             </section>
 
@@ -340,7 +350,7 @@
                   <ul>
                     <li>Collect the checkout fields you enabled and transmit them to the payment gateway you connected.</li>
                     <li>Record the sale, payment status, and subscription history for you to review in the dashboard.</li>
-                    <li>Send the emails you configured (confirmation, receipt, cart recovery, remarketing).</li>
+                    <li>Send the emails you configured (confirmation, receipt, cart recovery, remarketing); cart and follow-up reminders include a link for the buyer to stop receiving them.</li>
                     <li>Send conversion events to the advertising platforms <em>you</em> connected to the offer.</li>
                     <li>Keep access records and technical logs for security, diagnostics, and legal obligations.</li>
                     <li>Encrypt the credentials and secrets you register, at rest and in transit.</li>
@@ -381,7 +391,7 @@
                 Pixels, conversion APIs, webhooks, and automation tools are <strong>optional and configured by you</strong>. Enabling one of them instructs Snapp to transmit conversion data to your chosen destination — and makes you responsible for that transmission towards your buyers.
               </p>
               <p>
-                Where the destination platform requires buyer identifiers for event matching, that data is sent <strong>SHA-256 hashed</strong> (never in clear text), in the format the platform itself requires. Any subsequent processing is governed by that platform's policies.
+                In the Meta and TikTok conversion APIs, the buyer's contact data (email, phone and, for Meta, also name and address) is sent <strong>SHA-256 hashed</strong>; IP, browser and the platform's own click identifiers are sent unhashed, as the platform requires. Other integrations receive the data unhashed because they need it to work: Utmify, when you turn it on, receives the buyer's name, email, phone, document and IP; webhooks and automations receive the order data described in each one's documentation. Any subsequent processing is governed by each destination's policies.
               </p>
               <p class="policy-note">
                 If you sell to buyers in the European Union or the United Kingdom, the GDPR requires prior consent for pixels and conversion APIs. Obtaining and recording that consent is your responsibility as controller.
@@ -408,6 +418,8 @@
                     <tr><td>Efí</td><td>Payment processing (card and PIX)</td></tr>
                     <tr><td>Pagar.me</td><td>Payment processing (PIX)</td></tr>
                     <tr><td>dLocal Go</td><td>International payment processing</td></tr>
+                    <tr><td>Whop</td><td>Payment processing (card, wallets and local methods), when connected by the seller. Data: buyer and order data needed for the charge. Country: USA.</td></tr>
+                    <tr><td>XPag</td><td>Payment processing (PIX), when connected by the seller. Data: buyer and order data needed for the charge. Country: Brazil.</td></tr>
                     <tr><td>MongoDB Atlas</td><td>Application database</td></tr>
                     <tr><td>Vercel</td><td>Web interface hosting</td></tr>
                     <tr><td>Cloudflare</td><td>CDN, abuse protection, and country detection by IP</td></tr>
@@ -415,7 +427,13 @@
                     <tr><td>Cloudinary</td><td>Offer image storage and delivery</td></tr>
                     <tr><td>Spedy</td><td>Tax-document issuance, when enabled by the seller</td></tr>
                     <tr><td>Google</td><td>Google account sign-in, when used by the seller</td></tr>
-                    <tr><td>OpenAI</td><td>MCP connector, only when connected by the seller</td></tr>
+                    <tr><td>OpenAI</td><td>Image generation for AI Creation (receives only the image description, no buyer data) and MCP connector, only when connected by the seller. Country: USA.</td></tr>
+                    <tr><td>Anthropic</td><td>Dashboard assistant, AI Creation and dispute response text. Data: the seller's messages and the account data the answer looks up (offers, sales, buyers and metrics); for disputes, the case facts without the buyer's name, email or IP. Country: USA.</td></tr>
+                    <tr><td>Google Gemini</td><td>Backup for the assistant and AI Creation when Anthropic does not respond, and backup for image generation. Data: the same as Anthropic and OpenAI in those functions. Country: USA.</td></tr>
+                    <tr><td>Sentry</td><td>Error logging for the dashboard, checkout and server, and recording (Session Replay) of dashboard sessions with an error, with text, fields and media masked. Data: technical error data (browser, page, route) and the seller's account identifier. Country: USA.</td></tr>
+                    <tr><td>Microsoft Clarity</td><td>Usage metrics and recording of the seller dashboard screens, with content masked. Data: clicks, scrolling, browser and approximate country. Country: USA.</td></tr>
+                    <tr><td>Google Analytics 4</td><td>Seller dashboard usage metrics. Data: pages and actions in the dashboard, browser, approximate country and the account identifier. Country: USA.</td></tr>
+                    <tr><td>FasterChat</td><td>Snapp's support and notices to the seller on WhatsApp. Data: the seller's name, phone and language and the account notice (such as sales milestones and pending items).</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -446,6 +464,8 @@
                 <li><strong>Sales and tax records:</strong> 5 years, to meet tax obligations and dispute and collection limitation periods.</li>
                 <li><strong>Account data:</strong> for the duration of the contractual relationship and any subsequent statutory periods.</li>
                 <li><strong>Buyer data:</strong> for as long as your operation requires, subject to the statutory periods above.</li>
+                <li><strong>Buyer IP address, browser and click identifiers (fbp/fbc) in sales:</strong> deleted 180 days after the purchase.</li>
+                <li><strong>Unfinished payment attempts:</strong> the buyer's personal data is deleted within 30 days.</li>
               </ul>
               <p>
                 Once the account is closed and statutory periods have elapsed, data is deleted or anonymized. Records the law requires us to keep are retained for that purpose alone, with restricted access.
@@ -475,7 +495,7 @@
                 <strong>If you are a buyer:</strong> contact the seller you purchased from — they are the controller of your data. If you cannot reach them, write to us and we will forward your request to the responsible seller.
               </p>
               <p>
-                <strong>If you are a seller:</strong> when a buyer contacts you, you can handle the request from your own dashboard. When you need help exporting, correcting, or deleting data, reach out and we will act as processor.
+                <strong>If you are a seller:</strong> when a buyer contacts you, you can handle the request from your own dashboard. When you need help exporting, correcting, or deleting data, reach out and we will act as processor. On the customer profile, &ldquo;Anonymize data&rdquo; removes the buyer's personal data from the sales and carts in your account, keeping the sale amount, date and status.
               </p>
             </section>
 
@@ -581,14 +601,14 @@
           pt: {
             back: 'Voltar ao site', eyebrow: 'PROTEÇÃO DE DADOS', title: 'Proteção de Dados',
             intro: 'O que fazemos — e o que nunca fazemos — com os dados que passam pela Snapp Checkout. Este documento complementa a Política de Privacidade e integra os Termos de Uso.',
-            updated: 'Última atualização: 29 de julho de 2026', summary_label: 'EM RESUMO',
+            updated: 'Última atualização: 8 de dezembro de 2026', summary_label: 'EM RESUMO',
             summary_text: 'Sobre os dados dos seus compradores, você é o controlador e a Snapp é a operadora: tratamos esses dados apenas para executar o checkout que você configurou. Não vendemos dados, não os usamos para publicidade própria e não treinamos IA com eles.',
             home: 'Início', terms: 'Termos', privacy: 'Privacidade', contact: 'Contato'
           },
           en: {
             back: 'Back to website', eyebrow: 'DATA PROTECTION', title: 'Data Protection',
             intro: 'What we do — and never do — with the data that flows through Snapp Checkout. This document supplements the Privacy Policy and forms part of the Terms of Use.',
-            updated: 'Last updated: July 29, 2026', summary_label: 'AT A GLANCE',
+            updated: 'Last updated: December 8, 2026', summary_label: 'AT A GLANCE',
             summary_text: 'For your buyers’ data, you are the controller and Snapp is the processor: we handle that data only to run the checkout you configured. We do not sell it, use it for our own advertising, or train AI on it.',
             home: 'Home', terms: 'Terms', privacy: 'Privacy', contact: 'Contact'
           }

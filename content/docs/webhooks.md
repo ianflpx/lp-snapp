@@ -31,7 +31,7 @@ Esta página descreve o contrato completo do webhook do Snapp Checkout: como o e
 | Sucesso | Qualquer resposta `2xx`. O corpo da resposta é ignorado |
 | Prazo | 30 segundos para responder, contando cabeçalhos e corpo |
 | Redirecionamento | Não é seguido. Uma resposta `3xx` conta como falha, então cadastre a URL final |
-| Destino | URL `http` ou `https` com endereço público. IP privado, `localhost` e URL com usuário e senha são recusados |
+| Destino | URL `https` com endereço público. IP privado, `localhost` e URL com usuário e senha são recusados. Desde 08/12/2026, cadastrar ou editar uma URL `http` é recusado com `400` e o código `WEBHOOK_URL_HTTPS_REQUIRED`; a URL `http` salva antes disso continua recebendo os envios |
 | Ordem | Não é garantida. Use `dateTime` e o estado do seu sistema para decidir |
 | Entrega | Pelo menos uma vez. A mesma ocorrência pode chegar de novo, sempre com o mesmo `eventId` |
 
