@@ -88,6 +88,9 @@ Fatos principais:
 - [Logo branca em PNG](https://www.snappcheckout.com/brand/snapp-logo-white.png): logo para fundo escuro, com transparência
 - [Ícone em PNG](https://www.snappcheckout.com/brand/snapp-icon-1024.png): ícone quadrado de 1024 px
 - [Logo em SVG](https://www.snappcheckout.com/brand/snapp-logo.svg): vetor da logo
+- [Símbolo S preto em PNG](https://www.snappcheckout.com/brand/snapp-s-black.png): o S sozinho, com transparência
+- [Símbolo S branco em PNG](https://www.snappcheckout.com/brand/snapp-s-white.png): o S sozinho para fundo escuro, com transparência
+- [Todas as logos](https://www.snappcheckout.com/marca): S e logotipo em preto, branco e uma cor só, em PNG e SVG
 
 ## Opcional
 

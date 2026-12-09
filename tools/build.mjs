@@ -29,7 +29,7 @@ const REGISTER = "https://admin.snappcheckout.com/login";
 const LOGIN = "https://admin.snappcheckout.com/login";
 const OG = `${SITE}/brand/og-snapp.png`;
 const UPDATED = new Date().toLocaleDateString("sv-SE"); // data local, AAAA-MM-DD
-const STATIC_PATHS = ["/", "/support", "/terms-of-use", "/privacy-policy", "/data-protection"];
+const STATIC_PATHS = ["/", "/support", "/terms-of-use", "/privacy-policy", "/data-protection", "/marca"];
 const COMPETITORS = /hotmart|kiwify|kwify|hubla|eduzz|monetizze|cakto|kirvano|ticto|perfectpay|braip|lastlink|greenn/i;
 
 const read = (path) => readFileSync(join(ROOT, path), "utf8");
@@ -505,7 +505,7 @@ const mirror = (p) => `# ${p.h1}\n\n> ${p.description}\n\n${UI[p.lang].page}: ${
 
 // Cada URL traduzida leva as versões nos outros idiomas (xhtml:link), além do hreflang no <head>.
 const sitemap = (keys, docs) => `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${[
   ...keys.flatMap((path) =>
     Object.keys(LANGS).map((lang) => {
@@ -517,9 +517,13 @@ ${[
     })
   ),
   ...docs.map((d) => `  <url><loc>${SITE}/${d.slug}</loc><lastmod>${d.updated}</lastmod></url>`),
+  // /marca leva os PNGs das logos, para o Google Imagens achar cada arquivo.
+  `  <url><loc>${SITE}/marca</loc><lastmod>${LASTMOD["/marca"]}</lastmod>${brandImages().map((src) => `<image:image><image:loc>${SITE}${src}</image:loc></image:image>`).join("")}</url>`,
 ].join("\n")}
 </urlset>
 `;
+
+const brandImages = () => [...read("marca/index.html").matchAll(/<img src="(\/brand\/[\w.-]+\.png)"/g)].map((m) => m[1]);
 
 const llms = (all, docs, translated) => `${read("content/_llms.md").trim()}
 
@@ -554,6 +558,9 @@ ${docs.map((d) => `- [${d.nav}](${SITE}/${d.slug}.md): ${d.description}`).join("
 - [Logo branca em PNG](${SITE}/brand/snapp-logo-white.png): logo para fundo escuro, com transparência
 - [Ícone em PNG](${SITE}/brand/snapp-icon-1024.png): ícone quadrado de 1024 px
 - [Logo em SVG](${SITE}/brand/snapp-logo.svg): vetor da logo
+- [Símbolo S preto em PNG](${SITE}/brand/snapp-s-black.png): o S sozinho, com transparência
+- [Símbolo S branco em PNG](${SITE}/brand/snapp-s-white.png): o S sozinho para fundo escuro, com transparência
+- [Todas as logos](${SITE}/marca): S e logotipo em preto, branco e uma cor só, em PNG e SVG
 
 ## Opcional
 
@@ -703,7 +710,9 @@ for (const lang of OTHER) {
   write(`v4/v3.${lang}.js`, out[lang].js);
   TRANSLATED_FILES.push(`${lang}/index.html`, support);
 }
-const LASTMOD = { "/": HOME_DATE.pt, ...Object.fromEntries(OTHER.map((l) => [`/${l}`, HOME_DATE[l]])) };
+// Data da /marca: só o conteúdo dela conta, sem o header/footer copiados da home e sem os ?v= dos assets.
+const marcaSource = read("marca/index.html").replace(/<!-- chrome:(\w+) -->[\s\S]*?<!-- \/chrome:\1 -->/g, "").replace(/\?v=[0-9a-f]+/g, "");
+const LASTMOD = { "/": HOME_DATE.pt, "/marca": modified("marca/index.html", marcaSource), ...Object.fromEntries(OTHER.map((l) => [`/${l}`, HOME_DATE[l]])) };
 for (const p of [...pages, ...Object.values(translated).flat()]) LASTMOD[`/${p.slug}`] = p.updated;
 write("sitemap.xml", sitemap(["/", ...pages.map((p) => `/${p.key}`)], docs));
 write("llms.txt", llms(pages, docs, translated));
