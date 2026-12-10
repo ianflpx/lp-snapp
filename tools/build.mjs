@@ -573,7 +573,7 @@ ${docs.map((d) => `- [${d.nav}](${SITE}/${d.slug}.md): ${d.description}`).join("
 `;
 
 const llmsFull = (all, docs) =>
-  `${read("content/_llms.md").trim()}\n\nContato: snappcheckout@gmail.com · Site: ${SITE}/ · Painel: ${REGISTER}\nAtualizado em ${Object.values(dates).map((x) => x.date).sort().at(-1)}.\n\n` +
+  `${read("content/_llms.md").trim()}\n\nContato: support@snappcheckout.com · Site: ${SITE}/ · Painel: ${REGISTER}\nAtualizado em ${Object.values(dates).map((x) => x.date).sort().at(-1)}.\n\n` +
   [...all.map(mirror), ...docs.map(docMirror)].map((md) => `---\n\n${md.replace(/^(#+) /gm, "#$1 ")}`).join("\n");
 
 /* ---------- Conferência ---------- */

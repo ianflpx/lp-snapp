@@ -630,7 +630,7 @@ As doze pastas internas foram conferidas no repo (`<pasta>/index.html` existe em
 
 **Contato e marca**
 
-- WhatsApp de suporte (index.html:1411), e-mail snappcheckout@gmail.com (llms-full.txt:18), Instagram (index.html:1455).
+- WhatsApp de suporte (index.html:1411), e-mail support@snappcheckout.com (llms-full.txt:18), Instagram (index.html:1455).
 - Regra de conteúdo e lista de concorrentes que não podem ser citados: tools/build.mjs:7-9 e :21. Nenhum texto deste arquivo cita concorrente.
 
 ---
