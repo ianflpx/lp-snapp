@@ -4,7 +4,7 @@ description: Aumente o ticket médio com order bump no checkout e funil de upsel
 h1: Upsell em um clique, downsell e order bump
 nav: Upsell e order bump
 card: Order bump na tela do pagamento e funil de upsell e downsell depois da compra.
-related: checkout-para-infoprodutos, checkout-stripe, link-de-pagamento
+related: order-bump, upsell-em-um-clique, checkout-stripe
 ---
 
 O Snapp tem as três ferramentas de aumento de ticket no mesmo checkout. O order bump aparece na tela do pagamento, e o upsell e o downsell aparecem logo depois da compra, cobrados em um clique no cartão que o comprador acabou de usar.

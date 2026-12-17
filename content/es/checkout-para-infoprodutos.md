@@ -4,7 +4,7 @@ description: Checkout para cursos, e-books y suscripciones con upsell en un clic
 h1: Checkout para infoproductos que venden en Brasil y en el resto del mundo
 nav: Checkout para infoproductos
 card: Lo que hace Snapp por quien vende cursos, e-books, mentorías y suscripciones.
-related: link-de-pagamento, vender-no-exterior, area-de-membros
+related: como-vender-ebook, como-vender-curso-online, como-vender-mentoria
 slug: checkout-para-infoproductos
 ---
 

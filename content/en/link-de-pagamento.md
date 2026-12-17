@@ -4,7 +4,7 @@ description: Create payment links with a checkout in 18 languages and accept car
 h1: Payment links with a complete checkout
 nav: Payment link
 card: Create the link, share it and get paid by card, Pix, boleto or PayPal.
-related: checkout-para-infoprodutos, upsell-e-order-bump, precos
+related: link-de-pagamento-recorrente, checkout-transparente, precos
 slug: payment-link
 ---
 

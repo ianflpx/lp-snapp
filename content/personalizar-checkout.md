@@ -4,7 +4,7 @@ description: Escolha entre seis modelos de checkout, ajuste tema, cores, banners
 h1: Personalize o checkout e veja a mudança na hora
 nav: Personalizar checkout
 card: Modelo, cores, banners, campos do comprador e domínio próprio, com prévia ao vivo.
-related: checkout-para-infoprodutos, upsell-e-order-bump, vender-no-exterior
+related: checkout-com-dominio-proprio, cupom-de-desconto, checkout-transparente
 ---
 
 No editor da oferta você escolhe o modelo do checkout, as cores, os banners e os dados que o comprador preenche. A prévia ao lado mostra a página como o comprador vai ver, no celular ou no computador.

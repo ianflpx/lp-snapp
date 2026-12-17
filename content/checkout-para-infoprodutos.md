@@ -4,7 +4,7 @@ description: Checkout para cursos, e-books e assinaturas com upsell em um clique
 h1: Checkout para infoprodutos que vendem no Brasil e fora dele
 nav: Checkout para infoprodutos
 card: O que o Snapp faz para quem vende curso, e-book, mentoria e assinatura.
-related: link-de-pagamento, vender-no-exterior, area-de-membros
+related: como-vender-ebook, como-vender-curso-online, como-vender-mentoria
 ---
 
 O Snapp Checkout é uma plataforma brasileira de checkout para quem vende curso, e-book, mentoria, assinatura e outros produtos digitais. Você conecta a sua conta de pagamento, monta a oferta e recebe direto no gateway, pagando 3% por venda aprovada.

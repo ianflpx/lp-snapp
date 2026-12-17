@@ -7,3 +7,6 @@
 .env.*
 .vercel/
 node_modules/
+
+# Capturas e testes visuais locais
+.impeccable/review/

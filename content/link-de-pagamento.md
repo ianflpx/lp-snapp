@@ -4,7 +4,7 @@ description: Crie links de pagamento com checkout em 18 idiomas e aceite cartão
 h1: Link de pagamento com checkout completo
 nav: Link de pagamento
 card: Crie o link, compartilhe e receba com cartão, Pix, boleto ou PayPal.
-related: checkout-para-infoprodutos, upsell-e-order-bump, precos
+related: link-de-pagamento-recorrente, checkout-transparente, precos
 ---
 
 No Snapp, cada oferta que você cria gera um link de pagamento. Você manda o link por anúncio, WhatsApp, Instagram ou e-mail, o comprador paga com cartão, Pix, boleto ou PayPal e o dinheiro cai direto na sua conta do gateway.

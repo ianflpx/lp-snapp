@@ -8,8 +8,8 @@
     "date": "2026-11-28"
   },
   "content/checkout-para-infoprodutos.md": {
-    "hash": "a7bfb3aee273d916",
-    "date": "2026-12-02"
+    "hash": "32ca2ed333d49add",
+    "date": "2026-12-16"
   },
   "content/checkout-paypal.md": {
     "hash": "836ff123e6e250ef",
@@ -20,20 +20,20 @@
     "date": "2026-11-28"
   },
   "content/link-de-pagamento.md": {
-    "hash": "43850385b628f7af",
-    "date": "2026-12-02"
+    "hash": "b9217e2a225852d6",
+    "date": "2026-12-16"
   },
   "content/personalizar-checkout.md": {
-    "hash": "3081f0884d628eba",
-    "date": "2026-12-02"
+    "hash": "7ba89a03f8f296f8",
+    "date": "2026-12-16"
   },
   "content/precos.md": {
     "hash": "b104a96514fa4292",
     "date": "2026-12-08"
   },
   "content/upsell-e-order-bump.md": {
-    "hash": "e8363eff3a242f72",
-    "date": "2026-11-28"
+    "hash": "b86773717a50ad49",
+    "date": "2026-12-16"
   },
   "content/vender-no-exterior.md": {
     "hash": "114c5568dea18e33",
@@ -52,8 +52,8 @@
     "date": "2026-11-28"
   },
   "content/en/checkout-para-infoprodutos.md": {
-    "hash": "48945835ea049b43",
-    "date": "2026-12-02"
+    "hash": "08737815cd7a76de",
+    "date": "2026-12-16"
   },
   "content/en/checkout-paypal.md": {
     "hash": "d789c5af46bf2a1e",
@@ -64,20 +64,20 @@
     "date": "2026-11-28"
   },
   "content/en/link-de-pagamento.md": {
-    "hash": "1770df8381ba2e93",
-    "date": "2026-12-02"
+    "hash": "7173b0e41c690ee9",
+    "date": "2026-12-16"
   },
   "content/en/personalizar-checkout.md": {
-    "hash": "6c2571cf26bc22ba",
-    "date": "2026-12-02"
+    "hash": "03708fc36b796f2b",
+    "date": "2026-12-16"
   },
   "content/en/precos.md": {
     "hash": "4cf0cad41749418b",
     "date": "2026-12-08"
   },
   "content/en/upsell-e-order-bump.md": {
-    "hash": "5885abb0e6ba3bf6",
-    "date": "2026-11-28"
+    "hash": "d1c31d9333b4ce92",
+    "date": "2026-12-16"
   },
   "content/en/vender-no-exterior.md": {
     "hash": "b799314d9539f8c3",
@@ -96,8 +96,8 @@
     "date": "2026-11-28"
   },
   "content/es/checkout-para-infoprodutos.md": {
-    "hash": "6c51924aecc52edc",
-    "date": "2026-12-02"
+    "hash": "43a054ba9fa87e65",
+    "date": "2026-12-16"
   },
   "content/es/checkout-paypal.md": {
     "hash": "e90a031a40a2b8fa",
@@ -108,20 +108,20 @@
     "date": "2026-11-28"
   },
   "content/es/link-de-pagamento.md": {
-    "hash": "ed0df7798b3c0c80",
-    "date": "2026-12-02"
+    "hash": "7df38182f4abe7af",
+    "date": "2026-12-16"
   },
   "content/es/personalizar-checkout.md": {
-    "hash": "e52e3fa1998ef1a7",
-    "date": "2026-12-02"
+    "hash": "378435babdbc657a",
+    "date": "2026-12-16"
   },
   "content/es/precos.md": {
     "hash": "c77231822a3e6ff1",
     "date": "2026-12-08"
   },
   "content/es/upsell-e-order-bump.md": {
-    "hash": "1668f6670364ce23",
-    "date": "2026-11-28"
+    "hash": "8f90a20d4716efdb",
+    "date": "2026-12-16"
   },
   "content/es/vender-no-exterior.md": {
     "hash": "fb41cf24dc190619",
@@ -136,24 +136,24 @@
     "date": "2026-12-09"
   },
   "index.html": {
-    "hash": "7bf32cb371bcf150",
-    "date": "2026-12-10"
+    "hash": "144c6e1972807354",
+    "date": "2026-12-16"
   },
   "home:en": {
-    "hash": "f39c3d205a3c91b3",
-    "date": "2026-12-10"
+    "hash": "6ce01f93b4cabf3d",
+    "date": "2026-12-16"
   },
   "home:es": {
-    "hash": "513af62ab5fa50ef",
-    "date": "2026-12-10"
+    "hash": "7f46298804a0958f",
+    "date": "2026-12-16"
   },
   "content/checkout-com-ia.md": {
     "hash": "28721272182297b4",
     "date": "2026-12-08"
   },
   "content/checkout-que-converte.md": {
-    "hash": "815dbdc8ac1a437a",
-    "date": "2026-12-08"
+    "hash": "d2e75465102bc11f",
+    "date": "2026-12-16"
   },
   "content/formas-de-pagamento.md": {
     "hash": "1d26b03392aa3d70",
@@ -168,8 +168,8 @@
     "date": "2026-12-08"
   },
   "content/en/checkout-que-converte.md": {
-    "hash": "5ba5cacd6c0171ee",
-    "date": "2026-12-08"
+    "hash": "7a457dda2d9d2bee",
+    "date": "2026-12-16"
   },
   "content/en/formas-de-pagamento.md": {
     "hash": "26e2c11bd1d9ed44",
@@ -184,8 +184,8 @@
     "date": "2026-12-08"
   },
   "content/es/checkout-que-converte.md": {
-    "hash": "52322894d594efa9",
-    "date": "2026-12-08"
+    "hash": "9e46d2bc056eefef",
+    "date": "2026-12-16"
   },
   "content/es/formas-de-pagamento.md": {
     "hash": "a76ac7e2d651bf3f",
@@ -196,7 +196,139 @@
     "date": "2026-12-08"
   },
   "marca/index.html": {
-    "hash": "f380c0ef1ec409a1",
-    "date": "2026-12-10"
+    "hash": "85560dedefeb5e3c",
+    "date": "2026-12-11"
+  },
+  "content/checkout-com-dominio-proprio.md": {
+    "hash": "1950adc0c913d3e5",
+    "date": "2026-12-16"
+  },
+  "content/checkout-transparente.md": {
+    "hash": "03523f77d50af82f",
+    "date": "2026-12-16"
+  },
+  "content/como-vender-curso-online.md": {
+    "hash": "75c1366729eb3d6a",
+    "date": "2026-12-16"
+  },
+  "content/como-vender-ebook.md": {
+    "hash": "d0f8800224a5d250",
+    "date": "2026-12-16"
+  },
+  "content/como-vender-mentoria.md": {
+    "hash": "ddabd5c2c403973c",
+    "date": "2026-12-16"
+  },
+  "content/cupom-de-desconto.md": {
+    "hash": "62b1211152754883",
+    "date": "2026-12-16"
+  },
+  "content/link-de-pagamento-recorrente.md": {
+    "hash": "77d85df90ae72577",
+    "date": "2026-12-16"
+  },
+  "content/order-bump.md": {
+    "hash": "c59cba5aebb25afd",
+    "date": "2026-12-16"
+  },
+  "content/recuperacao-de-carrinho-abandonado.md": {
+    "hash": "49dcd69d2effb91f",
+    "date": "2026-12-16"
+  },
+  "content/teste-ab-checkout.md": {
+    "hash": "6cff42ab1277043b",
+    "date": "2026-12-16"
+  },
+  "content/upsell-em-um-clique.md": {
+    "hash": "b43756a97b80d9cc",
+    "date": "2026-12-16"
+  },
+  "content/en/checkout-com-dominio-proprio.md": {
+    "hash": "595aa0f04d276710",
+    "date": "2026-12-16"
+  },
+  "content/en/checkout-transparente.md": {
+    "hash": "ee15faf4c0745b16",
+    "date": "2026-12-16"
+  },
+  "content/en/como-vender-curso-online.md": {
+    "hash": "d6b1a40daafba247",
+    "date": "2026-12-16"
+  },
+  "content/en/como-vender-ebook.md": {
+    "hash": "f04e3c2e470635d7",
+    "date": "2026-12-16"
+  },
+  "content/en/como-vender-mentoria.md": {
+    "hash": "e7b5eac3fad4ee51",
+    "date": "2026-12-16"
+  },
+  "content/en/cupom-de-desconto.md": {
+    "hash": "6797a07ebfd20c40",
+    "date": "2026-12-16"
+  },
+  "content/en/link-de-pagamento-recorrente.md": {
+    "hash": "f3e0ea521e6d2119",
+    "date": "2026-12-16"
+  },
+  "content/en/order-bump.md": {
+    "hash": "04982126aca3c320",
+    "date": "2026-12-16"
+  },
+  "content/en/recuperacao-de-carrinho-abandonado.md": {
+    "hash": "3e72592a99dba37d",
+    "date": "2026-12-16"
+  },
+  "content/en/teste-ab-checkout.md": {
+    "hash": "7a7705cb909ab449",
+    "date": "2026-12-16"
+  },
+  "content/en/upsell-em-um-clique.md": {
+    "hash": "c452aa51a17e7bc1",
+    "date": "2026-12-16"
+  },
+  "content/es/checkout-com-dominio-proprio.md": {
+    "hash": "40bfb54a23318873",
+    "date": "2026-12-16"
+  },
+  "content/es/checkout-transparente.md": {
+    "hash": "7879a0b990c93625",
+    "date": "2026-12-16"
+  },
+  "content/es/como-vender-curso-online.md": {
+    "hash": "5ff33e0ead384af8",
+    "date": "2026-12-16"
+  },
+  "content/es/como-vender-ebook.md": {
+    "hash": "24eb416992e312c9",
+    "date": "2026-12-16"
+  },
+  "content/es/como-vender-mentoria.md": {
+    "hash": "6d3fba4994899ffc",
+    "date": "2026-12-16"
+  },
+  "content/es/cupom-de-desconto.md": {
+    "hash": "bd378a1f131ed874",
+    "date": "2026-12-16"
+  },
+  "content/es/link-de-pagamento-recorrente.md": {
+    "hash": "28ec20d621a43e78",
+    "date": "2026-12-16"
+  },
+  "content/es/order-bump.md": {
+    "hash": "6f242268eab8e131",
+    "date": "2026-12-16"
+  },
+  "content/es/recuperacao-de-carrinho-abandonado.md": {
+    "hash": "639fd0330b85d6f7",
+    "date": "2026-12-16"
+  },
+  "content/es/teste-ab-checkout.md": {
+    "hash": "843e80b35d3b30e9",
+    "date": "2026-12-16"
+  },
+  "content/es/upsell-em-um-clique.md": {
+    "hash": "dcbf500ee4a9b12e",
+    "date": "2026-12-16"
   }
 }

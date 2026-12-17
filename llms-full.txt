@@ -16,7 +16,7 @@ Fatos principais:
 - **Idioma do site**: português do Brasil.
 
 Contato: support@snappcheckout.com · Site: https://www.snappcheckout.com/ · Painel: https://admin.snappcheckout.com/login
-Atualizado em 2026-12-10.
+Atualizado em 2026-12-16.
 
 ---
 
@@ -976,6 +976,364 @@ Não. Ela faz parte de toda conta do Snapp. Veja a página de [preços](https://
 
 ---
 
+## Use seu domínio próprio no checkout
+
+> Use um endereço da sua marca no checkout. Veja como configurar o CNAME, verificar o domínio no Snapp e escolher o endereço certo em cada oferta.
+
+Página: https://www.snappcheckout.com/checkout-com-dominio-proprio
+
+Com o Snapp Checkout, você pode divulgar um link de pagamento com o endereço da sua marca. Conecte o subdomínio uma vez e escolha onde usá-lo.
+
+### Exemplo de endereço da oferta
+
+| Padrão | Personalizado |
+|---|---|
+| Link do Snapp | Link da marca |
+| **Domínio** pay.snappcheckout.com | **Domínio** checkout.exemplo.com |
+| **Oferta** Curso de desenho | **Oferta** Curso de desenho |
+| Endereço padrão | Domínio verificado |
+
+### Como conectar o domínio ao checkout
+
+1. **Adicione o subdomínio** em Integrações, na seção Domínios. Para separar o checkout do site principal, use algo como `checkout.exemplo.com`.
+2. **Crie o registro CNAME** no provedor de DNS. Copie o destino indicado no painel do Snapp e aguarde a atualização.
+3. **Verifique o domínio** no Snapp e selecione o endereço em Link e domínio na oferta. Salve e abra o novo link.
+
+### Verifiquei o domínio, mas o link continua igual. O que conferir?
+
+Verificar o domínio libera o endereço para uso. A escolha é feita em cada oferta. Abra a oferta, confira qual domínio está selecionado e copie o link atualizado para o botão de compra.
+
+Se a verificação ainda estiver pendente, compare o nome e o destino do CNAME com os dados do painel. A atualização do DNS pode levar algumas horas.
+
+### Perguntas frequentes
+
+#### Posso usar o mesmo domínio para várias ofertas?
+
+Sim. Selecione o domínio verificado em cada oferta que quiser publicar nesse endereço.
+
+#### Posso escolher o código no fim do link?
+
+O Snapp gera o código da oferta. O domínio personalizado muda o endereço que vem antes do código.
+
+#### Isso coloca o formulário dentro do meu site?
+
+O domínio muda o endereço do link. Para mostrar o formulário na página de vendas, use o [checkout em iframe](https://www.snappcheckout.com/checkout-transparente).
+
+---
+
+## Coloque o checkout dentro do seu site
+
+> Incorpore o checkout do Snapp na sua página de vendas com um iframe. Compare botão e formulário integrado e saiba como testar no celular.
+
+Página: https://www.snappcheckout.com/checkout-transparente
+
+O Snapp Checkout gera o código para exibir o formulário de pagamento na sua página de vendas. Você escolhe entre incorporar o checkout e abrir a oferta por um botão.
+
+### Exemplo de página de vendas
+
+| Botão | Checkout integrado |
+|---|---|
+| Comprar o curso | Inscrição no curso |
+| **Na página** Botão de compra | **Na página** Formulário do Snapp |
+| **Ao clicar** Abre o checkout | **Ao rolar** Dados e pagamento |
+| Link da oferta | Formulário em iframe |
+
+### Como colocar o checkout no meu site?
+
+1. **Salve a oferta.** Abra as opções de compartilhamento e procure Checkout na página (iframe).
+2. **Copie o código do iframe** e cole em um bloco de HTML do seu construtor. Posicione o formulário perto do resumo da oferta.
+3. **Teste no celular.** Abra cada forma de pagamento e confira o botão no fim. Se ficar cortado, ajuste a altura do iframe.
+
+### Quando usar o botão em vez do iframe?
+
+Use o botão quando seu site só aceita links ou quando várias seções levam à mesma compra. Prefira o iframe se o preço, a garantia e o formulário precisam aparecer juntos.
+
+O checkout transparente mantém o formulário na página. Alguns [meios de pagamento](https://www.snappcheckout.com/formas-de-pagamento) ainda podem abrir uma etapa externa para autorização.
+
+### Perguntas frequentes
+
+#### Preciso criar um formulário de cartão no meu site?
+
+O código incorpora o formulário do Snapp. Você não precisa criar campos de cartão no construtor.
+
+#### Como ajusto o visual do formulário?
+
+Use o [editor de checkout](https://www.snappcheckout.com/personalizar-checkout) para definir modelo, cores e banners. No site, ajuste o espaço reservado para o iframe.
+
+#### E se meu construtor remover o iframe?
+
+Use o [link de pagamento](https://www.snappcheckout.com/link-de-pagamento) no botão de compra e teste a página publicada.
+
+---
+
+## Venda seu curso online e libere a primeira aula
+
+> Venda seu curso online com checkout e área de membros no Snapp. Organize aulas e materiais por módulo e libere o acesso após o pagamento, sem mensalidade.
+
+Página: https://www.snappcheckout.com/como-vender-curso-online
+
+No Snapp Checkout, você liga o curso à oferta. Quando o pagamento é confirmado, o aluno recebe um link pessoal para entrar na área de membros.
+
+### Exemplo de acesso ao curso
+
+| Matrícula | Primeira aula |
+|---|---|
+| Cerâmica em casa | Módulo 1 |
+| **Curso** Aulas gravadas | **Vídeo** Como preparar a argila |
+| **Acesso** Área de membros | **PDF** Lista de materiais |
+| Matrícula paga | Aula liberada |
+
+### Como colocar o curso à venda
+
+1. **Monte os módulos** na [área de membros](https://www.snappcheckout.com/area-de-membros). Adicione o vídeo de cada aula e os arquivos para download.
+2. **Vincule a oferta ao curso** em Entrega. Escolha a conta de pagamento e defina se a cobrança será única ou recorrente.
+3. **Teste a matrícula.** Use um e-mail seu, entre como aluno e confira quais aulas aparecem antes de divulgar o link.
+
+### O que muda entre vender uma turma e uma escola por assinatura?
+
+Para uma turma com conteúdo fechado, você pode cobrar pelo curso inteiro uma vez. Para uma biblioteca que recebe aulas todo mês, use uma [assinatura](https://www.snappcheckout.com/link-de-pagamento-recorrente). Se o aluno cancelar, mantém o acesso até terminar o período pago.
+
+### Perguntas frequentes
+
+#### Onde hospedo os vídeos?
+
+A área do Snapp aceita vídeos do Vimeo, Panda Video, Bunny, Wistia e vTurb. Hospede o vídeo em um desses serviços e adicione a aula no painel.
+
+#### Posso vender o curso sem pagar mensalidade ao Snapp?
+
+Sim. A área de membros está incluída. A hospedagem de vídeo e o processamento do pagamento seguem os preços dos respectivos fornecedores.
+
+#### O que acontece se eu fizer um reembolso total?
+
+O Snapp retira o acesso ao conteúdo daquela compra. A mesma regra vale para chargeback.
+
+---
+
+## Venda seu e-book e entregue o PDF por e-mail
+
+> Venda seu e-book em PDF com Pix ou cartão e envie o acesso por e-mail após a confirmação do pagamento. Crie o link no Snapp sem precisar de site.
+
+Página: https://www.snappcheckout.com/como-vender-ebook
+
+O Snapp Checkout transforma o seu PDF em uma oferta com link de pagamento. Quando a compra é aprovada, o leitor recebe o acesso por e-mail.
+
+### Exemplo de venda de um e-book
+
+| Pedido | Entrega |
+|---|---|
+| Fotografia de rua | Seu e-book chegou |
+| **Formato** PDF para download | **Para** o e-mail da compra |
+| **Pagamento** Pix confirmado | **Arquivo** Fotografia de rua.pdf |
+| Compra aprovada | Link de acesso enviado |
+
+### Como vender um e-book na internet
+
+1. **Conecte a conta** onde você recebe. Para aceitar Pix e cartão na mesma oferta, uma opção é o Mercado Pago.
+2. **Crie um link de pagamento.** Defina o preço e adicione o PDF em Entrega. Confira o e-mail de confirmação.
+3. **Faça uma compra teste.** Abra o arquivo pelo celular antes de compartilhar o link na bio ou por mensagem.
+
+### Um livro, dois jeitos de entregar
+
+Para um único PDF, use o e-mail de confirmação. Se o livro inclui capítulos em vídeo ou planilhas, reúna os materiais na [área de membros](https://www.snappcheckout.com/area-de-membros). O leitor volta pelo link pessoal que recebeu na compra.
+
+Se o cliente disser que perdeu o e-mail, procure a venda em E-mails enviados e confira o status antes de reenviar.
+
+### Perguntas frequentes
+
+#### Onde posso vender um e-book sem site?
+
+Use o [link de pagamento](https://www.snappcheckout.com/link-de-pagamento) do Snapp na bio, por mensagem ou em um botão de compra. Você divulga o livro para o seu público.
+
+#### Preciso conferir o comprovante do Pix?
+
+O gateway confirma o pagamento ao Snapp. A entrega automática aguarda essa confirmação, mesmo que o comprador já tenha gerado o QR Code.
+
+#### Posso vender uma apostila em vez de um livro?
+
+Sim. Você pode usar o mesmo fluxo para uma apostila, um guia ou um planner em PDF.
+
+---
+
+## Venda sua mentoria online por link
+
+> Crie um link para cobrar sua mentoria online. Depois da aprovação, o Snapp envia as instruções e o link da sua agenda para o cliente marcar a sessão.
+
+Página: https://www.snappcheckout.com/como-vender-mentoria
+
+Combine a sessão com o cliente e mande o link do Snapp Checkout na conversa. Depois do pagamento, o e-mail de confirmação leva o cliente à sua agenda.
+
+### Exemplo de sessão individual
+
+| Proposta | Agendamento |
+|---|---|
+| Revisão de portfólio | Escolha o horário |
+| **Formato** Encontro individual | **E-mail** Instruções da sessão |
+| **Inclui** Análise dos projetos | **Link** Agenda do mentor |
+| Sessão paga | Convite enviado |
+
+### Como cobrar por uma mentoria
+
+1. **Descreva a sessão.** Informe duração, formato e o material que o cliente deve preparar. Para pacotes, deixe claro quantos encontros estão incluídos.
+2. **Configure a entrega.** Insira o link da sua agenda externa ou as instruções de contato no e-mail da compra.
+3. **Compartilhe a oferta.** Envie o [link de pagamento](https://www.snappcheckout.com/link-de-pagamento) junto da proposta e confira a aprovação no painel.
+
+### O pagamento garante o horário?
+
+O Snapp confirma o pagamento. A reserva acontece na ferramenta de agenda que você usa. Avise o cliente antes de cobrar se ele ainda vai escolher uma data ou se o horário já está combinado.
+
+Para uma turma com data fixa, envie o link da reunião e o fuso horário no lugar do link de agendamento.
+
+### Perguntas frequentes
+
+#### Posso cobrar um pacote de encontros de uma vez?
+
+Sim. Crie uma oferta de pagamento único pelo pacote e detalhe o número de sessões na descrição.
+
+#### E para acompanhamento mensal?
+
+Use uma [cobrança recorrente](https://www.snappcheckout.com/link-de-pagamento-recorrente) pela Stripe ou pelo PayPal. Informe a frequência e o que está incluído em cada período.
+
+#### Consigo entregar materiais junto com a mentoria?
+
+Sim. Coloque os materiais na [área de membros](https://www.snappcheckout.com/area-de-membros) e vincule o acesso à oferta de mentoria.
+
+---
+
+## Crie um cupom de desconto no checkout
+
+> Crie um cupom de desconto percentual no Snapp Checkout. Configure validade e limite de usos e confira como o comprador aplica o código antes de pagar.
+
+Página: https://www.snappcheckout.com/cupom-de-desconto
+
+Defina o código e a porcentagem de desconto em uma oferta do Snapp Checkout. O comprador aplica o cupom e confere o novo total antes de pagar.
+
+### Exemplo de cupom em uma turma
+
+| Sem cupom | Com cupom |
+|---|---|
+| Curso de desenho | Curso de desenho |
+| **Preço** R$ 100,00 | **Preço** R$ 100,00 |
+| **Cupom** Nenhum | **Código** TURMA10 com 10% de desconto |
+| Total de R$ 100,00 | Total de R$ 90,00 |
+
+### Como criar o código de desconto
+
+1. **Abra Cupons na oferta** e ative o campo de desconto. O comprador verá a opção de adicionar um cupom.
+2. **Cadastre o código e o percentual.** Se a promoção tiver prazo ou quantidade limitada, preencha a validade e o limite de usos.
+3. **Salve a oferta** e abra o checkout. Aplique o código e confira o valor antes de compartilhar o link.
+
+### Validade ou limite de usos?
+
+A validade encerra a promoção em uma data. O limite encerra quando o cupom atinge a quantidade de usos definida. Você pode combinar os dois.
+
+Para uma turma com matrículas até sexta, por exemplo, use a validade. Se o desconto também for reservado às primeiras inscrições, acrescente o limite e informe as duas condições.
+
+### Perguntas frequentes
+
+#### O Snapp aceita desconto em valor fixo?
+
+O cupom é percentual. No exemplo, 10% de R$ 100,00 dá R$ 10,00 de desconto.
+
+#### Por que o cupom não aparece?
+
+Confira se os cupons estão ativos na oferta que o cliente abriu. Se o código foi recusado, verifique a validade e o número de usos.
+
+#### Preciso criar outro link para vender sem o desconto?
+
+Não. Quem abre o mesmo [link de pagamento](https://www.snappcheckout.com/link-de-pagamento) e não aplica o código vê o valor normal da oferta.
+
+---
+
+## Crie um link de pagamento recorrente
+
+> Crie um link de pagamento recorrente com Stripe ou PayPal. Escolha a frequência, acompanhe renovações no painel e vincule a assinatura à área de membros.
+
+Página: https://www.snappcheckout.com/link-de-pagamento-recorrente
+
+Para cobrar uma mensalidade, crie uma oferta de assinatura no Snapp Checkout. O cliente assina pelo link uma vez e o gateway processa as próximas cobranças.
+
+### Exemplo de um clube de leitura
+
+| Adesão | Renovação |
+|---|---|
+| Clube de leitura | Próximo mês |
+| **Frequência** Mensal | **Cobrança** Mesmo plano |
+| **Assinatura** Primeiro pagamento | **Registro** Nova venda no painel |
+| Primeiro mês pago | Renovação aprovada |
+
+### Como criar o link de assinatura
+
+1. **Conecte a [Stripe](https://www.snappcheckout.com/checkout-stripe) ou o [PayPal](https://www.snappcheckout.com/checkout-paypal).** Escolha a conta que vai processar as renovações.
+2. **Em Pagamento, selecione Assinatura Recorrente.** Defina o valor por período e a frequência diária, semanal, mensal ou anual.
+3. **Divulgue o link** com o valor e a frequência visíveis. Acompanhe as cobranças em Planos no painel do Snapp.
+
+### Parcelamento e assinatura são a mesma coisa?
+
+Uma compra parcelada divide um valor total em parcelas. A assinatura cobra pelo próximo período a cada renovação.
+
+Pense em um curso com início e fim definidos e em um clube que entrega um livro digital novo todo mês. No curso, o aluno pode parcelar o preço total. No clube, ele paga para continuar recebendo os livros.
+
+### Perguntas frequentes
+
+#### Preciso enviar um novo link todo mês?
+
+A renovação é automática. O gateway tenta cobrar cada ciclo conforme a frequência contratada. Confira no painel se o pagamento foi aprovado.
+
+#### Posso usar um link de Pix comum para renovar uma assinatura?
+
+Um Pix avulso paga uma compra. Para a cobrança recorrente descrita aqui, use uma oferta de assinatura na Stripe ou no PayPal.
+
+#### Quando o assinante perde o acesso se cancelar?
+
+Na [área de membros do Snapp](https://www.snappcheckout.com/area-de-membros), ele mantém o acesso até o fim do período que já pagou.
+
+---
+
+## Ofereça um order bump antes do pagamento
+
+> Mostre um produto extra antes do pagamento com o order bump do Snapp. Veja como configurar a oferta, entregar os arquivos e testar a compra com e sem o extra.
+
+Página: https://www.snappcheckout.com/order-bump
+
+Um order bump é um extra que o comprador pode marcar no checkout. No Snapp, o valor entra no mesmo pedido e cada item pode ter uma entrega própria.
+
+### Exemplo de pedido com e-book
+
+| Só o livro | Com o extra |
+|---|---|
+| Guia de receitas | Guia e planilha |
+| **Produto** Livro de receitas | **Produto** Livro de receitas |
+| **Entrega** Livro em PDF | **Extra** Planilha de compras |
+| Um arquivo | Dois arquivos na mesma compra |
+
+### Como configurar o order bump
+
+1. **Abra Order bump na oferta.** Dê um nome ao complemento e informe o preço que será somado ao pedido.
+2. **Explique a utilidade.** Para o guia de receitas, use uma chamada como “Inclua a planilha que calcula as quantidades da semana”.
+3. **Adicione o arquivo do extra.** Faça uma compra teste com o item marcado e outra sem ele. Confira os totais e os arquivos entregues.
+
+### O que vale a pena oferecer junto?
+
+Escolha algo que poupe uma tarefa depois da compra. Um roteiro de viagem pode vir com uma planilha opcional de orçamento. O roteiro precisa continuar útil para quem comprar só o produto principal.
+
+Se o complemento exige uma demonstração antes da decisão, considere um [upsell depois do pagamento](https://www.snappcheckout.com/upsell-e-order-bump).
+
+### Perguntas frequentes
+
+#### O order bump gera uma segunda cobrança?
+
+O valor do extra selecionado entra na mesma cobrança do produto principal.
+
+#### Posso oferecer mais de um complemento?
+
+Sim. Crie um item para cada extra e arraste para mudar a ordem no editor.
+
+#### Como saber se as pessoas estão aceitando o extra?
+
+Nos resultados do [teste A/B](https://www.snappcheckout.com/checkout-que-converte), compare a adesão ao order bump entre ofertas e confira a conversão da compra principal.
+
+---
+
 ## Personalize o checkout e veja a mudança na hora
 
 > Escolha entre seis modelos de checkout, ajuste tema, cores, banners e o texto do botão e defina os dados que o comprador preenche, com prévia ao vivo.
@@ -1068,6 +1426,141 @@ Sim. Você aponta um subdomínio seu para o Snapp com um registro no DNS e o che
 #### Personalizar o checkout tem custo extra?
 
 Não. Tudo isso faz parte de toda conta do Snapp. Veja a página de [preços](https://www.snappcheckout.com/precos).
+
+---
+
+## Recupere carrinhos abandonados por e-mail
+
+> Envie até dois lembretes por e-mail a quem saiu do checkout sem pagar. Veja os intervalos do Snapp e como separar abandono de pagamento recusado.
+
+Página: https://www.snappcheckout.com/recuperacao-de-carrinho-abandonado
+
+Quando o cliente informa o e-mail e sai sem pagar, o Snapp Checkout pode enviar até dois lembretes para retomar a compra.
+
+### Exemplo com os intervalos padrão
+
+| 1º lembrete | 2º lembrete |
+|---|---|
+| Carrinho às 14h | Compra em aberto |
+| **14h** Cliente sai sem pagar | **14h30** Primeiro e-mail |
+| **Espera** 30 minutos | **Espera** Mais uma hora |
+| Primeiro envio às 14h30 | Segundo envio às 15h30 |
+
+### Como programar a recuperação
+
+1. **Abra E-mails na oferta** e ative a recuperação de carrinho. Defina o intervalo entre a saída e o primeiro lembrete.
+2. **Escolha se quer um segundo envio.** O intervalo dele começa no primeiro lembrete. Cada espera pode ir de 15 minutos a 72 horas.
+3. **Consulte os envios** no painel. Confira a oferta e o status do e-mail antes de procurar o cliente por outro canal.
+
+### O que escrever no e-mail de carrinho abandonado?
+
+Identifique a compra e ofereça um caminho de volta. Para um curso de fotografia, por exemplo, a mensagem pode ser “Sua inscrição ainda está aberta. Use o link abaixo para voltar ao pagamento do curso de fotografia.”
+
+Se a tentativa foi recusada, a mensagem precisa explicar como tentar de novo. O Snapp separa essa recuperação dos lembretes de abandono.
+
+### Perguntas frequentes
+
+#### O que acontece se não houver e-mail?
+
+Sem o endereço do comprador, o Snapp não tem para onde enviar o lembrete.
+
+#### Uma recusa também dispara os dois lembretes?
+
+Não. O fluxo de venda recusada substitui o de carrinho abandonado para essa tentativa.
+
+#### O segundo e-mail é obrigatório?
+
+Não. Você pode deixar somente o primeiro e ajustar o horário na oferta.
+
+---
+
+## Compare ofertas com um teste A/B de checkout
+
+> Compare duas versões do checkout com um único link. Defina a divisão das visitas no Snapp e acompanhe vendas, conversão e faturamento por oferta.
+
+Página: https://www.snappcheckout.com/teste-ab-checkout
+
+O Snapp Checkout divide as visitas de um link entre duas ou mais ofertas. Você escolhe o que vai mudar e compara o resultado de cada versão.
+
+### Exemplo de teste de layout
+
+| Versão A | Versão B |
+|---|---|
+| Resumo aberto | Resumo recolhido |
+| **Produto** Mesmo curso | **Produto** Mesmo curso |
+| **Preço** Sem mudança | **Preço** Sem mudança |
+| Metade das visitas | Outra metade das visitas |
+
+### Como fazer um teste A/B
+
+1. **Prepare duas ofertas.** Para testar o [modelo do checkout](https://www.snappcheckout.com/personalizar-checkout), mantenha o preço, os textos e os meios de pagamento iguais.
+2. **Abra Testes A/B.** Selecione as ofertas e distribua as visitas entre elas. Os percentuais precisam somar 100%.
+3. **Divulgue o link do teste.** Se usar o link de apenas uma oferta, as visitas não serão divididas.
+
+### Qual versão vale manter?
+
+Se a pergunta é qual layout gera mais compras, compare a taxa de conversão. Se o teste muda o preço, confira também o faturamento por visita. Divida o faturamento de cada oferta pelas visitas que ela recebeu.
+
+Uma venda a mais com poucas visitas pode mudar toda a comparação. Espere até que as duas versões recebam tráfego suficiente para avaliar o resultado.
+
+### Perguntas frequentes
+
+#### Quem volta vê a mesma oferta?
+
+Sim. O teste mantém a variante de quem já entrou pelo link no mesmo navegador.
+
+#### Posso comparar o desempenho de um order bump?
+
+Sim. Veja a adesão ao [order bump](https://www.snappcheckout.com/order-bump) por variante e confira se a conversão do pedido principal também mudou.
+
+#### O Snapp escolhe a vencedora?
+
+O painel destaca a melhor oferta em cada métrica. Você decide qual manter.
+
+---
+
+## Venda um segundo produto com upsell em um clique
+
+> Ofereça outro produto depois da compra com o Snapp. Monte a página de upsell, configure o checkout alternativo e veja o que muda no cartão e no Pix.
+
+Página: https://www.snappcheckout.com/upsell-em-um-clique
+
+Depois da compra aprovada, o Snapp pode levar o cliente a uma nova oferta. Em pagamentos compatíveis, ele aceita a cobrança sem digitar o cartão outra vez.
+
+### Exemplo de venda de uma oficina
+
+| Primeira compra | Upsell |
+|---|---|
+| Curso de fotografia | Oficina de retrato |
+| **Status** Curso pago | **Convite** Aula prática opcional |
+| **Meio** Cartão pela Stripe | **Decisão** Cliente aceita o preço |
+| Acesso ao curso | Nova cobrança no cartão |
+
+### Como montar o upsell
+
+1. **Adicione um passo em Upsell.** Informe produto, preço, entrega e endereço da página que você preparou para a oferta.
+2. **Cole o script e os botões** na sua página. Mostre o preço, o que será cobrado e as opções de aceitar ou recusar.
+3. **Escolha o checkout alternativo.** Faça uma compra teste e percorra os dois caminhos antes de divulgar a oferta principal.
+
+### O que acontece quando o pagamento muda?
+
+Em uma compra no cartão pela Stripe, o cliente pode autorizar o extra em um clique. O banco ainda pode pedir autenticação. No Pix, o Snapp gera outro Pix para o cliente pagar.
+
+Se o cartão for recusado, o checkout alternativo dá outra forma de concluir a compra do extra. A compra original continua aprovada.
+
+### Perguntas frequentes
+
+#### Preciso ter uma página para o upsell?
+
+Sim. Você cria a página no seu construtor. O Snapp fornece o script e os códigos dos botões.
+
+#### Qual a diferença para um order bump?
+
+O [order bump](https://www.snappcheckout.com/order-bump) entra na cobrança inicial. No upsell, o cliente aceita uma nova cobrança depois de pagar.
+
+#### E se o cliente recusar a oferta?
+
+Você pode mostrar um downsell com uma opção mais simples ou seguir para a próxima etapa do [funil](https://www.snappcheckout.com/upsell-e-order-bump).
 
 ---
 

@@ -30,7 +30,18 @@ Fatos principais:
 - [Checkout com IA](https://www.snappcheckout.com/checkout-com-ia.md): Servidor MCP para Claude e ChatGPT: crie ofertas, veja vendas e monte testes pelo chat.
 - [Preços](https://www.snappcheckout.com/precos.md): 3% por venda aprovada, sem mensalidade nem taxa de adesão.
 - [Chargeback e disputas](https://www.snappcheckout.com/chargeback.md): Prazo de cada disputa, provas da venda, dossiê em PDF e envio da defesa ao gateway.
+- [Domínio próprio](https://www.snappcheckout.com/checkout-com-dominio-proprio.md): Conecte um subdomínio e escolha as ofertas que vão usá-lo.
+- [Checkout no seu site](https://www.snappcheckout.com/checkout-transparente.md): Compare o botão de compra com o formulário integrado à página de vendas.
+- [Vender curso online](https://www.snappcheckout.com/como-vender-curso-online.md): Do pagamento à primeira aula, com acesso individual por e-mail.
+- [Vender e-book](https://www.snappcheckout.com/como-vender-ebook.md): Um link para cobrar pelo livro e entregar o arquivo após a confirmação.
+- [Vender mentoria](https://www.snappcheckout.com/como-vender-mentoria.md): Cobre a sessão e envie o link da sua agenda após o pagamento.
+- [Cupom de desconto](https://www.snappcheckout.com/cupom-de-desconto.md): Controle o percentual, a validade e o limite de usos de cada código.
+- [Pagamento recorrente](https://www.snappcheckout.com/link-de-pagamento-recorrente.md): Cobre uma assinatura e acompanhe cada renovação pela Stripe ou pelo PayPal.
+- [Order bump](https://www.snappcheckout.com/order-bump.md): Inclua um produto complementar opcional na mesma cobrança.
 - [Personalizar checkout](https://www.snappcheckout.com/personalizar-checkout.md): Modelo, cores, banners, campos do comprador e domínio próprio, com prévia ao vivo.
+- [Recuperação de carrinho](https://www.snappcheckout.com/recuperacao-de-carrinho-abandonado.md): Veja quando enviar o primeiro lembrete e como configurar o segundo.
+- [Teste A/B de checkout](https://www.snappcheckout.com/teste-ab-checkout.md): Distribua visitas por um único link e compare os resultados por oferta.
+- [Upsell em um clique](https://www.snappcheckout.com/upsell-em-um-clique.md): Configure a oferta depois da compra e o caminho alternativo de pagamento.
 - [Webhooks](https://www.snappcheckout.com/webhooks.md): Vendas, estornos, assinaturas e funil em JSON, com registro e reenvio de cada envio.
 
 ## English
@@ -49,7 +60,18 @@ Fatos principais:
 - [AI checkout](https://www.snappcheckout.com/en/ai-checkout.md): MCP server for Claude and ChatGPT: create offers, check sales and run tests from the chat.
 - [Pricing](https://www.snappcheckout.com/en/pricing.md): 3% per approved sale, with no monthly fee or setup fee.
 - [Chargebacks and disputes](https://www.snappcheckout.com/en/chargebacks.md): Deadline for each dispute, sale evidence, a PDF dossier and sending the defense to the gateway.
+- [Custom domain](https://www.snappcheckout.com/en/custom-checkout-domain.md): Connect a subdomain and choose which offers use it.
+- [Embedded checkout](https://www.snappcheckout.com/en/embedded-checkout.md): Compare a buy button with a payment form inside your sales page.
+- [Sell online courses](https://www.snappcheckout.com/en/sell-online-courses.md): Give each student a personal link to the course after payment.
+- [Sell ebooks](https://www.snappcheckout.com/en/sell-ebooks.md): Take payment for a book and deliver a download link by email.
+- [Sell coaching](https://www.snappcheckout.com/en/sell-coaching.md): Collect payment and send your calendar link to each client.
+- [Discount codes](https://www.snappcheckout.com/en/discount-codes.md): Control the percentage, expiration date and usage limit for each code.
+- [Recurring payments](https://www.snappcheckout.com/en/recurring-payment-links.md): Set up subscription billing and track renewals with Stripe or PayPal.
+- [Order bump](https://www.snappcheckout.com/en/order-bump.md): Let buyers add an optional product to the same charge.
 - [Customize checkout](https://www.snappcheckout.com/en/customize-checkout.md): Template, colors, banners, buyer fields and your own domain, with a live preview.
+- [Cart recovery](https://www.snappcheckout.com/en/abandoned-cart-recovery.md): Choose when to send the first reminder and how long to wait for the second.
+- [Checkout A/B testing](https://www.snappcheckout.com/en/checkout-ab-testing.md): Split traffic through one link and compare results by offer.
+- [One-click upsell](https://www.snappcheckout.com/en/one-click-upsell.md): Set up a post-purchase offer with a fallback payment option.
 - [Webhooks](https://www.snappcheckout.com/en/webhooks.md): Sales, refunds, subscriptions and funnel events in JSON, with a log and resend for each delivery.
 
 ## Español
@@ -68,7 +90,18 @@ Fatos principais:
 - [Checkout con IA](https://www.snappcheckout.com/es/checkout-con-ia.md): Servidor MCP para Claude y ChatGPT: crea ofertas, ve ventas y arma tests desde el chat.
 - [Precios](https://www.snappcheckout.com/es/precios.md): 3% por venta aprobada, sin mensualidad ni costo de activación.
 - [Contracargos y disputas](https://www.snappcheckout.com/es/contracargos.md): Plazo de cada disputa, pruebas de la venta, expediente en PDF y envío de la defensa a la pasarela.
+- [Dominio propio](https://www.snappcheckout.com/es/checkout-con-dominio-propio.md): Conecta un subdominio y elige qué ofertas lo usarán.
+- [Checkout en tu sitio](https://www.snappcheckout.com/es/checkout-integrado.md): Compara el botón de compra con el formulario integrado en tu página.
+- [Vender cursos online](https://www.snappcheckout.com/es/vender-cursos-online.md): Cada estudiante recibe un enlace personal después del pago.
+- [Vender ebooks](https://www.snappcheckout.com/es/vender-ebooks.md): Cobra por tu libro y envía el enlace de descarga por correo.
+- [Vender mentorías](https://www.snappcheckout.com/es/vender-mentorias.md): Cobra la sesión y envía al cliente el enlace de tu calendario.
+- [Cupón de descuento](https://www.snappcheckout.com/es/cupon-de-descuento.md): Controla el porcentaje, la vigencia y el límite de usos de cada código.
+- [Pagos recurrentes](https://www.snappcheckout.com/es/link-de-pago-recurrente.md): Cobra suscripciones y revisa las renovaciones con Stripe o PayPal.
+- [Order bump](https://www.snappcheckout.com/es/order-bump.md): Añade un complemento opcional al mismo cobro.
 - [Personalizar checkout](https://www.snappcheckout.com/es/personalizar-checkout.md): Modelo, colores, banners, campos del comprador y dominio propio, con vista previa en vivo.
+- [Recuperar carritos](https://www.snappcheckout.com/es/recuperar-carritos-abandonados.md): Elige cuándo enviar el primer recordatorio y cuánto esperar para el segundo.
+- [Prueba A/B de checkout](https://www.snappcheckout.com/es/prueba-ab-checkout.md): Reparte visitas desde un solo enlace y compara resultados por oferta.
+- [Upsell en un clic](https://www.snappcheckout.com/es/upsell-en-un-clic.md): Configura una oferta después de la compra y una alternativa de pago.
 - [Webhooks](https://www.snappcheckout.com/es/webhooks.md): Ventas, reembolsos, suscripciones y embudo en JSON, con registro y reenvío de cada envío.
 
 ## Documentação técnica

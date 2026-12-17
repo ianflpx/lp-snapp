@@ -57,15 +57,20 @@ const LANGS = {
 };
 const OTHER = ["en", "es"];
 const UI = {
-  pt: { home: "Início", here: "Você está aqui", signup: "Criar minha conta", pricing: "Ver preços", faq: "Perguntas frequentes", more: "Veja também", page: "Página", language: "Idioma", ogAlt: "Snapp Checkout: checkout e link de pagamento para vender no mundo inteiro" },
-  en: { home: "Home", here: "You are here", signup: "Create my account", pricing: "See pricing", faq: "Frequently asked questions", more: "See also", page: "Page", language: "Language", ogAlt: "Snapp Checkout: checkout and payment links to sell worldwide" },
-  es: { home: "Inicio", here: "Estás aquí", signup: "Crear mi cuenta", pricing: "Ver precios", faq: "Preguntas frecuentes", more: "Ver también", page: "Página", language: "Idioma", ogAlt: "Snapp Checkout: checkout y link de pago para vender en todo el mundo" },
+  pt: { how: "Como funciona", fee: "A taxa inicial do Snapp é de 3% por venda aprovada, sem mensalidade. O gateway cobra à parte.", home: "Início", here: "Você está aqui", signup: "Criar minha conta", pricing: "Ver preços", faq: "Perguntas frequentes", more: "Veja também", page: "Página", language: "Idioma", ogAlt: "Snapp Checkout: checkout e link de pagamento para vender no mundo inteiro" },
+  en: { how: "How it works", fee: "Snapp fees start at 3% per approved sale, with no monthly fee. Your payment provider charges separately.", home: "Home", here: "You are here", signup: "Create my account", pricing: "See pricing", faq: "Frequently asked questions", more: "See also", page: "Page", language: "Language", ogAlt: "Snapp Checkout: checkout and payment links to sell worldwide" },
+  es: { how: "Cómo funciona", fee: "La tarifa inicial de Snapp es del 3% por venta aprobada, sin cuota mensual. Tu pasarela cobra por separado.", home: "Inicio", here: "Estás aquí", signup: "Crear mi cuenta", pricing: "Ver precios", faq: "Preguntas frecuentes", more: "Ver también", page: "Página", language: "Idioma", ogAlt: "Snapp Checkout: checkout y link de pago para vender en todo el mundo" },
 };
 const homePath = (lang) => LANGS[lang].prefix || "/";
 
 /* ---------- Header e footer: os da home valem para todas as páginas ---------- */
 // Copiados do index.html (ou da home traduzida) a cada build. Âncoras da home (#precos) viram /#precos; o skip link (#conteudo)
 // continua local, então toda página precisa de <main id="conteudo">. Os ícones vão num sprite próprio.
+const symbolOf = (home, id) => {
+  const m = home.match(new RegExp(`<symbol id="${id}"[\\s\\S]*?</symbol>`));
+  if (!m) throw new Error(`index.html: ícone #${id} não encontrado`);
+  return m[0];
+};
 const chromeOf = (home) => {
   const grab = (re, what) => {
     const m = home.match(re);
@@ -75,11 +80,7 @@ const chromeOf = (home) => {
   const header = grab(/<div class="v3x">\s*<a class="skip"[\s\S]*?<\/header>\s*<\/div>/, "header");
   const footer = grab(/<div class="v3x">\s*<footer class="footer">[\s\S]*?<\/footer>\s*<\/div>/, "footer");
   const cta = grab(/<div class="v3x">\s*<section class="section wide endcta"[\s\S]*?<\/section>\s*<\/div>/, "CTA final");
-  const symbols = [...new Set([...(header + footer + cta).matchAll(/<use href="#([\w-]+)"/g)].map((m) => m[1]))].map((id) => {
-    const m = home.match(new RegExp(`<symbol id="${id}"[\\s\\S]*?</symbol>`));
-    if (!m) throw new Error(`index.html: ícone #${id} não encontrado`);
-    return m[0];
-  });
+  const symbols = [...new Set([...(header + footer + cta).matchAll(/<use href="#([\w-]+)"/g)].map((m) => m[1]))].map((id) => symbolOf(home, id));
   const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">\n${symbols.join("\n")}\n</svg>`;
   // Organização, site e produto da home vão no JSON-LD de cada página, para os @id citados resolverem ali mesmo
   const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
@@ -205,10 +206,60 @@ const parse = (file, lang = "pt") => {
 const arrow = () =>
   `<span class="cta-btn__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>`;
 
+// A primeira tabela do Markdown vira um exemplo interativo. A mesma informação
+// continua disponível como tabela nos espelhos .md e no llms-full.txt.
+const landing = (p) => {
+  const u = UI[p.lang];
+  const [caption, table, stepsTitle, steps, noteTitle, ...notes] = p.blocks;
+  const [tabs, , title, first, second, result] = table.split("\n").map(cells);
+  const icons = p.demo.split(",");
+  if (icons.length !== 2 || [tabs, title, first, second, result].some(row => row?.length !== 2) ||
+      !steps.startsWith("1. ") || !noteTitle.startsWith("## ") || !notes.length)
+    throw new Error(`${p.slug}: confira a tabela de exemplo, os passos e a dica`);
+  const heading = (text) => inline(text).replace(/\b[\w]+-[\w]+\b/g, '<span class="lp-word">$&</span>');
+  const signup = `<a class="cta-btn cta-btn--yellow" href="${REGISTER}">${u.signup}${arrow()}</a>`;
+  const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  return `<header class="wrap lp-hero">
+    <div>
+      <nav aria-label="${u.here}"><ol class="crumb"><li><a href="/">${u.home}</a></li><li aria-current="page">${esc(p.nav)}</li></ol></nav>
+      <h1>${heading(p.h1)}</h1>
+      <p class="lead">${inline(p.lead)}</p>
+      <div class="cta-row">${signup}<a class="lp-next" href="#${anchor(stepsTitle.slice(3))}">${u.how}${icon("chevron-down")}</a></div>
+    </div>
+    <figure class="lp-demo">
+      <figcaption id="demo">${inline(caption.slice(3))}</figcaption>
+      <fieldset aria-labelledby="demo">
+        ${tabs.map((t, i) => `<input type="radio" name="demo" id="stage-${i}"${i === 0 ? " checked" : ""} aria-controls="panel-${i}"><label for="stage-${i}">${esc(t)}</label>`).join("")}
+        <div class="lp-preview">
+          ${tabs.map((_, i) => `<div class="lp-sheet" id="panel-${i}">
+            <div class="lp-product">${icon(icons[i])}<b>${inline(title[i])}</b></div>
+            <p>${inline(first[i])}</p><p>${inline(second[i])}</p>
+            <div class="lp-result">${icon("check")}${inline(result[i])}</div>
+          </div>`).join("")}
+        </div>
+      </fieldset>
+    </figure>
+  </header>
+  <section class="wrap lp-steps">
+    <div><h2 id="${anchor(stepsTitle.slice(3))}">${heading(stepsTitle.slice(3))}</h2><p>${u.fee} <a href="/precos">${u.pricing}</a></p></div>
+    <div>${block(steps)}${signup}</div>
+  </section>
+  <div class="read prose lp-note">
+    ${block(noteTitle)}
+    ${notes.map(block).join("\n")}`;
+};
+
 const page = (p, all) => {
   const url = `${SITE}/${p.slug}`;
   const u = UI[p.lang];
   const c = chrome[p.lang];
+  let header = c.header;
+  if (p.demo) {
+    const home = read("index.html");
+    for (const icon of [...p.demo.split(","), "check", "chevron-down"]) {
+      if (!header.includes(`id="i-${icon}"`)) header = header.replace("</svg>", () => symbolOf(home, "i-" + icon) + "</svg>");
+    }
+  }
   const bySlug = (key) => all.find((x) => x.key === key && x.lang === p.lang);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -219,7 +270,7 @@ const page = (p, all) => {
         "@id": `${url}#webpage`,
         url,
         name: p.title,
-        headline: p.h1,
+        headline: plain(p.h1),
         description: p.description,
         inLanguage: LANGS[p.lang].html,
         dateModified: p.updated,
@@ -260,7 +311,7 @@ const page = (p, all) => {
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="pt-BR" href="${url}">
 <link rel="alternate" hreflang="x-default" href="${url}">
-<link rel="alternate" type="text/markdown" href="${url}.md" title="${esc(p.h1)} (Markdown)">
+<link rel="alternate" type="text/markdown" href="${url}.md" title="${esc(plain(p.h1))} (Markdown)">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Snapp Checkout">
 <meta property="og:locale" content="pt_BR">
@@ -286,17 +337,17 @@ const page = (p, all) => {
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pages.css">
-<link rel="stylesheet" href="/v4/v3.css">
+<link rel="stylesheet" href="/v4/v3.css">${p.demo ? '\n<link rel="stylesheet" href="/landing.css">' : ""}
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-<script src="/attribution.js" defer></script>
+<script src="/attribution.js"${p.demo ? ` data-landing="${p.slug}"` : ""} defer></script>
 <script src="/v4/v3.js" defer></script>
 </head>
 <body>
-${c.header}
+${header}
 
 <main id="conteudo">
   <article>
-  <header class="read head">
+  ${p.demo ? landing(p) : `<header class="read head">
     <nav aria-label="${u.here}"><ol class="crumb"><li><a href="/">${u.home}</a></li><li aria-current="page">${esc(p.nav)}</li></ol></nav>
     <h1>${inline(p.h1)}</h1>
     <p class="lead">${inline(p.lead)}</p>
@@ -307,7 +358,7 @@ ${c.header}
   </header>
 
   <div class="read prose">
-${p.blocks.map(block).join("\n")}
+${p.blocks.map(block).join("\n")}`}
 <section aria-labelledby="${anchor(u.faq)}">
 <h2 id="${anchor(u.faq)}">${u.faq}</h2>
 ${p.faq.map(({ q, a }) => `<details><summary>${inline(q)}<i></i></summary>${a.map(block).join("")}</details>`).join("\n")}
@@ -324,7 +375,7 @@ ${p.related.map((slug) => `        <li><a href="/${slug}"><b>${esc(bySlug(slug).
     </div>
   </nav>
 
-${c.cta}
+${p.demo ? c.cta.replace(/(class="cta-btn cta-btn--yellow" href="[^"]+">)[^<]+/, `$1${u.signup}`) : c.cta}
 </main>
 
 ${c.footer}
@@ -501,7 +552,7 @@ ${chrome.pt.footer}
 
 /* ---------- Markdown para IAs, sitemap e llms ---------- */
 const absolute = (md) => md.replace(/\]\(\//g, `](${SITE}/`);
-const mirror = (p) => `# ${p.h1}\n\n> ${p.description}\n\n${UI[p.lang].page}: ${SITE}/${p.slug}\n\n${absolute(localizeMd(p.markdown, p.lang))}\n`;
+const mirror = (p) => `# ${plain(p.h1)}\n\n> ${p.description}\n\n${UI[p.lang].page}: ${SITE}/${p.slug}\n\n${absolute(localizeMd(p.markdown, p.lang))}\n`;
 
 // Cada URL traduzida leva as versões nos outros idiomas (xhtml:link), além do hreflang no <head>.
 const sitemap = (keys, docs) => `<?xml version="1.0" encoding="UTF-8"?>

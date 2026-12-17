@@ -4,7 +4,7 @@ description: Raise your average order value with order bumps at checkout and an 
 h1: One-click upsells, downsells and order bumps
 nav: Upsell and order bump
 card: Order bumps on the payment screen and an upsell and downsell funnel after the purchase.
-related: checkout-para-infoprodutos, checkout-stripe, link-de-pagamento
+related: order-bump, upsell-em-um-clique, checkout-stripe
 slug: upsell-and-order-bump
 ---
 

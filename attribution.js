@@ -12,14 +12,18 @@
   try {
     stored = JSON.parse(localStorage.getItem(KEY) || "null");
   } catch (e) {}
-  if (!stored || !stored.f || !(stored.exp > now)) stored = null;
+  if (!stored || !stored.f || !stored.l || !(stored.exp > now)) stored = null;
 
   var params = new URLSearchParams(location.search);
-  var touch = { landingPath: location.pathname, at: new Date(now).toISOString() };
+  var landing = document.currentScript && document.currentScript.dataset.landing;
+  var touch = { landingPath: landing ? "/" + landing : location.pathname, at: new Date(now).toISOString() };
   UTM.forEach(function (k) {
-    var v = params.get("utm_" + k);
+    var v = (params.get("utm_" + k) || "").trim();
     if (v) touch[k] = v.slice(0, 150);
   });
+  // Só as UTMs recebidas indicam uma nova entrada. O slug não reinicia a atribuição.
+  var tagged = touch.campaign || touch.content || touch.term;
+  if (landing && !touch.content) touch.content = landing;
   for (var i = 0; i < CLICK_IDS.length; i++) if (params.get(CLICK_IDS[i])) { touch.clickId = CLICK_IDS[i]; break; }
   try {
     var host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : "";
@@ -30,7 +34,7 @@
   // Navegação interna / volta direta não apaga a origem (mesma regra do GA);
   // um 1º toque direto é trocado pelo primeiro que diz de onde veio.
   if (!stored) stored = { f: touch, l: touch, exp: now + WINDOW };
-  else if (!bare(touch)) {
+  else if (tagged || !bare(touch)) {
     if (bare(stored.f)) stored.f = touch;
     stored.l = touch;
   }
@@ -52,7 +56,7 @@
     var l = stored.l;
     var body = JSON.stringify({
       e: event,
-      p: location.pathname,
+      p: l.landingPath || location.pathname,
       t: { source: l.source, medium: l.medium, clickId: l.clickId, referrerHost: l.referrerHost },
     });
     try {
@@ -64,9 +68,11 @@
   function decorate(event) {
     var a = event.target && event.target.closest && event.target.closest('a[href*="admin.snappcheckout.com"]');
     if (!a) return;
-    if (event.type !== "contextmenu") beacon("cta");
     try {
       var url = new URL(a.href);
+      if (url.origin !== "https://admin.snappcheckout.com") return;
+      if (event.type !== "contextmenu") beacon("cta");
+      if (stored.l.content && !url.searchParams.has("utm_content")) url.searchParams.set("utm_content", stored.l.content);
       url.searchParams.set("snapp_attr", payload);
       a.href = url.toString();
     } catch (e) {}

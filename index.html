@@ -126,7 +126,7 @@
     "height": 630
    },
    "inLanguage": "pt-BR",
-   "dateModified": "2026-12-10"
+   "dateModified": "2026-12-16"
   },
   {
    "@type": "SoftwareApplication",
@@ -573,8 +573,15 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
   .v3x .endcta .cta-btn{min-height:calc(68 * var(--u));padding:calc(10 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u)) calc(30 * var(--u));font-size:calc(19 * var(--u))}
   .v3x .endcta .cta-btn__go{width:calc(48 * var(--u));height:calc(48 * var(--u));font-size:calc(22 * var(--u))}
 }
+.guides{display:grid;gap:clamp(28px,6vw,100px);margin-top:var(--sec-gap)}
+.guides h2{font:600 clamp(26px,2.5vw,38px)/1.12 "Outfit",system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:22px}
+.guides ul{list-style:none}
+.guides a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;border-bottom:1px solid var(--line-2);font-size:clamp(17px,1.4vw,20px)}
+.guides a:hover,.guides a:focus-visible{color:var(--yellow)}
+.guides svg{width:20px;height:20px;stroke:var(--yellow);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:760px){.guides{grid-template-columns:1fr 1fr}}
 </style>
-  <script src="/attribution.js?v=c7d5f976bb" defer></script>
+  <script src="/attribution.js?v=4a78d55689" defer></script>
 </head>
 <body>
 <div id="progress"></div>
@@ -1539,6 +1546,30 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
 </section>
 
 </div>
+
+<nav class="wrap guides" aria-label="Guias do Snapp">
+  <div>
+    <h2>Como vender com o Snapp</h2>
+    <ul>
+      <li><a href="/como-vender-ebook">Vender e-book<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+      <li><a href="/como-vender-curso-online">Vender curso online<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+      <li><a href="/como-vender-mentoria">Vender mentoria<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+      <li><a href="/link-de-pagamento-recorrente">Pagamento recorrente<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+      <li><a href="/checkout-transparente">Checkout no seu site<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Ferramentas do checkout</h2>
+    <ul>
+      <li><a href="/order-bump">Order bump<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+      <li><a href="/upsell-em-um-clique">Upsell em um clique<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+      <li><a href="/recuperacao-de-carrinho-abandonado">Recuperação de carrinho<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+      <li><a href="/teste-ab-checkout">Teste A/B de checkout<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+      <li><a href="/checkout-com-dominio-proprio">Domínio próprio<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+      <li><a href="/cupom-de-desconto">Cupom de desconto<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+    </ul>
+  </div>
+</nav>
 
 <!-- ============ INTEGRAÇÕES ============ -->
 <section id="integracoes" class="integ4">

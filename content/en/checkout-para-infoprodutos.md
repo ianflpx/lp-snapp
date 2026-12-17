@@ -4,7 +4,7 @@ description: A checkout for courses, e-books and subscriptions with one-click up
 h1: A checkout for digital products that sell in Brazil and abroad
 nav: Checkout for digital products
 card: What Snapp does for people who sell courses, e-books, mentoring and subscriptions.
-related: link-de-pagamento, vender-no-exterior, area-de-membros
+related: como-vender-ebook, como-vender-curso-online, como-vender-mentoria
 slug: checkout-for-digital-products
 ---
 

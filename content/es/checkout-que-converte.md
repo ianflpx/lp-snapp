@@ -5,7 +5,7 @@ h1: Más ventas con el mismo tráfico
 nav: Checkout que convierte
 card: Seis modelos, test A/B, recuperación de carrito, pago exprés y upsell en un clic.
 slug: checkout-que-convierte
-related: personalizar-checkout, upsell-e-order-bump, formas-de-pagamento
+related: teste-ab-checkout, recuperacao-de-carrinho-abandonado, upsell-e-order-bump
 ---
 
 El checkout es el último paso antes de la venta. Snapp reúne lo que hace que el comprador termine la compra y lo que aumenta el valor de cada pedido, y muestra los números de cada oferta para que decidas por el resultado.

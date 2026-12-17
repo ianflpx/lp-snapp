@@ -4,7 +4,7 @@ description: Crea links de pago con checkout en 18 idiomas y acepta tarjeta, Pix
 h1: Link de pago con checkout completo
 nav: Link de pago
 card: Crea el link, compártelo y cobra con tarjeta, Pix, boleto o PayPal.
-related: checkout-para-infoprodutos, upsell-e-order-bump, precos
+related: link-de-pagamento-recorrente, checkout-transparente, precos
 slug: link-de-pago
 ---
 

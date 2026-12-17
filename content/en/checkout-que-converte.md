@@ -5,7 +5,7 @@ h1: More sales from the same traffic
 nav: High-converting checkout
 card: Six templates, A/B tests, cart recovery, express payment and one-click upsells.
 slug: high-converting-checkout
-related: personalizar-checkout, upsell-e-order-bump, formas-de-pagamento
+related: teste-ab-checkout, recuperacao-de-carrinho-abandonado, upsell-e-order-bump
 ---
 
 The checkout is the last step before the sale. Snapp brings together what gets the buyer to finish and what raises the value of each order, and shows the numbers for each offer so you decide based on results.

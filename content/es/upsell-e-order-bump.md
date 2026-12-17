@@ -4,7 +4,7 @@ description: Aumenta el ticket promedio con order bump en el checkout y un embud
 h1: Upsell en un clic, downsell y order bump
 nav: Upsell y order bump
 card: Order bump en la pantalla de pago y embudo de upsell y downsell después de la compra.
-related: checkout-para-infoprodutos, checkout-stripe, link-de-pagamento
+related: order-bump, upsell-em-um-clique, checkout-stripe
 slug: upsell-y-order-bump
 ---
 

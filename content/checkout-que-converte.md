@@ -4,7 +4,7 @@ description: Seis modelos de checkout, teste A/B, recuperação de carrinho por 
 h1: Mais vendas com o mesmo tráfego
 nav: Checkout que converte
 card: Seis modelos, teste A/B, recuperação de carrinho, pagamento expresso e upsell em um clique.
-related: personalizar-checkout, upsell-e-order-bump, formas-de-pagamento
+related: teste-ab-checkout, recuperacao-de-carrinho-abandonado, upsell-e-order-bump
 ---
 
 O checkout é a última etapa antes da venda. O Snapp junta o que faz o comprador terminar a compra e o que aumenta o valor de cada pedido, e mostra os números de cada oferta para você decidir pelo resultado.

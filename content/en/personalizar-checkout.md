@@ -4,7 +4,7 @@ description: Pick one of six checkout templates, adjust the theme, colors, banne
 h1: Customize your checkout and see the change right away
 nav: Customize checkout
 card: Template, colors, banners, buyer fields and your own domain, with a live preview.
-related: checkout-para-infoprodutos, upsell-e-order-bump, vender-no-exterior
+related: checkout-com-dominio-proprio, cupom-de-desconto, checkout-transparente
 slug: customize-checkout
 ---
 
