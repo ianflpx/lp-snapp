@@ -61,6 +61,15 @@ test("UTMs recebidas têm prioridade e o último toque preserva o primeiro", () 
   assert.equal(content, "boton");
 });
 
+test("a visita manda a marca da bio e o nome do anúncio, como o cadastro", () => {
+  const bio = session();
+  bio.open("/?utm_source=instagram&utm_medium=social&utm_content=link_in_bio&fbclid=x&utm_campaign=bio");
+  assert.deepEqual(bio.events[0].t, { source: "instagram", medium: "social", campaign: "bio", content: "link_in_bio", clickId: "fbclid" });
+  const ad = session();
+  ad.open("/?utm_source=instagram&utm_medium=paid_social&utm_campaign=impulsionado&utm_content=190-paises");
+  assert.deepEqual(ad.events[0].t, { source: "instagram", medium: "paid_social", campaign: "impulsionado", content: "190-paises" });
+});
+
 test("uma visita direta continua direta e a home não ganha uma campanha artificial", () => {
   const { open } = session();
   const { l, content } = open("/")();

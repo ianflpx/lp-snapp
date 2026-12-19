@@ -57,7 +57,7 @@
     var body = JSON.stringify({
       e: event,
       p: l.landingPath || location.pathname,
-      t: { source: l.source, medium: l.medium, clickId: l.clickId, referrerHost: l.referrerHost },
+      t: { source: l.source, medium: l.medium, campaign: l.campaign, content: l.content, clickId: l.clickId, referrerHost: l.referrerHost },
     });
     try {
       if (navigator.sendBeacon) navigator.sendBeacon("https://backend3.snappcheckout.com/api/lp/event", body);
