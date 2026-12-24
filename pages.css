@@ -92,6 +92,9 @@ details p{padding:0 52px 22px 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;list-style:none}
 .cards a{display:block;height:100%;padding:24px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:border-color .3s,background .3s}
 .cards a:hover{border-color:rgba(254,210,23,.4);background:rgba(255,255,255,.04)}
+.prose .cards{padding:0;margin-top:24px}
+.prose .cards li+li{margin:0}
+.prose .cards a{text-decoration:none}
 .cards b{display:block;font-weight:600;font-size:18px;letter-spacing:-.015em}
 .cards span{display:block;margin-top:8px;color:var(--ink-3);font-size:15px;line-height:1.5}
 /* CTA final: o HTML vem da home (tools/build.mjs); este CSS é cópia do <style> do index.html */
