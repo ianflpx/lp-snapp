@@ -45,7 +45,7 @@ At 3%, on a R$ 100.00 sale the Snapp fee is R$ 3.00.
 
 ## How the Snapp fee is charged
 
-The sale amount goes straight to your gateway account. The Snapp fee builds up and is charged to the card you add in the dashboard whenever the pending total reaches R$ 5.00. It's a single charge that adds up sales from all your gateways.
+The sale amount goes straight to your gateway account. The Snapp fee builds up and is charged to the card you add in the dashboard whenever the pending total reaches R$ 10.00. It's a single charge that adds up sales from all your gateways.
 
 ## Where to track it
 
