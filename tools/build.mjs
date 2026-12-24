@@ -14,6 +14,10 @@
 // próprio e links com o caminho em PT, que o build troca); a home, o suporte e os textos do v4/v3.js saem
 // de content/i18n/<lang>.json (veja tools/i18n.mjs).
 //
+// Guias agendados: "publishAt: AAAA-MM-DD" no front matter da página em PT esconde a página, nos 3 idiomas, até
+// o dia. Ela entra sozinha em /guias, no sitemap e no llms.txt no 1º build a partir da data (rode o
+// build e publique às terças). LP_DATE=AAAA-MM-DD mostra o site como estará nesse dia.
+//
 // Regras de conteúdo do dono (23/11/2026): não citar concorrente; só afirmar o que o produto
 // faz hoje; avaliação e depoimento só com fonte real e visível na página. O gerador falha se
 // alguma página quebrar essas regras ou os limites de SEO conferidos em check().
@@ -28,7 +32,7 @@ const SITE = "https://www.snappcheckout.com";
 const REGISTER = "https://admin.snappcheckout.com/login";
 const LOGIN = "https://admin.snappcheckout.com/login";
 const OG = `${SITE}/brand/og-snapp.png`;
-const UPDATED = new Date().toLocaleDateString("sv-SE"); // data local, AAAA-MM-DD
+const UPDATED = process.env.LP_DATE ?? new Date().toLocaleDateString("sv-SE"); // data local, AAAA-MM-DD
 const STATIC_PATHS = ["/", "/support", "/terms-of-use", "/privacy-policy", "/data-protection", "/marca"];
 const COMPETITORS = /hotmart|kiwify|kwify|hubla|eduzz|monetizze|cakto|kirvano|ticto|perfectpay|braip|lastlink|greenn/i;
 
@@ -91,6 +95,9 @@ const chromeOf = (home) => {
   });
   return { header: `${sprite}\n${header}`, footer, cta, entities };
 };
+// O link do índice de guias só entra no rodapé da home (e, por ele, em todas as páginas) com o índice no ar.
+const guidesLive = readdirSync(join(ROOT, "content")).includes("guias.md") && read("content/guias.md").match(/^publishAt: (.+)$/m)[1] <= UPDATED;
+write("index.html", read("index.html").replace(/<!-- guias -->.*?<!-- \/guias -->/, `<!-- guias -->${guidesLive ? '<li><a href="/guias">Guias</a></li>' : ""}<!-- /guias -->`));
 const chrome = { pt: chromeOf(read("index.html")) };
 
 // Páginas estáticas: o build troca o que estiver entre <!-- chrome:header --> e <!-- /chrome:header --> (idem footer).
@@ -172,6 +179,18 @@ const block = (text) => {
   return `<p>${inline(lines.join(" "))}</p>`;
 };
 
+/* ---------- Páginas no ar hoje ---------- */
+const publishAt = (file) => read(`content/${file}`).match(/^---\n[\s\S]*?^publishAt: (.+)$[\s\S]*?^---$/m)?.[1];
+const allFiles = readdirSync(join(ROOT, "content")).filter((f) => f.endsWith(".md") && !f.startsWith("_"));
+for (const f of allFiles) if (publishAt(f) && !/^\d{4}-\d{2}-\d{2}$/.test(publishAt(f))) throw new Error(`content/${f}: publishAt deve ser AAAA-MM-DD`);
+const files = allFiles.filter((f) => !publishAt(f) || publishAt(f) <= UPDATED);
+// Guias publicados, do mais novo para o mais antigo. O índice é a página que tem o bloco {{guias}}.
+const GUIDES = "{{guias}}";
+const guideKeys = files
+  .filter((f) => publishAt(f) && !read(`content/${f}`).includes(GUIDES))
+  .sort((a, b) => publishAt(b).localeCompare(publishAt(a)))
+  .map((f) => f.replace(/\.md$/, ""));
+
 const FAQ_HEADING = "## Perguntas frequentes";
 // key = slug em PT (liga as traduções da mesma página); slug = caminho publicado (en/payment-link).
 const parse = (file, lang = "pt") => {
@@ -193,7 +212,8 @@ const parse = (file, lang = "pt") => {
     lang,
     key,
     slug: lang === "pt" ? key : `${lang}/${meta.slug}`,
-    updated: modified(path, raw),
+    updated: modified(path, raw.includes(GUIDES) ? raw + guideKeys : raw), // guia novo muda o índice
+    publishAt: publishAt(file),
     related: meta.related.split(",").map((s) => s.trim()),
     lead: blocks[0],
     blocks: blocks.slice(1, faqAt),
@@ -266,13 +286,14 @@ const page = (p, all) => {
     "@graph": [
       ...c.entities,
       {
-        "@type": ["WebPage", "FAQPage"],
+        "@type": [p.publishAt ? "Article" : "WebPage", "FAQPage"],
         "@id": `${url}#webpage`,
         url,
         name: p.title,
         headline: plain(p.h1),
         description: p.description,
         inLanguage: LANGS[p.lang].html,
+        ...(p.publishAt && { datePublished: p.publishAt, author: { "@id": `${SITE}/#organization` }, image: { "@type": "ImageObject", url: OG, width: 1200, height: 630 } }),
         dateModified: p.updated,
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@id": `${SITE}/#software` },
@@ -358,7 +379,7 @@ ${header}
   </header>
 
   <div class="read prose">
-${p.blocks.map(block).join("\n")}`}
+${p.blocks.map((b) => (b === GUIDES ? `<ul class="cards">${guideKeys.map((key) => `<li><a href="/${key}"><b>${esc(bySlug(key).nav)}</b><span>${esc(bySlug(key).card)}</span></a></li>`).join("")}</ul>` : block(b))).join("\n")}`}
 <section aria-labelledby="${anchor(u.faq)}">
 <h2 id="${anchor(u.faq)}">${u.faq}</h2>
 ${p.faq.map(({ q, a }) => `<details><summary>${inline(q)}<i></i></summary>${a.map(block).join("")}</details>`).join("\n")}
@@ -552,7 +573,8 @@ ${chrome.pt.footer}
 
 /* ---------- Markdown para IAs, sitemap e llms ---------- */
 const absolute = (md) => md.replace(/\]\(\//g, `](${SITE}/`);
-const mirror = (p) => `# ${plain(p.h1)}\n\n> ${p.description}\n\n${UI[p.lang].page}: ${SITE}/${p.slug}\n\n${absolute(localizeMd(p.markdown, p.lang))}\n`;
+const guideList = (lang) => guideKeys.map((key) => (lang === "pt" ? pages : translated[lang]).find((x) => x.key === key)).map((g) => `- [${g.nav}](/${g.key}): ${g.card}`).join("\n");
+const mirror = (p) => `# ${plain(p.h1)}\n\n> ${p.description}\n\n${UI[p.lang].page}: ${SITE}/${p.slug}\n\n${absolute(localizeMd(p.markdown.replace(GUIDES, () => guideList(p.lang)), p.lang))}\n`;
 
 // Cada URL traduzida leva as versões nos outros idiomas (xhtml:link), além do hreflang no <head>.
 const sitemap = (keys, docs) => `<?xml version="1.0" encoding="UTF-8"?>
@@ -680,7 +702,8 @@ const check = (all, docs) => {
   if (declared.join("|") !== visible.join("|")) fail("home", "FAQ do JSON-LD diferente do FAQ visível");
   if (/aggregateRating|"review"/.test(ld?.[1] ?? "")) fail("home", "avaliação nos dados estruturados sem estar visível na página");
   if (COMPETITORS.test(home.replace(/<style[\s\S]*?<\/style>/g, ""))) fail("home", "cita concorrente");
-  for (const { slug } of all.filter((p) => p.lang === "pt")) if (!home.includes(`href="/${slug}"`)) fail("home", `sem link para /${slug}`);
+  // Guia é ligado pelo índice /guias, não pela home.
+  for (const { slug } of all.filter((p) => p.lang === "pt" && !guideKeys.includes(p.key))) if (!home.includes(`href="/${slug}"`)) fail("home", `sem link para /${slug}`);
 
   if (errors.length) {
     console.error(errors.map((e) => `✗ ${e}`).join("\n"));
@@ -691,7 +714,6 @@ const check = (all, docs) => {
 /* ---------- Execução ---------- */
 const ORDER = ["link-de-pagamento", "checkout-para-infoprodutos", "checkout-stripe", "checkout-paypal", "formas-de-pagamento", "vender-no-exterior", "checkout-que-converte", "upsell-e-order-bump", "area-de-membros", "integracoes", "checkout-com-ia", "precos"];
 const sortPages = (list) => list.sort((a, b) => (ORDER.indexOf(a.key) + 1 || 99) - (ORDER.indexOf(b.key) + 1 || 99));
-const files = readdirSync(join(ROOT, "content")).filter((f) => f.endsWith(".md") && !f.startsWith("_"));
 const pages = sortPages(files.map((f) => parse(f)));
 const translated = Object.fromEntries(OTHER.map((lang) => [lang, sortPages(files.map((f) => parse(f, lang)))]));
 for (const p of pages) ROUTES[`/${p.key}`] = { pt: `/${p.key}`, ...Object.fromEntries(OTHER.map((l) => [l, `/${translated[l].find((x) => x.key === p.key).slug}`])) };
