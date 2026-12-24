@@ -1,0 +1,38 @@
+# Publica o guia da semana: os textos já estão em content/ com publishAt, e o build só mostra os que venceram.
+# O HTML commitado é o que a Vercel publica, por isso a rotina grava na main. Semana sem guia novo não gera commit.
+name: Guia da semana
+on:
+  schedule:
+    - cron: "7 12 * * 2" # terça, 9h07 em Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: guias
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 20 # o autor do commit vem do histórico
+      - run: node tools/build.mjs
+      - run: node --test tools/*.test.mjs
+      - name: Publicar
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Nenhum guia novo."; exit 0; fi
+          DIA=$(date +%F)
+          git config user.name "$(git log -1 --no-merges --format=%an)"
+          git config user.email "$(git log -1 --no-merges --format=%ae)"
+          git commit -m "docs(guides): 📝 publish the guide of $DIA"
+          git push origin HEAD:main
+          for _ in $(seq 40); do
+            if curl -fsS https://www.snappcheckout.com/sitemap.xml | cmp -s - sitemap.xml; then node tools/indexnow.mjs "$DIA"; exit 0; fi
+            sleep 15
+          done
+          echo "O site não mostrou o guia em 10 min: confira o deploy na Vercel."
+          exit 1
