@@ -45,7 +45,7 @@ Com a taxa de 3%, em uma venda de R$ 100,00 a taxa do Snapp é de R$ 3,00.
 
 ## Como a taxa do Snapp é cobrada
 
-O valor da venda vai direto para a sua conta do gateway. A taxa do Snapp acumula e é debitada do cartão que você cadastra no painel sempre que o total pendente chega a R$ 5,00. A cobrança é uma só, somando as vendas de todos os gateways.
+O valor da venda vai direto para a sua conta do gateway. A taxa do Snapp acumula e é debitada do cartão que você cadastra no painel sempre que o total pendente chega a R$ 10,00. A cobrança é uma só, somando as vendas de todos os gateways.
 
 ## Onde acompanhar
 

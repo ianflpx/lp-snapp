@@ -49,7 +49,7 @@ Con la comisión de 3%, en una venta de R$ 100,00 la comisión de Snapp es de R$
 
 ## Cómo se cobra la comisión de Snapp
 
-El valor de la venta va directo a tu cuenta de la pasarela. La comisión de Snapp se acumula y se carga a la tarjeta que registras en el panel cada vez que el total pendiente llega a R$ 5,00. Es un solo cobro, que suma las ventas de todas las pasarelas.
+El valor de la venta va directo a tu cuenta de la pasarela. La comisión de Snapp se acumula y se carga a la tarjeta que registras en el panel cada vez que el total pendiente llega a R$ 10,00. Es un solo cobro, que suma las ventas de todas las pasarelas.
 
 ## Dónde revisarlo
 
