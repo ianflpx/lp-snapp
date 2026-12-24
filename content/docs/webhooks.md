@@ -210,7 +210,7 @@ O bloco `tracking` traz a atribuição de marketing da venda. As chaves abaixo e
 Também entram, quando vieram na URL do checkout, estes parâmetros:
 
 - outras UTMs: `utm_id`, `utm_source_platform`, `utm_creative_format`, `utm_marketing_tactic` e qualquer outra chave que comece com `utm_`;
-- IDs de clique: `fbclid`, `gclid`, `gbraid`, `wbraid`, `dclid`, `msclkid`, `ttclid`, `twclid`, `li_fat_id`, `ScCid`, `epik`, `tblci`, `yclid`, `clickid` e `click_id`;
+- IDs de clique: `fbclid`, `gclid`, `gbraid`, `wbraid`, `dclid`, `msclkid`, `ttclid`, `twclid`, `li_fat_id`, `ScCid`, `epik`, `tblci`, `yclid`, `oppref`, `clickid` e `click_id`;
 - campanha e anúncio: `campaign_id`, `campaign_name`, `campaign`, `adset_id`, `adset_name`, `adset`, `adgroup_id`, `adgroup_name`, `adgroup`, `ad_id`, `ad_name`, `ad`, `cid`, `placement`, `network`, `keyword`, `matchtype`, `creative` e `device`;
 - afiliado: `affiliate_id`, `aff_id`, `subid`, `sub_id`, `subid1` a `subid9` e `sub_id1` a `sub_id9`;
 - chaves próprias que comecem com `tracking_` ou `marketing_`.
