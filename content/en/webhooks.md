@@ -106,4 +106,4 @@ The delivery is marked as failed and Snapp retries up to 3 times. After that, yo
 
 ### How do I test the webhook before selling?
 
-Generate a test purchase in the offer. The link runs through the complete checkout with the automations, without a real charge, and is valid for 5 minutes.
+Generate a test purchase in the offer. The link runs through the complete checkout with the automations, without a real charge, and is valid for 5 minutes. Its webhook arrives as `test.purchase.approved`, with `isTest: true`, so your system doesn't count it as a sale.

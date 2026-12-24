@@ -102,4 +102,4 @@ El envío queda como fallido y Snapp lo intenta de nuevo hasta 3 veces. Después
 
 ### ¿Cómo pruebo el webhook antes de vender?
 
-Genera una compra de prueba en la oferta. El link recorre el checkout completo con las automatizaciones, sin cobro real, y es válido por 5 minutos.
+Genera una compra de prueba en la oferta. El link recorre el checkout completo con las automatizaciones, sin cobro real, y es válido por 5 minutos. Su webhook llega como `test.purchase.approved`, con `isTest: true`, para que tu sistema no la cuente como venta.

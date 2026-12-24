@@ -14,7 +14,7 @@ Esta página descreve o contrato completo do webhook do Snapp Checkout: como o e
 - Se você cadastrar um token, ele chega no cabeçalho `Authorization: Bearer <token>`. Com a opção Assinar envios ligada, cada envio também leva uma assinatura HMAC no cabeçalho `X-Snapp-Signature`.
 - O campo `event` diz o que aconteceu. Roteie pelo `event`, nunca pelo `status`.
 - O campo `eventId` é único por ocorrência. Guarde-o e ignore a entrega que chegar com um `eventId` já processado.
-- `purchase.approved` sai em toda venda aprovada, em todos os gateways. Os demais eventos dependem de opções ligadas no destino.
+- `purchase.approved` sai em toda venda aprovada, em todos os gateways. Os demais eventos dependem de opções ligadas no destino. Compra teste chega como `test.purchase.approved`, com `isTest: true`: não a conte como venda.
 - Responda com status `2xx` em até 30 segundos. Qualquer outra resposta conta como falha, e o Snapp tenta de novo até 3 vezes.
 - Valores em dinheiro vêm em dois formatos: `*InCents` (inteiro, na menor unidade da moeda) e o valor decimal. Use os campos `*InCents` como fonte de verdade.
 - O bloco `tracking` traz UTMs, `src`, `sck`, IDs de clique, `fbp`, `fbc` e a URL de entrada do checkout, com atribuição de último toque.
@@ -45,7 +45,7 @@ Um envio falha quando a resposta não tem status `2xx`, não chega em 30 segundo
 
 Se a URL do destino mudar na oferta antes de uma nova tentativa, o reenvio automático é cancelado e nada vai para a URL antiga.
 
-Cada envio fica na página Eventos do painel por 90 dias, com o JSON enviado, o status da resposta e o erro. De lá o vendedor reenvia qualquer evento manualmente, e o reenvio chega com o mesmo `eventId`. A visita ao checkout (`checkout.viewed`) é a única exceção: não fica registrada e não é reenviada.
+Cada envio fica na página Eventos do painel por 90 dias, com o JSON enviado, o status da resposta e o erro. De lá o vendedor reenvia qualquer evento manualmente, e o reenvio chega com o mesmo `eventId`. No detalhe de um evento de venda, o botão Enviar reembolso manda ao mesmo destino o `purchase.refunded` (ou `subscription.refunded`) daquela venda, com `refund.origin: "manual"`. É só um aviso: nenhum dinheiro é devolvido. A visita ao checkout (`checkout.viewed`) é a única exceção: não fica registrada e não é reenviada.
 
 ## Onde o webhook é configurado
 
@@ -66,7 +66,7 @@ Cada destino tem opções que definem quais eventos ele recebe:
 | Vendas + tracking completo | `checkout.viewed`, `checkout.initiated`, `payment.pending`, `payment.failed` e `cart.abandoned` |
 | Assinar envios (HMAC) | Não muda os eventos. Cada envio passa a levar `X-Snapp-Timestamp` e `X-Snapp-Signature` (ver "Como conferir a assinatura") |
 
-Um destino sem nenhuma opção ligada nunca recebe um evento que não seja venda. Isso protege sistemas que tratam todo `POST` como venda nova.
+Um destino sem nenhuma opção ligada só recebe venda. Isso protege sistemas que tratam todo `POST` como venda nova. A única exceção é o reembolso que o próprio vendedor manda pelo botão Enviar reembolso, na página Eventos: ele sai com qualquer configuração.
 
 ## Eventos
 
@@ -91,6 +91,7 @@ Um destino sem nenhuma opção ligada nunca recebe um evento que não seja venda
 | `payment.pending` | Pix, boleto ou SPEI gerado e ainda não pago | Vendas + tracking completo | `pending` |
 | `payment.failed` | Pagamento recusado na compra, avisado em até 1 minuto | Vendas + tracking completo | `failed` |
 | `cart.abandoned` | O comprador deixou o contato e não comprou em 30 minutos | Vendas + tracking completo | `abandoned` |
+| `test.purchase.approved` e os outros `test.*` | Compra teste: o mesmo evento da venda real com o prefixo `test.` | A mesma do evento real | `test` |
 
 Regras que valem para todos os eventos:
 
@@ -99,6 +100,7 @@ Regras que valem para todos os eventos:
 - `cart.abandoned` não sai para quem comprou. Se o comprador voltar ao checkout, o carrinho reabre e pode gerar um novo `cart.abandoned` mais tarde.
 - Reembolso parcial gera `purchase.refunded` com `refund.partial: true`. Um 2º reembolso parcial gera outro evento, com outro `eventId`.
 - Cada venda do funil de upsell é uma venda própria: chega como `purchase.approved` com `isUpsell: true` (ou `isDownsell: true`) e um `saleId` diferente da compra principal.
+- Compra teste (link de compra teste do painel ou venda paga numa conta sandbox do adquirente, sempre sem cobrança real) chega com o JSON de uma venda, mas com `event` prefixado por `test.` (`test.purchase.approved`, `test.purchase.refunded`), `status: "test"` e `isTest: true`, nos mesmos destinos do evento real. Nunca a conte como venda. Vale desde 11/12/2026; antes disso a compra teste chegava como `purchase.approved`. A do link de teste tem `transactionId` começando com `test_`.
 - Renovação nunca chega como `purchase.approved`. Sem a opção Eventos de assinatura, a renovação não gera evento nenhum.
 - Uma disputa tem três desfechos no webhook: `*.dispute_opened` quando abre, `*.dispute_won` se o vendedor ganha e `*.chargeback` se perde. Disputa aberta não muda a venda: o acesso continua até a perda.
 
@@ -131,9 +133,10 @@ Todos os eventos `purchase.*`, `subscription.*`, `payment.pending` e `payment.fa
 |---|---|---|
 | `event` | string | Nome do evento. É o campo que define o que fazer |
 | `eventId` | string | Identificador único da ocorrência. Trate como texto opaco: o formato pode mudar |
+| `isTest` | boolean | `true` em compra teste, sem cobrança real. O `event` dela começa com `test.` e o `status` é `test` |
 | `saleId` | string | ID da venda no Snapp. Igual em todos os eventos da mesma venda |
 | `transactionId` | string | ID do PaymentIntent na Stripe (`pi_...`). Chega `""` nos outros gateways |
-| `status` | string | Leitura curta do evento (`approved`, `refunded`...). Ver a tabela de eventos |
+| `status` | string | Leitura curta do evento (`approved`, `refunded`...). Em compra teste, `test`. Ver a tabela de eventos |
 | `email` | string | E-mail do comprador. Igual a `customer.email` |
 | `name` | string | Nome do comprador. Igual a `customer.name` |
 | `price` | number | Total da venda em decimal |
@@ -262,8 +265,8 @@ Preenchido em `purchase.refunded`, `purchase.chargeback`, `subscription.refunded
 | `refund.amountInCents` | integer | Total já devolvido nesta venda, somando os reembolsos parciais |
 | `refund.amount` | number | O mesmo total, em decimal |
 | `refund.partial` | boolean | `true` quando o devolvido é menor que o total da venda |
-| `refund.reason` | string | Motivo informado |
-| `refund.origin` | string | `snapp` quando foi pedido pelo Snapp, `external` quando veio direto do gateway |
+| `refund.reason` | string | Motivo informado. `manual` no reembolso enviado pela página Eventos |
+| `refund.origin` | string | `snapp` quando foi pedido pelo Snapp, `external` quando veio direto do gateway, `manual` quando o vendedor só avisou o seu sistema pela página Eventos, sem devolução de dinheiro |
 | `refund.refundedAt` | string ou null | Data do reembolso |
 | `refund.chargeback` | boolean | `true` quando foi chargeback |
 
@@ -299,6 +302,7 @@ Venda no cartão pela Stripe, com um order bump. Os valores são ilustrativos.
 {
   "event": "purchase.approved",
   "eventId": "purchase.approved:6748a1f0c2b3d4e5f6a7b8c9",
+  "isTest": false,
   "saleId": "6748a1f0c2b3d4e5f6a7b8c9",
   "transactionId": "pi_3QExample0000000000000001",
   "email": "maria@example.com",
@@ -745,7 +749,7 @@ Se o produto é entregue pela área de membros ou pelo Discord do Snapp, o Snapp
 ## Como testar
 
 - Na oferta, o botão Dados enviados mostra o JSON de `purchase.approved` montado com os dados reais da oferta.
-- O link de compra teste percorre o checkout completo, dispara o webhook e as outras automações e não faz cobrança real. Ele vale por 5 minutos.
+- O link de compra teste percorre o checkout completo, dispara o webhook e as outras automações e não faz cobrança real. Ele vale por 5 minutos. O webhook dessa compra chega como `test.purchase.approved`, com `isTest: true` e o mesmo JSON de uma venda: para testar a integração, trate-o como `purchase.approved` só no seu ambiente de teste.
 - Para inspecionar o que chega, cadastre como destino uma URL de um serviço de captura de requisições e depois troque pela URL definitiva.
 - A página Eventos mostra cada envio com o JSON, o status da resposta e o erro, e permite reenviar.
 
