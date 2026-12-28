@@ -91,3 +91,29 @@ test("a UTM parcial de uma nova entrada é explícita, o slug automático não �
   assert.equal(content, "hero");
   assert.equal(l.landingPath, "/cupom-de-desconto");
 });
+
+test("o pixel da Meta só carrega para quem veio de anúncio da Meta, uma vez por evento", () => {
+  const withPixel = script.replace(/var PIXEL = "\d*";/, 'var PIXEL = "123";');
+  assert.match(withPixel, /var PIXEL = "123";/);
+  function visit(path, source = withPixel) {
+    const scripts = [], handlers = {}, window = {};
+    runInNewContext(source, {
+      URL, URLSearchParams, localStorage: storage(), sessionStorage: storage(), window, navigator: {},
+      location: new URL(path, "https://www.snappcheckout.com"),
+      document: { referrer: "", currentScript: { dataset: {} }, createElement: () => ({}), head: { appendChild: (tag) => scripts.push(tag.src) }, addEventListener: (name, cb) => handlers[name] = cb },
+    });
+    const click = () => handlers.click({ type: "click", target: { closest: () => ({ href: "https://admin.snappcheckout.com/login" }) } });
+    return { scripts, window, click };
+  }
+  const ad = visit("/?utm_source=instagram&utm_medium=paid_social&utm_content=120253");
+  ad.click();
+  ad.click();
+  assert.deepEqual(ad.scripts, ["https://connect.facebook.net/en_US/fbevents.js"]);
+  assert.equal(ad.window.fbq.disablePushState, true);
+  assert.deepEqual(Array.from(ad.window.fbq.queue, (call) => [...call]), [["set", "autoConfig", false, "123"], ["init", "123"], ["track", "PageView"], ["track", "Lead"]]);
+  for (const path of ["/", "/?utm_source=instagram&utm_medium=social&utm_campaign=bio", "/?utm_source=google&utm_medium=cpc"]) {
+    const other = visit(path);
+    other.click();
+    assert.deepEqual(other.scripts, []);
+  }
+});
