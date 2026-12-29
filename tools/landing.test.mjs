@@ -30,9 +30,18 @@ test("o sitemap tem URLs únicas e cada LP tem três edições publicadas", () =
     assert(read(path + ".md").includes(canonical), path);
     assert(html.includes(`data-landing="${path}"`), path);
     const main = html.split('<main id="conteudo">')[1].split("</main>")[0];
-    assert.equal(main.match(/href="https:\/\/admin\.snappcheckout\.com\/login"/g).length, 3, path);
+    assert.equal(main.match(/href="https:\/\/admin\.snappcheckout\.com\/register"/g).length, 3, path);
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])["@graph"];
     const page = graph.find(node => node["@id"] === canonical + "#webpage");
     assert.deepEqual(page.mainEntity.map(q => q.name), [...main.matchAll(/<summary>(.*?)<i>/g)].map(m => m[1]), path);
+  }
+});
+
+test("criar conta abre o cadastro e Entrar abre o login", () => {
+  for (const path of [...urls.map(path => path + (path ? "/" : "") + "index.html"), "docs/webhooks/index.html"]) {
+    for (const [, page, text] of read(path).matchAll(/<a\b[^>]*href="https:\/\/admin\.snappcheckout\.com\/(login|register)"[^>]*>(.*?)<\/a>/gs)) {
+      const label = text.replace(/<[^>]+>/g, "").trim();
+      assert.equal(page, /^(entrar|ingresar|log in)$/i.test(label) ? "login" : "register", `${path}: ${label}`);
+    }
   }
 });
