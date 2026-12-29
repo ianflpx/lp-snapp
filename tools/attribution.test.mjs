@@ -14,9 +14,9 @@ function session() {
   function open(path, referrer = "", landing) {
     const handlers = {};
     runInNewContext(script, {
-      URL, URLSearchParams, localStorage, sessionStorage,
+      URL, URLSearchParams, localStorage, sessionStorage, window: {},
       location: new URL(path, "https://www.snappcheckout.com"),
-      document: { referrer, currentScript: { dataset: { landing } }, addEventListener: (name, cb) => handlers[name] = cb },
+      document: { referrer, currentScript: { dataset: { landing } }, createElement: () => ({}), head: { appendChild() {} }, addEventListener: (name, cb) => handlers[name] = cb },
       navigator: { sendBeacon: (_, data) => events.push(JSON.parse(data)) },
     });
     return (type = "click") => {

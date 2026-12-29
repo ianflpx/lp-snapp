@@ -68,7 +68,7 @@
   // Pixel da Meta: só para quem veio de anúncio da Meta, para a campanha otimizar por cadastro. Os outros
   // visitantes nunca carregam o SDK. `autoConfig` desligado: ele não lê botões nem campos. O cadastro em si é
   // enviado pelo painel (admin/src/lib/metaAdPixel.ts, mesmo ID). ID vazio = desligado.
-  var PIXEL = "";
+  var PIXEL = "1495548072563811";
   function pixel(event) {
     var l = stored.l;
     if (!PIXEL || location.hostname !== "www.snappcheckout.com") return;
