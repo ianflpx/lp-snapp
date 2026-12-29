@@ -65,13 +65,44 @@
   }
   beacon("visit");
 
+  // Pixel da Meta: só para quem veio de anúncio da Meta, para a campanha otimizar por cadastro. Os outros
+  // visitantes nunca carregam o SDK. `autoConfig` desligado: ele não lê botões nem campos. O cadastro em si é
+  // enviado pelo painel (admin/src/lib/metaAdPixel.ts, mesmo ID). ID vazio = desligado.
+  var PIXEL = "1495548072563811";
+  function pixel(event) {
+    var l = stored.l;
+    if (!PIXEL || location.hostname !== "www.snappcheckout.com") return;
+    if (l.medium !== "paid_social" || !/^(instagram|facebook|ig|fb|meta)$/i.test(l.source || "")) return;
+    var flag = "snapp_px_" + event;
+    try {
+      if (sessionStorage.getItem(flag)) return;
+      sessionStorage.setItem(flag, "1");
+    } catch (e) {}
+    if (!window.fbq) {
+      var q = (window.fbq = window._fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); });
+      q.push = q;
+      q.loaded = true;
+      q.version = "2.0";
+      q.queue = [];
+      q.disablePushState = true;
+      var tag = document.createElement("script");
+      tag.async = true;
+      tag.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(tag);
+      q("set", "autoConfig", false, PIXEL);
+      q("init", PIXEL);
+    }
+    window.fbq("track", event);
+  }
+  pixel("PageView");
+
   function decorate(event) {
     var a = event.target && event.target.closest && event.target.closest('a[href*="admin.snappcheckout.com"]');
     if (!a) return;
     try {
       var url = new URL(a.href);
       if (url.origin !== "https://admin.snappcheckout.com") return;
-      if (event.type !== "contextmenu") beacon("cta");
+      if (event.type !== "contextmenu") { beacon("cta"); pixel("Lead"); }
       if (stored.l.content && !url.searchParams.has("utm_content")) url.searchParams.set("utm_content", stored.l.content);
       url.searchParams.set("snapp_attr", payload);
       a.href = url.toString();
