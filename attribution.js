@@ -102,7 +102,11 @@
     try {
       var url = new URL(a.href);
       if (url.origin !== "https://admin.snappcheckout.com") return;
-      if (event.type !== "contextmenu") { beacon("cta"); pixel("Lead"); }
+      if (event.type !== "contextmenu") {
+        beacon("cta");
+        // "Entrar" é de quem já tem conta: contar como Lead ensinaria a campanha a buscar cliente atual.
+        if (!/^(entrar|ingresar|log in)$/i.test((a.textContent || "").trim())) pixel("Lead");
+      }
       if (stored.l.content && !url.searchParams.has("utm_content")) url.searchParams.set("utm_content", stored.l.content);
       url.searchParams.set("snapp_attr", payload);
       a.href = url.toString();

@@ -102,7 +102,7 @@ test("o pixel da Meta só carrega para quem veio de anúncio da Meta, uma vez po
       location: new URL(path, "https://www.snappcheckout.com"),
       document: { referrer: "", currentScript: { dataset: {} }, createElement: () => ({}), head: { appendChild: (tag) => scripts.push(tag.src) }, addEventListener: (name, cb) => handlers[name] = cb },
     });
-    const click = () => handlers.click({ type: "click", target: { closest: () => ({ href: "https://admin.snappcheckout.com/login" }) } });
+    const click = (textContent = "Começar agora") => handlers.click({ type: "click", target: { closest: () => ({ textContent, href: "https://admin.snappcheckout.com/login" }) } });
     return { scripts, window, click };
   }
   const ad = visit("/?utm_source=instagram&utm_medium=paid_social&utm_content=120253");
@@ -111,6 +111,11 @@ test("o pixel da Meta só carrega para quem veio de anúncio da Meta, uma vez po
   assert.deepEqual(ad.scripts, ["https://connect.facebook.net/en_US/fbevents.js"]);
   assert.equal(ad.window.fbq.disablePushState, true);
   assert.deepEqual(Array.from(ad.window.fbq.queue, (call) => [...call]), [["set", "autoConfig", false, "123"], ["init", "123"], ["track", "PageView"], ["track", "Lead"]]);
+  for (const label of ["Entrar", " Ingresar ", "Log in"]) {
+    const login = visit("/?utm_source=instagram&utm_medium=paid_social");
+    login.click(label);
+    assert.deepEqual(Array.from(login.window.fbq.queue, (call) => call[1]).slice(2), ["PageView"]);
+  }
   for (const path of ["/", "/?utm_source=instagram&utm_medium=social&utm_campaign=bio", "/?utm_source=google&utm_medium=cpc"]) {
     const other = visit(path);
     other.click();
