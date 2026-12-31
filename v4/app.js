@@ -197,7 +197,8 @@
     });
     /* vendas: chips DOM presos ao ponto do país */
     const sales = [], cards = [], countries = new Map();
-    const regionNames = opts.salesEl && new Intl.DisplayNames(["pt-BR"], { type: "region" });
+    const regionNames = opts.salesEl && new Intl.DisplayNames([document.documentElement.lang], { type: "region" });
+    const approved = { en: "Approved sale", es: "Venta aprobada" }[document.documentElement.lang.slice(0, 2)] || "Venda aprovada";
     let lastSpawn = -Infinity, lastAttempt = -Infinity, prevAngle = null, prevNow = 0;
     const lastSale = {}, entered = {}; // por país: última venda e quando entrou na parte visível
     function hasRoom(p) {
@@ -230,7 +231,7 @@
       let el = null;
       if (showCard) {
         el = document.createElement("div"); el.className = "sale";
-        el.innerHTML = '<img src="/v4/images/flags/' + code + '.png" alt=""><span>Venda aprovada</span><i></i>';
+        el.innerHTML = '<img src="/v4/images/flags/' + code + '.png" alt=""><span>' + approved + '</span><i></i>';
         el.firstElementChild.alt = regionNames.of(code.toUpperCase());
         opts.salesEl.appendChild(el);
         cards.push(p);
