@@ -45,3 +45,17 @@ test("criar conta abre o cadastro e Entrar abre o login", () => {
     }
   }
 });
+
+test("os números de exemplo do painel da home fecham nos 3 idiomas", () => {
+  for (const home of ["", "en/", "es/"]) {
+    const html = read(home + "index.html");
+    const sum = (re) => [...html.matchAll(re)].reduce((total, m) => total + Number(m[1]), 0);
+    const revenue = sum(/data-land="\w+" data-v="(\d+)"/g);
+    const sales = sum(/data-land="\w+" data-v="\d+" data-n="(\d+)"/g);
+    assert(revenue > 0);
+    assert.equal(sum(/<i data-r="(\d+)"/g), revenue);
+    assert.equal(sum(/<i data-r="\d+" data-s="(\d+)"/g), sales);
+    assert.equal(Number(html.match(/data-sales="(\d+)"/)[1]), sales);
+    assert.equal(Number([...html.matchAll(/<li data-stage="(\d+)"/g)].at(-1)[1]), sales);
+  }
+});
