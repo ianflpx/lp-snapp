@@ -36,10 +36,10 @@
 
   // Um download do mapa para os dois globos. Cada país traz o centro (c) e o raio em radianos (r) para o frame pular
   // os que estão inteiros atrás do globo: o desenho fica igual e o custo por frame cai pela metade. O JSON já vem
-  // com c/r calculados; o cálculo aqui só roda se um mapa novo vier sem eles.
+  // com c/r calculados; o cálculo aqui só roda se um mapa novo vier sem eles. lights = luzes das cidades (lon e lat × 10, em sequência).
   let worldP = null;
   function loadWorld() {
-    return worldP || (worldP = fetch("/v4/images/world-countries.json").then(r => r.json()).then(j => {
+    return worldP || (worldP = fetch("/v4/images/world-countries.json?v=2").then(r => r.json()).then(j => {
       j.features.forEach(f => {
         if (f.c) return;
         const c = d3.geoCentroid(f); let r = 0;
@@ -60,7 +60,7 @@
     let W, H, R, dpr, world = null;
     const proj = d3.geoOrthographic().clipAngle(90);
     const path = d3.geoPath(proj, ctx);
-    const gridStep = opts.network ? 15 : 12;
+    const gridStep = opts.network ? 10 : 12;
     const grat = d3.geoGraticule().step([gridStep, gridStep])();
     const arcs = [];
     // no modo rede os arcos nascem no frame(), entre cidades que estão na parte visível
@@ -84,19 +84,47 @@
     // Mede pelo ResizeObserver: sem layout forçado no carregamento e sem recriar o canvas a cada "resize" do
     // celular (a barra de endereço some e volta durante a rolagem). Até a primeira medida o frame não desenha.
     new ResizeObserver(es => { const b = es[0].contentRect; if (b.width && (b.width !== W || b.height !== H)) size(b.width, b.height); }).observe(canvas);
+    /* Ponto do globo na tela com altura (0 = no chão, .1 = 10% do raio acima dele). É a mesma projeção do proj, mas o
+       ponto alto continua visível depois da curva do horizonte. Devolve [x, y, aparece]. */
+    const RAD = Math.PI / 180;
+    let rx = 0, sn = 0, cs = 1; // giro e inclinação do frame
+    function lift(ll, up) {
+      const la = ll[1] * RAD, dl = ll[0] * RAD + rx, c = Math.cos(la), s = Math.sin(la), k = 1 + up;
+      const x = c * Math.sin(dl) * k, y = (cs * s - sn * c * Math.cos(dl)) * k, z = sn * s + cs * c * Math.cos(dl);
+      return [W * (opts.cx || 0.5) + x * R, H * (opts.cy || 0.5) - y * R, z > 0 || x * x + y * y > 1];
+    }
+    const bow = (a, b, n, up) => {
+      const ip = d3.geoInterpolate(a, b), pts = [];
+      for (let i = 0; i <= n; i++) pts.push([ip(i / n), Math.sin(i / n * Math.PI) * up]);
+      return pts;
+    };
+    // risca os trechos que aparecem; quem chama abre o traço e escolhe a cor
+    function trace(c, pts, from, to) {
+      let pen = false;
+      for (let i = from; i <= to; i++) { const p = lift(pts[i][0], pts[i][1]); if (p[2]) pen ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); pen = p[2]; }
+    }
+    // brilho pronto: carimbar uma imagem custa bem menos que shadowBlur a cada quadro
+    const glow = document.createElement("canvas"); glow.width = glow.height = 64;
+    if (opts.network) {
+      const gc = glow.getContext("2d"), gg = gc.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gg.addColorStop(0, "rgba(255,240,170,1)"); gg.addColorStop(0.25, "rgba(254,210,23,.55)"); gg.addColorStop(1, "rgba(254,210,23,0)");
+      gc.fillStyle = gg; gc.fillRect(0, 0, 64, 64);
+    }
+    const shine = (x, y, s, k) => { ctx.globalAlpha = k; ctx.drawImage(glow, x - s, y - s, s * 2, s * 2); ctx.globalAlpha = 1; };
     // rede: cada cidade ligada às duas mais próximas (traço fino de fundo)
     const LINKS = [];
     if (opts.network) KS.forEach(a => {
       KS.filter(b => b !== a).map(b => [b, d3.geoDistance(HB[a], HB[b])]).sort((x, y) => x[1] - y[1]).slice(0, 2)
         .forEach(([b]) => { if (!LINKS.some(l => l[0] === HB[b] && l[1] === HB[a])) LINKS.push([HB[a], HB[b]]); });
     });
+    const WEB = LINKS.map(([a, b]) => { const d = d3.geoDistance(a, b), n = Math.max(6, Math.round(d * 30)); return { pts: bow(a, b, n, d * 0.12), ms: 1400 + d * 5200 }; });
     // O ponto precisa deixar espaço para o cartão acima dele, dentro do recorte e da tela.
     let cr = null, pr = null;
     function salePoint(ll, center) {
       if (d3.geoDistance(ll, center) > Math.PI / 2 - 0.15) return null;
       const p = proj(ll);
       const x = p[0] + cr.left - pr.left, y = p[1] + cr.top - pr.top;
-      if (x < 24 || x > pr.width - 24 || y < 52 || y > pr.height * 0.57) return null;
+      if (x < 24 || x > pr.width - 24 || y < 52 || y > pr.height * 0.626) return null;
       if (y + pr.top < 100 || y + pr.top > innerHeight - 8) return null;
       const cardX = Math.max(75, Math.min(pr.width - 75, x));
       return [cardX, y, x - cardX];
@@ -105,11 +133,11 @@
       const vis = KS.filter(k => salePoint(HB[k], center));
       if (vis.length < 2) return null;
       const a = vis[Math.floor(Math.random() * vis.length)];
-      const far = vis.filter(b => { const d = d3.geoDistance(HB[a], HB[b]); return b !== a && d > 0.15 && d < 1.4 && !sales.some(s => s.k === b); });
+      const far = vis.filter(b => { const d = d3.geoDistance(HB[a], HB[b]); return b !== a && d > 0.22 && d < 1.5 && !arcs.some(x => x.to === b) && !sales.some(s => s.k === b); });
       if (!far.length) return null;
       const b = far[Math.floor(Math.random() * far.length)], d = d3.geoDistance(HB[a], HB[b]);
       // velocidade pela distância: o ponto anda sempre no mesmo ritmo
-      return { a: HB[a], b: HB[b], to: b, ip: d3.geoInterpolate(HB[a], HB[b]), t: 0, s: (0.009 + Math.random() * 0.003) / Math.max(0.4, d) };
+      return { a: HB[a], b: HB[b], to: b, pts: bow(HB[a], HB[b], 56, Math.min(0.2, d * 0.2)), t: 0, s: (0.0075 + Math.random() * 0.003) / Math.max(0.4, d) };
     }
     let lastArc = 0;
     loadWorld().then(j => { world = j; });
@@ -233,6 +261,7 @@
       const latitude = lat + tilt;
       const center = [-angle, -latitude];
       proj.rotate([angle, latitude]);
+      rx = angle * RAD; sn = Math.sin(-latitude * RAD); cs = Math.cos(latitude * RAD);
       const now = performance.now();
       if (focus && now > focus.end) focus = null;
       if (opts.salesEl) { cr = canvas.getBoundingClientRect(); pr = opts.salesEl.getBoundingClientRect(); }
@@ -260,7 +289,18 @@
           const lf = bctx.createLinearGradient(W / 2 - R, H / 2 - R, W / 2 + R, H / 2 + R);
           lf.addColorStop(0, "rgba(235,235,240,.22)"); lf.addColorStop(1, "rgba(235,235,240,.08)");
           bctx.fillStyle = lf; bctx.fill();
+          if (opts.network) { bctx.strokeStyle = "rgba(254,210,23,.07)"; bctx.lineWidth = 5; bctx.stroke(); }
           bctx.strokeStyle = "rgba(255,255,255,.28)"; bctx.lineWidth = 0.6; bctx.stroke();
+          if (opts.network && world.lights) {
+            const L = world.lights, s = Math.max(1, R / 430);
+            for (const lit of [0, 1]) { // uma em cada cinco brilha mais
+              bctx.fillStyle = lit ? "rgba(255,238,160,.95)" : "rgba(254,214,60,.5)"; bctx.beginPath();
+              for (let i = 0; i < L.length; i += 2) if ((i % 10 === 0) === !!lit) {
+                const p = lift([L[i] / 10, L[i + 1] / 10], 0); if (p[2]) { const z = lit ? s * 1.5 : s; bctx.rect(p[0] - z / 2, p[1] - z / 2, z, z); }
+              }
+              bctx.fill();
+            }
+          }
         }
       }
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(bg, 0, 0); ctx.restore();
@@ -272,12 +312,15 @@
           const s = sales[i], age = reduced ? 150 : now - s.t0, life = s.el ? 2400 : 1000;
           if (age > life + 250) { if (s.el) s.el.remove(); sales.splice(i, 1); continue; }
           const k = Math.min(1, age / 130, (life + 250 - age) / 250);
-          if (s.country) { ctx.beginPath(); path(s.country); ctx.fillStyle = "rgba(254,210,23," + (0.66 * k) + ")"; ctx.fill(); }
+          if (s.country) { ctx.beginPath(); path(s.country); ctx.fillStyle = "rgba(254,210,23," + (0.66 * k) + ")"; ctx.fill(); ctx.strokeStyle = "rgba(255,236,150," + 0.9 * k + ")"; ctx.lineWidth = 1; ctx.stroke(); }
           const vis = d3.geoDistance(s.ll, center) < Math.PI / 2 - 0.08;
           const p = proj(s.ll);
           if (vis && p) {
-            const rr = (age % 1200) / 1200;
-            ctx.beginPath(); ctx.arc(p[0], p[1], 4 + rr * 26, 0, Math.PI * 2); ctx.strokeStyle = "rgba(254,210,23," + ((1 - rr) * 0.7 * k) + ")"; ctx.lineWidth = 1.5; ctx.stroke();
+            for (const lag of [0, 0.5]) {
+              const rr = (age / 1200 + lag) % 1; if (age < lag * 1200) continue;
+              ctx.beginPath(); ctx.arc(p[0], p[1], 4 + rr * 34, 0, Math.PI * 2); ctx.strokeStyle = "rgba(254,210,23," + ((1 - rr) * 0.7 * k) + ")"; ctx.lineWidth = 1.5; ctx.stroke();
+            }
+            shine(p[0], p[1], Math.min(30, R / 15), 0.7 * k);
             ctx.beginPath(); ctx.arc(p[0], p[1], 3.5, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.shadowColor = "#fed217"; ctx.shadowBlur = 16; ctx.fill(); ctx.shadowBlur = 0;
           }
           if (s.el) {
@@ -322,9 +365,19 @@
 
       /* rede de fundo */
       if (opts.network) {
-        ctx.beginPath(); LINKS.forEach(l => path({ type: "LineString", coordinates: l }));
-        ctx.strokeStyle = "rgba(254,210,23,.2)"; ctx.lineWidth = 0.8; ctx.stroke();
-        if (!reduced && arcs.length < (opts.arcs || 8) && now - lastArc > 1500) {
+        ctx.beginPath(); WEB.forEach(l => trace(ctx, l.pts, 0, l.pts.length - 1));
+        ctx.strokeStyle = "rgba(254,210,23,.24)"; ctx.lineWidth = 0.8; ctx.stroke();
+        if (!reduced) {
+          ctx.beginPath();
+          WEB.forEach((l, i) => {
+            const at = (now / l.ms + i * 0.37) % 1 * (l.pts.length - 1), n = Math.floor(at), a = lift(l.pts[n][0], l.pts[n][1]), b = lift(l.pts[n + 1][0], l.pts[n + 1][1]);
+            if (!a[2] || !b[2]) return;
+            const x = a[0] + (b[0] - a[0]) * (at - n), y = a[1] + (b[1] - a[1]) * (at - n);
+            ctx.moveTo(x + 1.3, y); ctx.arc(x, y, 1.3, 0, Math.PI * 2);
+          });
+          ctx.fillStyle = "#fff3b8"; ctx.fill();
+        }
+        if (!reduced && arcs.length < (opts.arcs || 8) && now - lastArc > 650) {
           lastArc = now; const n = netArc(center); if (n) arcs.push(n);
         }
       }
@@ -333,20 +386,39 @@
         const a = arcs[i]; if (!reduced) a.t += a.s;
         // a venda aparece onde o arco chega
         if (a.to && !a.hit && a.t >= 1) { a.hit = true; spawn(now, center, a.to); }
-        if (a.t > 1.35) { if (opts.network) { arcs.splice(i, 1); continue; } arcs[i] = newArc(-0.3); }
+        if (a.t >= 1.35) { if (opts.network) { arcs.splice(i, 1); continue; } arcs[i] = newArc(-0.3); }
+        if (opts.network) {
+          const n = a.pts.length - 1, end = Math.min(1, a.t) * n, last = Math.floor(end), out = Math.max(0, Math.min(1, (1.35 - a.t) / 0.35));
+          ctx.beginPath(); path({ type: "LineString", coordinates: a.pts.slice(0, last + 1).map(p => p[0]) });
+          ctx.strokeStyle = "rgba(254,210,23," + 0.13 * out + ")"; ctx.lineWidth = 1; ctx.stroke();
+          ctx.beginPath(); trace(ctx, a.pts, 0, last); ctx.strokeStyle = "rgba(254,210,23," + 0.34 * out + ")"; ctx.lineWidth = 1; ctx.stroke();
+          const tail = Math.max(0, Math.floor((a.t - 0.42) * n));
+          for (let q = tail; q < last; q += 2) {
+            const k = (q - tail + 2) / (0.42 * n);
+            ctx.beginPath(); trace(ctx, a.pts, q, Math.min(last, q + 2));
+            ctx.strokeStyle = "rgba(254,210,23," + 0.16 * k * k + ")"; ctx.lineWidth = 7 * k; ctx.stroke();
+            ctx.strokeStyle = "rgba(255," + Math.round(210 + 32 * k) + "," + Math.round(23 + 130 * k * k) + "," + Math.min(1, k * k) + ")"; ctx.lineWidth = 0.8 + 1.6 * k; ctx.stroke();
+          }
+          if (a.t < 0.3) { const w = a.t / 0.3, p = lift(a.a, 0); if (p[2]) { ctx.beginPath(); ctx.arc(p[0], p[1], 3 + w * 18, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,240,170," + (1 - w) * 0.8 + ")"; ctx.lineWidth = 1.2; ctx.stroke(); } }
+          if (a.t < 1) {
+            const u = lift(a.pts[last][0], a.pts[last][1]), v = lift(a.pts[last + 1][0], a.pts[last + 1][1]), x = u[0] + (v[0] - u[0]) * (end - last), y = u[1] + (v[1] - u[1]) * (end - last);
+            if (u[2] && v[2]) { shine(x, y, 17, 1); ctx.beginPath(); ctx.arc(x, y, 2.3, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill(); }
+          }
+          continue;
+        }
         const from = Math.max(0, a.t - 0.35), to = Math.min(1, a.t);
         if (to > 0 && from < 1) {
           const pts = []; const n = 40;
           for (let k = 0; k <= n; k++) pts.push(a.ip(from + (to - from) * k / n));
           ctx.beginPath(); path({ type: "LineString", coordinates: pts });
-          ctx.strokeStyle = opts.network ? "rgba(254,210,23,.85)" : "rgba(254,210,23,.78)";
-          ctx.lineWidth = opts.network ? 1.4 : 1.2; ctx.stroke();
+          ctx.strokeStyle = "rgba(254,210,23,.78)";
+          ctx.lineWidth = 1.2; ctx.stroke();
           const head = a.ip(to); const p = proj(head);
           if (p && d3.geoDistance(head, center) < Math.PI / 2) {
             ctx.fillStyle = "#fed217"; ctx.shadowColor = "#fed217"; ctx.shadowBlur = 14;
             ctx.beginPath(); ctx.arc(p[0], p[1], 2.4, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
-            // no hero a chegada solta uma onda (no globo de vendas quem faz isso é a venda)
-            if (!opts.network && a.t > 1) { const w = (a.t - 1) / 0.35; ctx.beginPath(); ctx.arc(p[0], p[1], 3 + w * 22, 0, Math.PI * 2); ctx.strokeStyle = "rgba(254,210,23," + (1 - w) * 0.8 + ")"; ctx.lineWidth = 1.3; ctx.stroke(); }
+            // no hero a chegada solta uma onda
+            if (a.t > 1) { const w = (a.t - 1) / 0.35; ctx.beginPath(); ctx.arc(p[0], p[1], 3 + w * 22, 0, Math.PI * 2); ctx.strokeStyle = "rgba(254,210,23," + (1 - w) * 0.8 + ")"; ctx.lineWidth = 1.3; ctx.stroke(); }
           }
         }
       }
@@ -355,6 +427,7 @@
       for (const k of KS) {
         const h = HB[k]; if (d3.geoDistance(h, center) > Math.PI / 2 - 0.05) continue;
         const p = proj(h);
+        if (opts.network) shine(p[0], p[1], Math.min(11, R / 42), 0.5);
         ctx.fillStyle = "rgba(254,210,23,.95)"; ctx.beginPath(); ctx.arc(p[0], p[1], 2, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = "rgba(254,210,23,.3)"; ctx.beginPath(); ctx.arc(p[0], p[1], 6 + pulse, 0, Math.PI * 2); ctx.stroke();
       }
@@ -364,6 +437,11 @@
       rim.addColorStop(0, "rgba(0,0,0,0)"); rim.addColorStop(1, opts.dim ? "rgba(254,210,23,.07)" : "rgba(254,210,23,.16)");
       ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = opts.dim ? "rgba(255,255,255,.04)" : "rgba(255,255,255,.1)"; ctx.lineWidth = 1; ctx.stroke();
+      if (opts.network) {
+        const top = ctx.createLinearGradient(0, CY - R, 0, CY - R * 0.25);
+        top.addColorStop(0, "rgba(255,240,170,.95)"); top.addColorStop(0.35, "rgba(254,210,23,.5)"); top.addColorStop(1, "rgba(254,210,23,0)");
+        ctx.strokeStyle = top; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(CX, CY, R, Math.PI, 0); ctx.stroke();
+      }
     }
     frame();
   }
@@ -371,7 +449,7 @@
   const heroMobile = matchMedia("(max-width:720px)").matches;
   globe(document.getElementById("horizon"), { rh: heroMobile ? 0.75 : 1.05, cx: 0.5, cy: heroMobile ? 1.4 : 1.42, dim: heroMobile ? 0.75 : 0.72, speed: 0.025, lat: -8, lon: -70, arcs: 12, mouse: true });
   // o globo de vendas fica bem abaixo da dobra: inicia na tarefa seguinte para não somar com o do hero
-  setTimeout(() => globe(document.getElementById("globe2"), { radius: 0.47, lat: 22, lon: -145, arcs: 4, speed: 0.045, scroll: true, salesEl: document.getElementById("sales"), flagsEl: document.querySelector(".flag-row"), drag: true, network: true }));
+  setTimeout(() => globe(document.getElementById("globe2"), { radius: 0.47, cy: 0.6 / 1.1, lat: 22, lon: -145, arcs: heroMobile ? 4 : 7, speed: 0.045, scroll: true, salesEl: document.getElementById("sales"), flagsEl: document.querySelector(".flag-row"), drag: true, network: true }));
 })();
 /* ===== MARQUEE sem buraco: clona até cobrir 2x e anima pela largura medida ===== */
 (function () {

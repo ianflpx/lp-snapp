@@ -118,8 +118,8 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 .va-pixel svg{position:absolute;inset:0;width:100%;height:100%}
 .va-pixel path{fill:none;stroke:var(--yellow);stroke-width:2;stroke-dasharray:4 7;vector-effect:non-scaling-stroke;opacity:.65;animation:signal .8s linear infinite}
 @keyframes signal{to{stroke-dashoffset:-11}}
-.va-core{position:relative;display:grid;place-items:center;width:68px;height:68px;border-radius:21px;background:var(--yellow);box-shadow:0 16px 28px -12px #000}
-.va-core img{width:27px;height:auto;filter:brightness(0)}
+.va-core{position:relative;display:grid;place-items:center;width:68px;height:68px;border-radius:21px;background:linear-gradient(160deg,#232326,#050506);box-shadow:inset 0 0 0 1.5px var(--yellow),0 16px 28px -12px #000,0 0 34px rgba(254,210,23,.3)}
+.va-core img{width:33px;height:auto}
 .va-core::before,.va-core::after{content:"";position:absolute;inset:0;border:1.5px solid var(--yellow);border-radius:inherit;animation:ping 2.4s var(--ease) infinite}
 .va-core::after{animation-delay:1.2s}
 @keyframes ping{from{opacity:.8}to{scale:2.1;opacity:0}}
@@ -135,7 +135,14 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 .flag-row span.more{padding-block:8px}
 .flag-row button.is-lit img,.flag-row button:is(:hover,:focus-visible) img{transform:translateY(-4px) scale(1.12);box-shadow:0 0 0 2px var(--yellow),0 8px 22px rgba(254,210,23,.4)}
 .flag-row button.is-lit small,.flag-row button:hover small{color:var(--ink)}
-.world .globe-wrap::before{content:"";position:absolute;left:50%;top:-8%;width:min(1240px,150vw);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,transparent 74%,rgba(254,210,23,.2) 83%,transparent 88%)}
+.world .globe-wrap::before{content:"";position:absolute;left:50%;top:calc(var(--sky)*1.08 - 8%);width:min(1240px,150vw);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,transparent 74%,rgba(254,210,23,.2) 83%,transparent 88%)}
+/* --sky: faixa a mais em cima do globo (10% da largura dele), para as conexões altas não saírem cortadas. O globo fica no
+   mesmo lugar: a margem desconta a faixa, a máscara anda junto e o cy do app.js conta com ela. */
+.world .globe-wrap{--sky:min(110px,15vw);height:calc(clamp(380px,60vw,720px) + var(--sky));margin-top:calc(36px - var(--sky));
+  -webkit-mask-image:linear-gradient(180deg,#000 calc(42% + var(--sky)*.58),rgba(0,0,0,.6) calc(70% + var(--sky)*.3),transparent 100%);mask-image:linear-gradient(180deg,#000 calc(42% + var(--sky)*.58),rgba(0,0,0,.6) calc(70% + var(--sky)*.3),transparent 100%)}
+.world .globe-wrap::after{height:48%}
+.world .globe-wrap #globe2{aspect-ratio:1/1.1}
+.world .flag-row{position:relative;z-index:3}
 .world .sale{left:0;top:0;animation:sale .5s var(--ease)}
 @keyframes sale{from{scale:.7}}
 
@@ -150,6 +157,7 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 .preco__rows li:nth-child(2),.preco__rows li:nth-child(2) .ico{transition-delay:.1s}.preco__rows li:nth-child(3),.preco__rows li:nth-child(3) .ico{transition-delay:.2s}.preco__rows li:nth-child(4),.preco__rows li:nth-child(4) .ico{transition-delay:.3s}.preco__rows li:nth-child(5),.preco__rows li:nth-child(5) .ico{transition-delay:.4s}
 .v3x .preco .sec-title{margin-bottom:var(--s6)}
 .v3x .preco__card{display:grid;grid-template-columns:1fr;align-content:start;gap:var(--s3);padding:var(--s5)}
+.v3x .preco__name img{box-sizing:content-box;height:17px;padding:7px 8px;border-radius:9px;background:#0a0a0b;filter:none}
 .v3x .preco__rate{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .v3x .preco__rate strong{font-size:clamp(44px,4vw,64px)}
 .v3x .preco__card--outros .preco__rate{column-gap:8px}
