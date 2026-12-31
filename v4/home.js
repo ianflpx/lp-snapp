@@ -1,4 +1,4 @@
-/* Acabamento da home: luz nos cards, cenas dos cards, medidor da taxa, barra do Explore, faixa de logos e o S do fim. */
+/* Acabamento da home: luz nos cards, cenas dos cards, medidor da taxa, faixa de logos e o S do fim. */
 (function () {
   "use strict";
   const $$ = (s, el = document) => [...el.querySelectorAll(s)], $ = (s, el = document) => el.querySelector(s);
@@ -9,7 +9,7 @@
     let ev = null;
     addEventListener("pointermove", e => {
       if (!ev) requestAnimationFrame(() => {
-        const card = ev.target.closest && ev.target.closest(".banner,.card,.preco__card,.calc,.explore-card,.endcta__card");
+        const card = ev.target.closest && ev.target.closest(".banner,.card,.preco__card,.calc,.endcta__card");
         if (card) {
           const r = card.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
           card.style.setProperty("--mx", x + "px"); card.style.setProperty("--my", y + "px");
@@ -30,6 +30,13 @@
     price.classList.add("is-waiting");
     new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); price.classList.remove("is-waiting"); } }, { threshold: .2 }).observe(price);
   }
+
+  // no computador os cards do Por que e o preço com o medidor cabem na tela: o bloco entra inteiro, sem esperar mais rolagem
+  if (matchMedia("(min-width:800px)").matches) $$("#por-que .cards,.preco__vs").forEach(el => new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    $$("[data-reveal]", el.parentNode).forEach(r => r.classList.add("is-in"));
+  }, { threshold: .35 }).observe(el));
 
   // medidor: a venda, os 3% do Snapp e o que sobra
   const calc = $("[data-calc]");
@@ -61,17 +68,6 @@
         })(t0);
       }, { threshold: .55 }).observe(calc);
     }
-  }
-
-  // barra do Explore
-  const sc = $("[data-explore]");
-  if (sc) {
-    const bar = document.createElement("span");
-    bar.className = "explore__bar"; bar.setAttribute("aria-hidden", "true"); bar.append(document.createElement("i"));
-    bar.style.setProperty("--count", $$("li.explore__item", sc).length);
-    $(".explore__nav").before(bar);
-    const sync = () => bar.style.setProperty("--x", (sc.scrollLeft / Math.max(1, sc.scrollWidth - sc.clientWidth)).toFixed(4));
-    sc.addEventListener("scroll", sync, { passive: true }); sync();
   }
 
   // a faixa de logos acelera com a rolagem e volta devagar ao ritmo normal

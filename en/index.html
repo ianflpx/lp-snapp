@@ -441,7 +441,7 @@ html.lenis:where(:not(.v3x *)),html.lenis body:where(:not(.v3x *)){height:auto}
 .hero .wrap:where(:not(.v3x *)),.hero .bg:where(:not(.v3x *)){will-change:transform,opacity}
 
 </style>
-<link rel="stylesheet" href="/v4/v3.css?v=5daff11d93">
+<link rel="stylesheet" href="/v4/v3.css?v=4e2733cd0c">
 <style>
 /* ── ajustes da v4 (os blocos .v3x vêm de /v4/v3.css, gerado da v3) ── */
 html{scroll-padding-top:112px}
@@ -491,26 +491,8 @@ html{scroll-padding-top:112px}
 /* mundo: as 13 bandeiras e o +180 cabem numa linha no desktop */
 .world .flag-row{gap:clamp(6px,1vw,14px)}
 
-/* Explore mais · checkout Stripe */
-.v3x .xc-stripe__wallets span{background:#111113}
-.v3x .xc-stripe__wallets svg{display:block;width:4.5em;height:1.5em;fill:#fff}
-.v3x .xc-stripe__card > span:first-child .ico{margin-left:0;color:#62626a}
-.v3x .xc-stripe__upsell{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.25em .5em;padding:.55em .7em;border-radius:.6em;background:var(--yellow-light);color:var(--on-yellow)}
-.v3x .xc-stripe__upsell-label{grid-column:1/-1;display:flex;align-items:center;gap:.4em;font-size:.8em;font-weight:600}
-.v3x .xc-stripe__upsell strong{font-size:1.35em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.v3x .xc-stripe__upsell small{color:inherit;font-size:.7em}
-.v3x .xc-stripe__methods i.is-on{display:flex;align-items:center;flex:none;width:4em;height:1.65em;padding-left:.45em;color:#fff}
-.v3x .xc-stripe__methods i.is-on::after{inset:.225em .225em auto auto;width:1.2em;height:1.2em;transform:none}
-.v3x .xc-stripe__methods .xc-stripe__wallet-mark{width:1.95em;height:1em;fill:currentColor}
-.v3x .xc-stripe__methods .ico{font-size:1.1em}
+
 @media not all and (min-width:800px){
-  .v3x .xc-stripe .xc-panel{top:1.05em;gap:.65em}
-  .v3x .xc-stripe__wallets span,.v3x .xc-stripe .ck__cta{height:2.8em}
-  .v3x .xc-stripe__card > span:first-child{height:2.7em}
-  .v3x .xc-stripe__receipt{inset:auto 2.3em .85em;z-index:1;width:auto;padding:0;border-radius:0;background:none;box-shadow:none;transform:none}
-  .v3x .xc-stripe__upsell{align-items:center}
-  .v3x .xc-stripe__upsell-label{grid-column:auto}
-  .v3x .xc-stripe__upsell strong{font-size:1.15em}
   /* upsell: a janela em foco fica no meio do card (a fileira anda igual, só muda o ponto de partida) */
   .v3x .up__row{left:calc((100cqw - 18em)/2)}
 }
@@ -573,16 +555,9 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
   .v3x .endcta .cta-btn{min-height:calc(68 * var(--u));padding:calc(10 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u)) calc(30 * var(--u));font-size:calc(19 * var(--u))}
   .v3x .endcta .cta-btn__go{width:calc(48 * var(--u));height:calc(48 * var(--u));font-size:calc(22 * var(--u))}
 }
-.guides{display:grid;gap:clamp(28px,6vw,100px);margin-top:var(--sec-gap)}
-.guides h2{font:600 clamp(26px,2.5vw,38px)/1.12 "Outfit",system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:22px}
-.guides ul{list-style:none}
-.guides a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;border-bottom:1px solid var(--line-2);font-size:clamp(17px,1.4vw,20px)}
-.guides a:hover,.guides a:focus-visible{color:var(--yellow)}
-.guides svg{width:20px;height:20px;stroke:var(--yellow);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:760px){.guides{grid-template-columns:1fr 1fr}}
 </style>
   <script src="/attribution.js?v=41e791a248" defer></script>
-<link rel="stylesheet" href="/v4/home.css?v=ad7d96905b">
+<link rel="stylesheet" href="/v4/home.css?v=70cce7d710">
 </head>
 <body>
 <div id="progress"></div>
@@ -1185,39 +1160,33 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
   <div class="cards">
     <article class="card" data-reveal style="--i:1">
       <div class="card__art" aria-hidden="true"><div class="va va-flow"><span class="va-tile"><svg class="ico"><use href="#i-card"/></svg></span><span class="va-rail"><i></i><i></i><i></i></span><span class="va-tile va-tile--bank"><svg class="ico"><use href="#i-bank"/></svg><em><svg class="ico"><use href="#i-check"/></svg></em></span></div></div>
-      <span class="ico-sq"><svg class="ico"><use href="#i-bank"/></svg></span>
       <h3 class="t-title">The money goes straight to your account</h3>
-      <p class="t-body card__text">Snapp never holds your sale. The money goes to your gateway account, on the gateway's own payout schedule.</p>
+      <p class="t-body card__text">Through your gateway, on its schedule.</p>
     </article>
     <article class="card" data-reveal style="--i:2">
       <div class="card__art" aria-hidden="true"><div class="va va-fee"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" pathLength="100"/><circle class="on" cx="100" cy="100" r="84" pathLength="100"/></svg><b>3%</b></div></div>
-      <span class="ico-sq"><svg class="ico"><use href="#i-percent"/></svg></span>
       <h3 class="t-title">No monthly fee</h3>
-      <p class="t-body card__text">You pay just 3% per approved sale. Declined or unpaid sales cost nothing.</p>
+      <p class="t-body card__text">Just 3% per approved sale.</p>
     </article>
     <article class="card" data-reveal style="--i:3">
       <div class="card__art" aria-hidden="true"><div class="va va-gates"><span style="--n:0"><svg viewBox="0 0 64 64"><use href="#logo-paypal"/></svg></span><span style="--n:1"><svg viewBox="0 0 64 64"><use href="#logo-stripe"/></svg></span><span style="--n:2"><svg viewBox="0 0 64 64"><use href="#logo-mercado-pago"/></svg></span><span style="--n:3"><svg viewBox="0 0 64 64"><use href="#logo-pagarme"/></svg></span><span style="--n:4"><svg viewBox="0 0 64 64"><use href="#logo-efi"/></svg></span></div></div>
-      <span class="ico-sq"><svg class="ico"><use href="#i-layers"/></svg></span>
       <h3 class="t-title">Multiple gateways on one offer</h3>
-      <p class="t-body card__text">Turn on more than one gateway for an offer and the buyer picks how to pay.</p>
+      <p class="t-body card__text">The buyer picks how to pay.</p>
     </article>
     <article class="card" data-reveal style="--i:4">
       <div class="card__art" aria-hidden="true"><div class="va va-mail"><span style="--n:0"><em><svg class="ico"><use href="#i-check"/></svg></em><i></i><i></i></span><span style="--n:1"><em><svg class="ico"><use href="#i-x"/></svg></em><i></i><i></i></span><span style="--n:2"><em><svg class="ico"><use href="#i-repeat"/></svg></em><i></i><i></i></span></div></div>
-      <span class="ico-sq"><svg class="ico"><use href="#i-send"/></svg></span>
       <h3 class="t-title"><span class="nw">Emails</span> with no extra tool</h3>
-      <p class="t-body card__text">Snapp sends the confirmation with the product, the decline notice and up to two cart reminders.</p>
+      <p class="t-body card__text">From purchase to abandoned cart.</p>
     </article>
     <article class="card" data-reveal style="--i:5">
       <div class="card__art" aria-hidden="true"><div class="va va-club"><span class="va-screen"><svg class="ico"><use href="#i-play"/></svg><i></i></span><span class="va-list"><span style="--n:0"><em><svg class="ico"><use href="#i-lock"/></svg><svg class="ico"><use href="#i-check"/></svg></em><i></i></span><span style="--n:1"><em><svg class="ico"><use href="#i-lock"/></svg><svg class="ico"><use href="#i-check"/></svg></em><i></i></span><span style="--n:2"><em><svg class="ico"><use href="#i-lock"/></svg><svg class="ico"><use href="#i-check"/></svg></em><i></i></span></span></div></div>
-      <span class="ico-sq"><svg class="ico"><use href="#i-play-screen"/></svg></span>
       <h3 class="t-title">A membership area in every account</h3>
-      <p class="t-body card__text">Build modules with lessons and files. Access unlocks on its own when the payment is approved.</p>
+      <p class="t-body card__text">Unlocked once the payment is approved.</p>
     </article>
     <article class="card" data-reveal style="--i:6">
       <div class="card__art" aria-hidden="true"><div class="va va-pixel"><svg viewBox="0 0 320 168" preserveAspectRatio="none"><path d="M160 84 58 42"/><path d="M160 84 262 42"/><path d="M160 84 58 126"/><path d="M160 84 262 126"/></svg><span class="va-core"><img src="/v4/images/logo-s-mark.svg" width="22" height="24" alt="" loading="lazy"></span><span class="va-node" style="--n:0"><img src="/v4/images/top/meta-icon.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span><span class="va-node" style="--n:1"><img src="/v4/images/top/tiktok-mini-icon.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span><span class="va-node" style="--n:2"><img src="/v4/images/top/google-ads-icon.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></span><span class="va-node" style="--n:3"><img src="/v4/images/top/taboola-icon.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span></div></div>
-      <span class="ico-sq"><svg class="ico"><use href="#i-target"/></svg></span>
       <h3 class="t-title">Pixel and Conversions API</h3>
-      <p class="t-body card__text">The checkout sends every purchase to Meta, TikTok, Google Ads and Taboola.</p>
+      <p class="t-body card__text">Meta, TikTok, Google Ads and Taboola.</p>
     </article>
   </div>
 </section>
@@ -1285,310 +1254,9 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
     <p class="calc__note">Based on the 3% starting fee. Your payment provider charges its own fee separately.</p>
   </div>
 
-  <h3 class="preco__more-title t-title">Also in every account</h3>
-  <ul class="preco__more">
-    <li>
-      <span class="ico-sq"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9a3 3 0 0 0 0 6v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V15a3 3 0 0 0 0-6z"/><path d="M14 8.5v1M14 11.5v1M14 14.5v1"/></svg></span>
-      <span><b>Discount codes</b><span class="t-small t-muted">With an expiry date and a usage limit.</span></span>
-    </li>
-    <li>
-      <span class="ico-sq"><svg class="ico"><use href="#i-globe"/></svg></span>
-      <span><b>Custom domain</b><span class="t-small t-muted">The checkout opens on your own domain.</span></span>
-    </li>
-    <li>
-      <span class="ico-sq"><svg class="ico"><use href="#i-layers"/></svg></span>
-      <span><b>Six checkout templates</b><span class="t-small t-muted">Switch layouts without rebuilding the offer.</span></span>
-    </li>
-    <li>
-      <span class="ico-sq"><svg class="ico" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 5-3 14"/></svg></span>
-      <span><b>Embedded checkout</b><span class="t-small t-muted">Inside your page, via iframe.</span></span>
-    </li>
-    <li>
-      <span class="ico-sq"><svg class="ico"><use href="#i-check"/></svg></span>
-      <span><b>Test purchase</b><span class="t-small t-muted">From payment to delivery, before you run ads.</span></span>
-    </li>
-    <li>
-      <span class="ico-sq"><svg class="ico"><use href="#i-bank"/></svg></span>
-      <span><b>Multiple accounts per gateway</b><span class="t-small t-muted">With most of them, you choose which account charges each offer.</span></span>
-    </li>
-  </ul>
-</section>
-
-<section class="section wide explore" id="explore" aria-labelledby="explore-titulo">
-  <h2 class="sec-title" id="explore-titulo" data-reveal>Explore more.</h2>
-  <div class="panel explore__panel" data-reveal="up">
-    <div class="explore__nav">
-      <button class="sq sq--line" type="button" aria-label="Previous card" aria-controls="explore-lista" data-explore-prev disabled><svg class="ico"><use href="#i-arrow-left"/></svg></button>
-      <button class="sq sq--line" type="button" aria-label="Next card" aria-controls="explore-lista" data-explore-next><svg class="ico"><use href="#i-arrow-right"/></svg></button>
-    </div>
-
-    <div class="explore__scroller" role="region" aria-label="Feature pages" tabindex="0" data-explore>
-      <ul class="explore__list" id="explore-lista">
-
-        <!-- 1 · Link de pagamento -->
-        <li class="explore__item">
-          <a class="explore-card" href="/en/payment-link" aria-labelledby="explore-c1">
-            <div class="xc xc--yellow" aria-hidden="true">
-              <div class="xc__art mk xc-link">
-                <div class="xc-link__sheet">
-                  <div class="ck__product xc-wide"><span class="ck__thumb"><svg class="ico"><use href="#i-play-screen"/></svg></span><span><span class="ck__name">Digital Planner</span><br><span class="ck__sub">One-time payment</span></span><span class="ck__price">$27</span></div>
-                  <div class="xc-link__field">
-                    <svg class="ico xc-wide"><use href="#i-lock"/></svg>
-                    <span class="xc-link__url">pay.snappcheckout.com/c/planner</span>
-                    <span class="xc-link__btn xc-press"><svg class="ico xc-wide"><use href="#i-copy"/></svg>Copy<span class="xc-done"><svg class="ico"><use href="#i-check"/></svg>Copied</span></span>
-                  </div>
-                  <div class="xc-link__pay xc-wide">
-                    <span class="ck__sub">The buyer pays with</span>
-                    <span class="xc-tile"><svg viewBox="0 0 32 22" aria-hidden="true"><rect x="1" y="1" width="30" height="20" rx="3.5" fill="#111113"/><rect x="5" y="5.5" width="6.5" height="5" rx="1.2" fill="#fed217"/><rect x="5" y="14.5" width="9" height="2" rx="1" fill="#fff" fill-opacity=".6"/><rect x="16" y="14.5" width="6" height="2" rx="1" fill="#fff" fill-opacity=".35"/></svg></span>
-                    <span class="xc-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#32BCAD" d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg></span>
-                    <span class="xc-tile"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#111113" d="M0 0h2v20h-2zM3 0h1v20h-1zM5 0h1v20h-1zM7 0h3v20h-3zM11 0h1v20h-1zM13 0h2v20h-2zM16 0h1v20h-1zM18 0h1v20h-1zM20 0h3v20h-3zM24 0h1v20h-1zM26 0h2v20h-2z"/></svg></span>
-                    <span class="xc-tile"><img class="xc-pp" src="/v4/images/PayPal_Logo_Icon_2014.svg" width="585" height="720" alt=""></span>
-                  </div>
-                </div>
-                <svg class="xc-link__wires xc-link__wires--v" viewBox="0 0 100 10" preserveAspectRatio="none" focusable="false"><path d="M50 0C50 7 25 3 25 10M50 0C50 7 75 3 75 10"/></svg>
-                <svg class="xc-link__wires xc-link__wires--h" viewBox="0 0 10 100" preserveAspectRatio="none" focusable="false"><path d="M0 50C6 50 4 10.4 10 10.4M0 50C5 50 5 36.8 10 36.8M0 50C5 50 5 63.2 10 63.2M0 50C6 50 4 89.6 10 89.6"/></svg>
-                <div class="xc-link__dest">
-                  <span class="chip chip--dark"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L15 19V5L7.5 9.5H4z"/><path d="M18.5 9.5a4 4 0 0 1 0 5"/></svg>Ad<svg class="ico xc-link__out xc-wide"><use href="#i-arrow-up-right"/></svg></span>
-                  <span class="chip chip--dark"><svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp<svg class="ico xc-link__out xc-wide"><use href="#i-arrow-up-right"/></svg></span>
-                  <span class="chip chip--dark"><svg class="ico"><use href="#i-instagram"/></svg>Instagram<svg class="ico xc-link__out xc-wide"><use href="#i-arrow-up-right"/></svg></span>
-                  <span class="chip chip--dark"><svg class="ico"><use href="#i-mail"/></svg>Email<svg class="ico xc-link__out xc-wide"><use href="#i-arrow-up-right"/></svg></span>
-                </div>
-              </div>
-            </div>
-            <div class="explore-card__bar">
-              <div class="explore-card__text">
-                <p class="t-mono explore-card__eyebrow">Payment link</p>
-                <h3 class="t-title explore-card__title" id="explore-c1">Payment links with a complete checkout</h3>
-              </div>
-              <span class="explore-card__more"><svg class="ico"><use href="#i-arrow-right"/></svg>See page</span>
-            </div>
-          </a>
-        </li>
-
-        <!-- 2 · Checkout para infoprodutos -->
-        <li class="explore__item">
-          <a class="explore-card" href="/en/checkout-for-digital-products" aria-labelledby="explore-c2">
-            <div class="xc xc--graphite" aria-hidden="true">
-              <div class="xc__art mk xc-fan">
-                <!-- curso, em dólar, no cartão -->
-                <div class="xc-fan__card xc-fan__card--a ck">
-                  <div class="xc-fan__strip"><span class="ck__thumb"><svg class="ico"><use href="#i-play-screen"/></svg></span><span class="ck__name">Photography Course</span><span class="ck__price">$27</span></div>
-                  <div class="ck__field"><span>Email</span><span class="ck__input"><svg class="ico"><use href="#i-mail"/></svg><span class="xc-wide">email@example.com</span></span></div>
-                  <div class="ck__field"><span>Card</span><span class="ck__input"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>•••• 4242<svg class="ico"><use href="#i-lock"/></svg></span></div>
-                  <span class="ck__cta">Pay $27</span>
-                </div>
-                <!-- e-book, em real, no Pix -->
-                <div class="xc-fan__card xc-fan__card--b ck">
-                  <div class="ck__product"><span class="ck__thumb"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v14H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/></svg></span><span><span class="ck__name">Recipe E-book</span><br><span class="ck__sub">One-time payment</span></span><span class="ck__price">R$ 97</span></div>
-                  <div class="ck__pay"><span>Card</span><span class="is-on">Pix</span><span>Boleto</span></div>
-                  <div class="xc-fan__pix">
-                    <svg class="xc-fan__qr" viewBox="-1.5 -1.5 24 24" focusable="false"><path d="M0 0h7v1h-7zM9 0h1v1h-1zM14 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h3v1h-3zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM14 2h1v1h-1zM16 2h3v1h-3zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM11 3h2v1h-2zM14 3h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h7v1h-7zM8 7h1v1h-1zM10 7h3v1h-3zM2 8h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM15 8h1v1h-1zM20 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM1 10h1v1h-1zM3 10h2v1h-2zM6 10h1v1h-1zM13 10h7v1h-7zM1 11h2v1h-2zM12 11h4v1h-4zM17 11h2v1h-2zM20 11h1v1h-1zM1 12h1v1h-1zM6 12h2v1h-2zM11 12h5v1h-5zM17 12h1v1h-1zM19 12h2v1h-2zM11 13h3v1h-3zM17 13h1v1h-1zM19 13h2v1h-2zM0 14h7v1h-7zM8 14h2v1h-2zM11 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM11 15h2v1h-2zM14 15h1v1h-1zM19 15h1v1h-1zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h3v1h-3zM20 16h1v1h-1zM0 17h1v1h-1zM2 17h3v1h-3zM6 17h1v1h-1zM8 17h2v1h-2zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h3v1h-3zM14 18h3v1h-3zM19 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM17 19h3v1h-3zM0 20h7v1h-7zM9 20h1v1h-1zM11 20h1v1h-1zM17 20h1v1h-1z"/></svg>
-                    <span><b>Pay with Pix</b><small>Point your camera or copy the code</small><span class="xc-fan__copy"><svg class="ico"><use href="#i-copy"/></svg>Copy code</span></span>
-                  </div>
-                  <p class="ck__secure">Waiting for payment</p>
-                </div>
-                <!-- assinatura, em euro, cobrança mensal -->
-                <div class="xc-fan__card xc-fan__card--c ck">
-                  <div class="ck__product"><span class="ck__thumb"><svg class="ico"><use href="#i-repeat"/></svg></span><span><span class="ck__name">Monthly coaching</span><br><span class="ck__sub">Billed monthly</span></span><span class="ck__price">€25/month</span></div>
-                  <div class="ck__field xc-wide"><span>Email</span><span class="ck__input xc-fan__focus"><svg class="ico"><use href="#i-mail"/></svg>email@example.com<i></i></span></div>
-                  <span class="ck__cta">Subscribe</span>
-                  <p class="ck__secure"><svg class="ico"><use href="#i-lock"/></svg>Secure payment</p>
-                </div>
-              </div>
-            </div>
-            <div class="explore-card__bar">
-              <div class="explore-card__text">
-                <p class="t-mono explore-card__eyebrow">Digital products</p>
-                <h3 class="t-title explore-card__title" id="explore-c2">Checkout for digital products, in Brazil and abroad</h3>
-              </div>
-              <span class="explore-card__more"><svg class="ico"><use href="#i-arrow-right"/></svg>See page</span>
-            </div>
-          </a>
-        </li>
-
-        <!-- 3 · Personalização do checkout -->
-        <li class="explore__item">
-          <a class="explore-card" href="/en/customize-checkout" aria-labelledby="explore-c3">
-            <div class="xc xc--yellow-light" aria-hidden="true">
-              <div class="xc__art mk xc-cust">
-                <div class="xc-sheet xc-cust__editor xc-wide">
-                  <p class="xc-cust__label">Banner</p>
-                  <div class="xc-cust__upload"><span class="xc-cust__thumb"></span><span><b>banner.png</b><small>1200 × 300 · 84 KB</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M12 15V5M8 9l4-4 4 4M5 19h14"/></svg></div>
-                  <p class="xc-cust__label">Fields</p>
-                  <ul class="xc-cust__list">
-                    <li><i class="xc-cust__ico"><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></svg></i>Phone<i class="xc-switch is-on"></i></li>
-                    <li><i class="xc-cust__ico"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10.5a6 6 0 0 1 12 0C18 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg></i>Address<i class="xc-switch is-on"></i></li>
-                    <li><i class="xc-cust__ico"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/></svg></i>Birth date<i class="xc-switch xc-cust__flip"></i></li>
-                  </ul>
-                  <div class="xc-cust__color"><span>Button color</span><span class="xc-cust__hex"><i></i>#FED217</span></div>
-                </div>
-                <svg class="xc-cust__wires xc-wide" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path d="M0 29C50 29 50 25.2 100 25.2M0 63.4C50 63.4 50 50.5 100 50.5M0 92H100"/></svg>
-                <div class="xc-panel ck xc-cust__preview">
-                  <div class="xc-cust__banner"><b>Planner Week</b><i></i><i></i></div>
-                  <div class="xc-cust__fields">
-                    <div class="ck__field"><span>Phone</span><span class="ck__input"><img class="xc-cust__flag" src="/v4/images/flags/br.png" width="80" height="56" alt="" loading="lazy">+55 11 98765-4321</span></div>
-                    <div class="ck__field"><span>ZIP code</span><span class="ck__input">01310-100</span></div>
-                    <div class="ck__field xc-cust__birth"><span>Date of birth</span><span class="ck__input"><span>12/04/1990</span></span></div>
-                  </div>
-                  <span class="ck__cta">Pay $27</span>
-                </div>
-              </div>
-            </div>
-            <div class="explore-card__bar">
-              <div class="explore-card__text">
-                <p class="t-mono explore-card__eyebrow">Customization</p>
-                <h3 class="t-title explore-card__title" id="explore-c3">A checkout that looks like your brand: colors, banners and fields</h3>
-              </div>
-              <span class="explore-card__more"><svg class="ico"><use href="#i-arrow-right"/></svg>See page</span>
-            </div>
-          </a>
-        </li>
-
-        <!-- 4 · Área de membros -->
-        <li class="explore__item">
-          <a class="explore-card" href="/en/membership-area" aria-labelledby="explore-c4">
-            <div class="xc xc--gray" aria-hidden="true">
-              <div class="xc__art mk xc-mem">
-                <div class="dev-browser xc-mem__win">
-                  <div class="dev-browser__bar"><span class="dev-browser__dots"><i></i><i></i><i></i></span><span class="dev-browser__url"><svg class="ico"><use href="#i-lock"/></svg>members.example.com</span></div>
-                  <div class="xc-mem__app">
-                    <div class="xc-mem__top xc-wide"><b>Membership area</b><small class="xc-mem__live"><i class="xc-dot"></i>Access unlocked</small><span class="is-on">Lessons</span><span>Files</span><span>Shopping</span><i>A</i></div>
-                    <div class="xc-mem__side xc-wide">
-                      <span class="is-on"><b>Module 1</b><small>2 of 4 lessons</small><i style="--p:0.5"></i></span>
-                      <span><b>Module 2</b><small>0 of 3 lessons</small><i></i></span>
-                      <span><b>Module 3</b><small>0 of 5 lessons</small><i></i></span>
-                    </div>
-                    <div class="xc-mem__player">
-                      <svg class="xc-mem__cover" viewBox="0 0 140 64" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><pattern id="explore-grade" width="20" height="16" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="16" height="12" rx="2.5"/></pattern></defs><rect width="140" height="64" fill="url(#explore-grade)"/><rect class="is-on" x="22" y="34" width="16" height="12" rx="2.5"/><rect class="is-on" x="82" y="2" width="16" height="12" rx="2.5"/><rect class="is-on" x="102" y="34" width="16" height="12" rx="2.5"/></svg>
-                      <span class="xc-mem__now"><small>Module 1 · Lesson 2</small><b>Plan your week</b></span>
-                      <span class="xc-mem__play"><svg class="ico"><use href="#i-play"/></svg></span>
-                      <span class="xc-mem__time">05:12<i><i></i></i>11:30</span>
-                    </div>
-                    <div class="xc-mem__files xc-wide">
-                      <small>Lesson files</small>
-                      <span><i>PDF</i><b>Weekly planner</b><small>2.4 MB</small><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>
-                      <span><i>XLS</i><b>Goal tracker</b><small>180 KB</small><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>
-                      <small>Up next</small>
-                      <span><i><svg class="ico"><use href="#i-play"/></svg></i><b>Lesson 3 · Monthly goals</b><small>08:40</small></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="explore-card__bar">
-              <div class="explore-card__text">
-                <p class="t-mono explore-card__eyebrow">Membership area</p>
-                <h3 class="t-title explore-card__title" id="explore-c4">A membership area that unlocks when the sale is approved</h3>
-              </div>
-              <span class="explore-card__more"><svg class="ico"><use href="#i-arrow-right"/></svg>See page</span>
-            </div>
-          </a>
-        </li>
-
-        <!-- 5 · Chargeback -->
-        <li class="explore__item">
-          <a class="explore-card" href="/en/chargebacks" aria-labelledby="explore-c5">
-            <div class="xc xc--yellow-deep" aria-hidden="true">
-              <div class="xc__art mk xc-disp">
-                <span class="chip chip--dark xc-status xc-wide"><svg class="ico"><use href="#i-check"/></svg>Response ready</span>
-                <div class="xc-panel ck xc-disp__case">
-                  <div class="xc-disp__head">
-                    <span class="xc-disp__avatar">A</span>
-                    <span><span class="ck__name">Ana Souza</span><br><span class="ck__sub">Digital Planner · $27</span></span>
-                    <span class="xc-disp__due">Respond within 4 days</span>
-                  </div>
-                  <p class="xc-disp__reason"><span>Reason</span>Product not received</p>
-                  <ul class="xc-disp__checks">
-                    <li style="--n: 0"><i><svg class="ico"><use href="#i-check"/></svg></i>Purchase email delivered</li>
-                    <li style="--n: 1"><i><svg class="ico"><use href="#i-check"/></svg></i>Logged into the membership area</li>
-                    <li style="--n: 2"><i><svg class="ico"><use href="#i-check"/></svg></i>Opened 3 lessons</li>
-                    <li style="--n: 3"><i><svg class="ico"><use href="#i-check"/></svg></i>Paid with 3D Secure</li>
-                  </ul>
-                  <div class="xc-disp__meter"><span>Evidence strength</span><span class="xc-disp__bar"><i style="--n: 0"></i><i style="--n: 1"></i><i style="--n: 2"></i></span><b>Strong</b></div>
-                </div>
-                <div class="xc-sheet xc-disp__doc xc-wide">
-                  <div class="xc-disp__pdf"><i>PDF</i><span><b>Dispute evidence file</b><small>Receipt, emails and access logs</small></span></div>
-                  <div class="xc-disp__ai">
-                    <span class="xc-disp__ai-label"><svg class="ico"><use href="#i-ai"/></svg>Response written by AI</span>
-                    <p>“The customer received the purchase email and opened 3 lessons in the member area.”</p>
-                  </div>
-                  <span class="ck__cta xc-press">Send to Stripe<span class="xc-done"><svg class="ico"><use href="#i-check"/></svg>Evidence sent</span></span>
-                </div>
-              </div>
-            </div>
-            <div class="explore-card__bar">
-              <div class="explore-card__text">
-                <p class="t-mono explore-card__eyebrow">Disputes</p>
-                <h3 class="t-title explore-card__title" id="explore-c5">Chargebacks with a response ready to send</h3>
-              </div>
-              <span class="explore-card__more"><svg class="ico"><use href="#i-arrow-right"/></svg>See page</span>
-            </div>
-          </a>
-        </li>
-
-        <!-- 6 · Webhooks -->
-        <li class="explore__item">
-          <a class="explore-card" href="/en/webhooks" aria-labelledby="explore-c6">
-            <div class="xc xc--graphite" aria-hidden="true">
-              <div class="xc__art mk xc-hook">
-                <div class="xc-sheet ck xc-hook__form xc-wide">
-                  <p class="ck__name">New webhook</p>
-                  <div class="ck__field"><span>Webhook URL</span><span class="ck__input"><svg class="ico"><use href="#i-lock"/></svg>your-system.com/webhook</span></div>
-                  <div class="xc-hook__opt"><span>Subscription events</span><i class="xc-switch is-on"></i></div>
-                  <div class="xc-hook__opt"><span>Refunds and chargebacks</span><i class="xc-switch is-on"></i></div>
-                </div>
-                <svg class="xc-hook__wire xc-wide" viewBox="0 0 45 10" focusable="false"><path d="M3 5H42"/><circle cx="3" cy="5" r="3"/><circle cx="42" cy="5" r="3"/></svg>
-                <div class="xc-panel ck xc-hook__log">
-                  <div class="xc-hook__top"><b>Events</b><span class="ck__sub">Today</span></div>
-                  <ul class="xc-hook__rows">
-                    <li><code>purchase.approved</code><small>14:32</small><span class="xc-hook__st"><i class="xc-dot"></i>Success</span></li>
-                    <li><code>subscription.renewed</code><small>14:18</small><span class="xc-hook__st"><i class="xc-dot"></i>Success</span></li>
-                    <li><code>cart.abandoned</code><small>14:05</small><span class="xc-hook__st xc-hook__st--retry"><i class="xc-dot"></i>Retrying</span><span class="xc-hook__st xc-hook__st--ok"><i class="xc-dot"></i>Success</span></li>
-                    <li><code>purchase.refunded</code><small>13:51</small><span class="xc-hook__st"><i class="xc-dot"></i>Success</span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div class="explore-card__bar">
-              <div class="explore-card__text">
-                <p class="t-mono explore-card__eyebrow">Webhooks</p>
-                <h3 class="t-title explore-card__title" id="explore-c6">Webhooks for every sale, renewal and refund</h3>
-              </div>
-              <span class="explore-card__more"><svg class="ico"><use href="#i-arrow-right"/></svg>See page</span>
-            </div>
-          </a>
-        </li>
-
-      </ul>
-    </div>
-  </div>
 </section>
 
 </div>
-
-<nav class="wrap guides" aria-label="Snapp guides">
-  <div>
-    <h2>How to sell with Snapp</h2>
-    <ul>
-      <li><a href="/en/sell-ebooks">Sell ebooks<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-      <li><a href="/en/sell-online-courses">Sell online courses<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-      <li><a href="/en/sell-coaching">Sell coaching<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-      <li><a href="/en/recurring-payment-links">Recurring payments<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-      <li><a href="/en/embedded-checkout">Embedded checkout<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-    </ul>
-  </div>
-  <div>
-    <h2>Checkout tools</h2>
-    <ul>
-      <li><a href="/en/order-bump">Order bump<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-      <li><a href="/en/one-click-upsell">One-click upsell<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-      <li><a href="/en/abandoned-cart-recovery">Cart recovery<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-      <li><a href="/en/checkout-ab-testing">Checkout A/B testing<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-      <li><a href="/en/custom-checkout-domain">Custom domain<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-      <li><a href="/en/discount-codes">Discount codes<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-    </ul>
-  </div>
-</nav>
 
 <!-- ============ INTEGRAÇÕES ============ -->
 <section id="integracoes" class="integ4">
@@ -1676,7 +1344,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </div>
-    <div class="footer__col">
+    <div class="footer__col footer__col--wide">
       <h2 class="t-mono">Features</h2>
       <ul>
         <li><a href="/en/payment-link">Payment link</a></li>
@@ -1695,6 +1363,27 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
         <li><a href="/en/webhooks">Webhooks</a></li>
         <li><a href="/en/pricing">Pricing and fees</a></li>
         <!-- guias --><!-- /guias -->
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="t-mono">Checkout tools</h2>
+      <ul>
+        <li><a href="/en/order-bump">Order bump</a></li>
+        <li><a href="/en/one-click-upsell">One-click upsell</a></li>
+        <li><a href="/en/abandoned-cart-recovery">Cart recovery</a></li>
+        <li><a href="/en/checkout-ab-testing">Checkout A/B testing</a></li>
+        <li><a href="/en/custom-checkout-domain">Custom domain</a></li>
+        <li><a href="/en/discount-codes">Discount codes</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="t-mono">How to sell with Snapp</h2>
+      <ul>
+        <li><a href="/en/sell-ebooks">Sell ebooks</a></li>
+        <li><a href="/en/sell-online-courses">Sell online courses</a></li>
+        <li><a href="/en/sell-coaching">Sell coaching</a></li>
+        <li><a href="/en/recurring-payment-links">Recurring payments</a></li>
+        <li><a href="/en/embedded-checkout">Embedded checkout</a></li>
       </ul>
     </div>
     <div class="footer__col">
@@ -1857,7 +1546,7 @@ const step=()=>{if(document.hidden)return;i=(i+1)%seq.length;
   seq[i].forEach((k,j)=>{if(k!==want[j])setTimeout(()=>swap(j,k),j*140)})};
 setTimeout(()=>{step();setInterval(step,2400)},1500)})();
 </script>
-<script src="/v4/v3.en.js?v=eab45d008b"></script>
-<script src="/v4/home.js?v=39a27f717f"></script>
+<script src="/v4/v3.en.js?v=aab11f2398"></script>
+<script src="/v4/home.js?v=2b7d477022"></script>
 </body>
 </html>
