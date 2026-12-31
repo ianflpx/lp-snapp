@@ -1,7 +1,0 @@
-<svg width="130" height="130" viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="130" height="130" rx="30" fill="#0B0B0B"/>
-  <g transform="translate(65 65) skewX(-12) translate(-65 -65)">
-    <path d="M40 40 L90 90" stroke="#fff" stroke-width="15" stroke-linecap="square"/>
-    <path d="M90 40 L40 90" stroke="#fff" stroke-width="15" stroke-linecap="square"/>
-  </g>
-</svg>

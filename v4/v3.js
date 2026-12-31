@@ -105,14 +105,14 @@
       });
     }, { rootMargin: "0px 0px -28% 0px" });
     items.forEach(function (el) { io.observe(el); });
-    // coreografia dos banners: toca com quase metade do card na tela, enquanto ele ainda abre, para ninguém ver o
-    // card parado e vazio
-    var OPEN_MS = 350, steps = [];
+    // coreografia dos banners: só toca com a maior parte do card na tela (60% dele, ou 60% da tela se ele for
+    // mais alto que ela) e depois que ele terminou de abrir, para ninguém perder o começo nem a parte de baixo
+    var OPEN_MS = 450, steps = [];
     for (var s = 0; s <= 20; s++) steps.push(s / 20);
     var play = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var b = e.target;
-        if (e.intersectionRect.height < Math.min(e.boundingClientRect.height, innerHeight) * 0.45) return;
+        if (e.intersectionRect.height < Math.min(e.boundingClientRect.height, innerHeight) * 0.6) return;
         play.unobserve(b);
         show(b);
         setTimeout(function () { b.classList.add("is-play"); }, Math.max(0, b.__openAt + OPEN_MS - performance.now()));
@@ -326,6 +326,91 @@
   });
 })();
 
+/* ═════════ 01-hero ═════════ */
+/* ── Hero: entrada ao carregar e a cena em loop (o pedido no chat cria o checkout, o celular recebe o pagamento) ──
+   O HTML já é o quadro final. Sem V3 ou com "reduzir movimento" o loop não roda e ele fica como está.
+   Todas as esperas são do V3.chat (chat.wait), que segura na pausa e fora da tela. */
+(function () {
+  "use strict";
+  var V3 = window.V3;
+  var hero = document.querySelector(".hero");
+  if (!hero) return;
+
+  // A entrada do hero é só CSS (ver 01-hero.css): aparece no primeiro quadro, sem depender deste script.
+
+  var scene = hero.querySelector("[data-hero]");
+  if (!scene || !V3 || !V3.chat || V3.reduced.matches) return;
+  var $ = function (s) { return scene.querySelector(s); };
+  var email = $("[data-hero-email]"), card = $("[data-hero-card]"), bump = $("[data-hero-bump]");
+  var total = $("[data-hero-total]"), cta = $("[data-hero-cta]");
+  var chat = V3.chat($("[data-chat]"));
+  var pause = scene.parentNode.querySelector(".pause");
+  var wait = function (ms) { return chat.wait(ms); };
+  // os textos do quadro final vêm do HTML, para não existirem em dois lugares
+  var mail = email.textContent, cardNo = card.textContent;
+  var SC = {
+    user: "Cria um checkout para o Planner Digital por US$ 27, com order bump do Guia Rápido por US$ 7.",
+    tools: [["get_payment_methods", "Stripe e PayPal"], ["create_offer", "Planner Digital · US$ 27 + order bump"]],
+    reply: "Pronto. O checkout do <b>Planner Digital</b> está no ar por <b>US$ 27</b>, com o Guia Rápido como order bump.",
+    card: {
+      title: "Checkout criado", status: "Ativo",
+      rows: [["Oferta", "Planner Digital"], ["Preço", "US$ 27"], ["Order bump", "Guia Rápido +US$ 7"], ["Pagamento", "Stripe + PayPal"]],
+      link: "pay.snappcheckout.com/c/planner",
+    },
+  };
+
+  // campo que ganha foco e é preenchido; pula o que a composição esconde (no retrato não há campo de cartão)
+  async function fill(el, text, ms) {
+    if (!el.offsetParent) return;
+    el.parentNode.classList.add("is-focus");
+    await wait(280);
+    if (ms) for (var i = 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await wait(ms); }
+    else el.textContent = text; // preenchimento automático: entra de uma vez
+    await wait(320);
+    el.parentNode.classList.remove("is-focus");
+  }
+  // toque: o dedo encosta, a peça aperta; quem chama troca o estado logo depois
+  function tap(el) { el.classList.add("is-tap"); return wait(200); }
+
+  async function loop() {
+    try {
+      await wait(1000); // o palco termina de entrar antes de a história começar
+      for (;;) {
+        // tudo em branco: a cena está escondida (antes do 1º ciclo ou em .is-out) enquanto volta ao começo
+        scene.classList.remove("is-live", "is-sold");
+        email.textContent = card.textContent = "";
+        bump.classList.remove("is-on", "is-tap");
+        total.classList.remove("is-up");
+        cta.classList.remove("is-ok", "is-busy", "is-tap");
+
+        var done = chat.play(SC, function (step) { if (step === "card") scene.classList.add("is-live"); });
+        scene.classList.add("is-run");    // o play já esvaziou a conversa: a cena aparece vazia, com o celular em esqueleto
+        scene.classList.remove("is-out");
+        if (!(await done)) return;
+        await wait(1640);                 // o conector se desenha e o checkout sai do esqueleto, bloco a bloco
+        await fill(email, mail, 80);
+        await fill(card, cardNo);
+        await tap(bump);
+        bump.classList.add("is-on");
+        total.classList.add("is-up");
+        await wait(1080);
+        await tap(cta);
+        cta.classList.add("is-busy");
+        await wait(1000);
+        cta.classList.replace("is-busy", "is-ok");
+        await wait(560);
+        scene.classList.add("is-sold");
+        await wait(3400);
+        scene.classList.add("is-out");    // tudo o que é da história some junto, sem piscar
+        await wait(480);
+      }
+    } catch (e) { /* chat.wait rejeita se outra execução assumir o chat: o loop só termina */ }
+  }
+
+  if (pause) pause.hidden = false;
+  loop();
+})();
+
 /* ═════════ 16-banner-ia ═════════ */
 /* ── Banner IA por chat: três pedidos de exemplo que rodam na janela do Claude ── */
 (function () {
@@ -433,6 +518,25 @@
       e.preventDefault();
       select(tabs[(to + tabs.length) % tabs.length], true);
     });
+  });
+})();
+
+/* ═════════ 11-banner-bump ═════════ */
+/* Banner Order bump: depois da coreografia de entrada, cada novo hover repete a queda do +US$ 7 no botão
+   (o voo e o pulo do botão, reaproveitando as animações do CSS a partir do início do voo). */
+(function () {
+  "use strict";
+  var fly = document.querySelector(".bp__fly");
+  var cta = document.querySelector(".bp__cta");
+  var banner = fly && fly.closest(".banner");
+  if (!banner || !cta) return;
+  var ready = false;
+  cta.addEventListener("animationend", function (e) { if (e.animationName === "bp-pulse") ready = true; });
+  banner.addEventListener("pointerenter", function () {
+    var anims = fly.getAnimations().concat(cta.getAnimations());
+    if (!ready || !anims.length) return;
+    var t0 = fly.getAnimations()[0].effect.getTiming().delay;
+    anims.forEach(function (a) { a.currentTime = t0; a.play(); });
   });
 })();
 
