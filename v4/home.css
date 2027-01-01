@@ -73,16 +73,30 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 .va .ico{fill:none;stroke:currentColor}
 @media (hover:hover){.v3x .card:hover .va{scale:1.16}}
 .va:not(.is-live) *,.va:not(.is-live) *::before,.va:not(.is-live) *::after{animation-play-state:paused!important}
-/* 1 · do cartão para a conta */
-.va-tile{position:relative;display:grid;place-items:center;width:74px;height:74px;border-radius:22px;background:#2a2a2e;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 28px -12px #000;color:#fff;font-size:32px}
-.va-tile--bank{background:var(--yellow);color:#111;animation:bank 2.4s var(--ease) infinite}
-.va-tile em{position:absolute;right:-9px;top:-9px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#3ecf72;color:#07140b;font-size:16px;box-shadow:0 0 0 4px #17171a}
-.va-rail{position:relative;width:104px;height:2px;margin-inline:10px;background:linear-gradient(90deg,rgba(255,255,255,.4) 50%,transparent 0) 0 0/10px 2px}
-.va-rail i{position:absolute;left:0;top:-10px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#ffe770,#e0b400);box-shadow:inset 0 0 0 2px #fff3b0,0 4px 10px rgba(0,0,0,.5);color:#5a4700;font:700 13px/1 "Outfit",sans-serif;opacity:0;animation:coin 2.4s cubic-bezier(.5,0,.4,1) infinite}
-.va-rail i::before{content:"$"}
-.va-rail i:nth-child(2){animation-delay:.8s}.va-rail i:nth-child(3){animation-delay:1.6s}
-@keyframes coin{0%{translate:-6px 0;opacity:0;scale:.6}18%{opacity:1;scale:1}80%{opacity:1;scale:1}100%{translate:88px 0;opacity:0;scale:.6}}
-@keyframes bank{0%,26%,60%,93%,100%{scale:1}31%,64%,97%{scale:1.07}}
+/* 1 · a venda sai do cartão e entra na conta */
+.va :is(b,small,.va-sale>span){white-space:nowrap}
+.va-card{position:relative;flex:none;overflow:hidden;width:96px;height:63px;border-radius:11px;rotate:-7deg;background:radial-gradient(90% 120% at 12% 0,#fff0a0,transparent 55%),linear-gradient(150deg,#fed217,#e9bd00);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 18px 28px -12px #000;color:#111113}
+.va-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);transform:translateX(-110%);animation:va-glint 6s var(--ease) infinite}
+.va-card i{position:absolute;left:11px;top:13px;width:17px;height:13px;border-radius:3.5px;background:linear-gradient(#111113 0 0) 50% 50%/100% 1px no-repeat,linear-gradient(#111113 0 0) 50% 50%/1px 100% no-repeat,#fff6cf;box-shadow:0 0 0 1px #111113}
+.va-card .ico{position:absolute;right:9px;top:11px;font-size:17px;stroke-width:2}
+.va-card b{position:absolute;left:11px;bottom:10px;font:600 10px/1 "Outfit",sans-serif;letter-spacing:.08em}
+.va-wire{position:relative;flex:none;width:30px;height:20px;margin-inline:2px}
+.va-wire svg{display:block;width:100%;height:100%;overflow:visible}
+.va-wire path{fill:none;stroke:var(--yellow);stroke-width:2;stroke-dasharray:4 7;opacity:.65;animation:signal .8s linear infinite}
+.va-wire i{position:absolute;left:0;top:6px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(254,210,23,.45),0 0 16px 4px rgba(254,210,23,.7);opacity:0;animation:va-pay 2s -.6s cubic-bezier(.5,0,.4,1) infinite}
+.va-acct{position:relative;flex:none;width:154px;height:138px;border-radius:15px;background:#fff;box-shadow:0 22px 34px -16px #000;color:#111113;overflow:hidden}
+.va-acct__h{display:flex;align-items:center;gap:8px;height:40px;padding-inline:10px;border-bottom:1px solid #ececef;font:600 12px/1 "Outfit",sans-serif}
+.va-acct__h em{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#111113;color:var(--yellow);font-size:14px;animation:va-bank 2s -.6s var(--ease) infinite}
+.va-sale{position:absolute;inset:45px 6px auto;display:flex;align-items:center;gap:6px;height:27px;padding-inline:6px;border-radius:8px;font:500 10.5px/1 "Outfit",sans-serif;transform:translateY(calc(var(--n)*29px));animation:va-sale 6s calc(var(--n)*-2s - .6s) var(--ease) infinite}
+.va-sale::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--yellow);opacity:0;animation:va-fresh 6s calc(var(--n)*-2s - .6s) var(--ease) infinite}
+.va-sale em{flex:none;display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#3ecf72;color:#07140b;font-size:9px}
+.va-sale em .ico{stroke-width:3.5}
+.va-sale b{margin-left:auto;font-weight:700}
+@keyframes va-glint{0%,60%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+@keyframes va-pay{0%{translate:-4px 0;opacity:0}20%,80%{opacity:1}100%{translate:28px 0;opacity:0}}
+@keyframes va-bank{0%,30%,100%{scale:1}12%{scale:1.14}}
+@keyframes va-sale{0%{transform:translateY(-14px);opacity:0}7%,27%{transform:none;opacity:1}33%,60%{transform:translateY(29px);opacity:1}66%,90%{transform:translateY(58px);opacity:1}94%,100%{transform:translateY(72px);opacity:0}}
+@keyframes va-fresh{0%,22%{opacity:1}30%,100%{opacity:0}}
 /* 2 · cem riscos, três são a taxa */
 .va-fee svg{width:158px;height:158px;rotate:-90deg}
 .va-fee circle{fill:none;stroke:#46464d;stroke-width:15;stroke-dasharray:.42 .58}
@@ -99,30 +113,58 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 @keyframes pick-ring{0%,25%,100%{opacity:0}5%,20%{opacity:1}}
 @media (hover:hover){.v3x .card:hover .va-gates span{margin-inline:0}}
 /* 4 · confirmação, recusa e lembrete */
-.va-mail{transform-style:preserve-3d}
-.va-mail span{position:absolute;display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:center;width:214px;padding:14px;border-radius:15px;background:#fff;box-shadow:0 18px 30px -14px #000;animation:mail 6s calc(var(--n)*-2s) var(--ease) infinite}
-.va-mail em{grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#111113;color:var(--yellow);font-size:20px}
-.va-mail i{height:8px;border-radius:9px;background:#d4d4d9}
-.va-mail i:first-of-type{width:72%;background:#111113}
-@keyframes mail{0%{transform:translate3d(0,44px,0) scale(.8);opacity:0}8%,33%{transform:translate3d(0,20px,3px);opacity:1}41%,66%{transform:translate3d(0,-10px,2px) scale(.91);filter:brightness(.68);opacity:1}74%,96%{transform:translate3d(0,-36px,1px) scale(.82);filter:brightness(.42);opacity:1}100%{transform:translate3d(0,-52px,0) scale(.76);filter:brightness(.3);opacity:0}}
-/* 5 · a aula destrava */
-.va-club{gap:14px}
-.va-screen{position:relative;display:grid;place-items:center;width:136px;height:100px;border-radius:17px;background:linear-gradient(150deg,#ffe05c,#e8bc00);color:#111;font-size:34px;box-shadow:0 18px 30px -14px #000}
+.va-msg{--y:calc(17px - var(--n)*18px);position:absolute;display:grid;grid-template-columns:auto 1fr;column-gap:10px;width:244px;padding:0 12px 12px;border-radius:15px;background:#fff;color:#111113;box-shadow:0 20px 32px -16px #000;overflow:hidden;transform:translateY(var(--y)) scale(calc(1 - var(--n)*.08));z-index:calc(3 - var(--n));opacity:calc(1.4 - var(--n)*.4);animation:va-mail 6s calc(var(--n)*-2s - .6s) var(--ease) infinite,va-order 6s calc(var(--n)*-2s - .6s) step-end infinite}
+.va-msg::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#3b3b42;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);opacity:min(1,var(--n));animation:va-shade 6s calc(var(--n)*-2s - .6s) var(--ease) infinite}
+.va-msg__top{grid-column:1/3;display:grid;place-items:center;height:25px;margin:0 -12px 11px;background:var(--yellow);font:700 11px/1 "Outfit",sans-serif;opacity:calc(1 - var(--n));animation:va-strip 6s calc(var(--n)*-2s - .6s) infinite}
+.va-msg em{grid-row:2/4;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#111113;color:var(--yellow);font-size:18px}
+.va-msg b{align-self:end;font:700 12px/1.2 "Outfit",sans-serif;letter-spacing:-.01em;text-align:left}
+.va-msg small{font:400 10.5px/1.3 "Outfit",sans-serif;color:#66666d;text-align:left}
+.va-msg__cta{grid-column:1/3;display:grid;place-items:center;height:27px;margin-top:11px;border-radius:8px;background:#111113;color:#fff;font:600 11px/1 "Outfit",sans-serif}
+@keyframes va-mail{0%{transform:translate3d(0,46px,3px) scale(.94);opacity:0}3%{opacity:1}8%,31%{transform:translate3d(0,17px,3px);opacity:1}38%,61%{transform:translate3d(0,-1px,2px) scale(.92);opacity:1}69%,95%{transform:translate3d(0,-19px,1px) scale(.84);opacity:.6}100%{transform:translate3d(0,-30px,0) scale(.79);opacity:0}}
+/* ordem por z-index: o Safari ignora a profundidade 3D aqui */
+@keyframes va-order{0%{z-index:3}33.3%{z-index:2}66.6%{z-index:1}95%{z-index:0}}
+@keyframes va-strip{0%,30%{opacity:1}31.5%,100%{opacity:0}}
+/* o e-mail antigo escurece e recolhe antes de o novo entrar, para os textos não se misturarem */
+@keyframes va-shade{0%,30%{opacity:0}33%,100%{opacity:1}}
+/* 5 · a venda é aprovada e as aulas destravam */
+.va-win{display:grid;grid-template-columns:134px 1fr;gap:8px;width:270px;padding:0 8px 8px;border-radius:15px;background:#232327;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 22px 34px -16px #000;translate:0 -6px}
+.va-win__bar{grid-column:1/3;position:relative;display:flex;align-items:center;gap:4px;height:25px;margin:0 -8px;padding-inline:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.va-win__bar i{width:5px;height:5px;border-radius:50%;background:#55555c}
+.va-win__bar b{position:absolute;inset:0;display:grid;place-items:center;color:#b9b9c0;font:500 10px/1 "Outfit",sans-serif}
+.va-screen{position:relative;height:100px;border-radius:10px;background:radial-gradient(80% 90% at 10% 0,#ffe76f,transparent 65%),linear-gradient(150deg,#fed217,#e9bd00);color:#111113;overflow:hidden}
+.va-screen b{position:absolute;left:10px;top:10px;font:700 11px/1 "Outfit",sans-serif}
+/* as folhas do planner, como na capa do checkout */
+.va-screen u{position:absolute;right:9px;top:30px;width:36px;height:46px}
+.va-screen u::before,.va-screen u::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:0 6px 14px -5px rgba(0,0,0,.45)}
+.va-screen u::before{rotate:-14deg;translate:-11px 2px;background:#d4d4d9}
+.va-screen u::after{rotate:8deg;background:linear-gradient(#111113 0 0) 6px 8px/15px 4px no-repeat,linear-gradient(#d4d4d9 0 0) 6px 16px/24px 3px no-repeat,linear-gradient(#d4d4d9 0 0) 6px 22px/18px 3px no-repeat,#fff}
+.va-screen em{position:absolute;left:28px;top:54px;display:grid;place-items:center;width:34px;height:34px;margin:-17px;border-radius:50%;background:#111113;color:var(--yellow);font-size:17px;box-shadow:0 8px 16px -6px rgba(0,0,0,.6);animation:va-press 6s var(--ease) infinite}
 .va-screen .ico{fill:currentColor}
-.va-screen i{position:absolute;inset:auto 13px 12px;height:5px;border-radius:9px;background:rgba(10,10,11,.22);overflow:hidden}
-.va-screen i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#111;transform-origin:0;animation:watch 6s linear infinite}
-.va-list{display:grid;gap:8px}
-.va-list span{display:flex;align-items:center;gap:9px;width:112px;padding:6px;border-radius:10px;background:#2a2a2e}
-.va-list em{position:relative;flex:none;width:18px;height:18px;border-radius:6px;background:#48484f;color:#fff;animation:unlock 6s calc(var(--n)*.9s) var(--ease) infinite}
-.va-list em::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--yellow);opacity:0;animation:lock-on 6s calc(var(--n)*.9s) infinite}
-.va-list .ico{position:absolute;inset:3px;width:12px;height:12px;stroke-width:3}
-.va-list .ico:first-child{animation:lock-off 6s calc(var(--n)*.9s) infinite}
-.va-list .ico:last-child{color:#111;opacity:0;animation:lock-on 6s calc(var(--n)*.9s) infinite}
-.va-list i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.3)}
-@keyframes watch{0%{transform:translateX(-100%)}90%,100%{transform:none}}
-@keyframes unlock{0%,14%,26%,100%{scale:1}19%{scale:1.3}}
-@keyframes lock-off{0%,14%,100%{opacity:1}18%,95%{opacity:0}}
-@keyframes lock-on{0%,14%,100%{opacity:0}18%,95%{opacity:1}}
+.va-screen i{position:absolute;inset:auto 8px 8px;height:4px;border-radius:9px;background:rgba(17,17,19,.25);overflow:hidden}
+.va-screen i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#111113;transform:translateX(-40%);animation:va-watch 6s linear infinite}
+.va-list{display:grid;gap:5px}
+.va-list>span{display:flex;align-items:center;gap:7px;padding-inline:7px;border-radius:8px;background:#323237;color:#fff}
+.va-list b{font:500 11px/1 "Outfit",sans-serif}
+.va-list small{margin-left:auto;color:#9a9aa2;font:400 9.5px/1 "Outfit",sans-serif;font-variant-numeric:tabular-nums}
+.va-list em{position:relative;flex:none;width:17px;height:17px;border-radius:5.5px;background:#4b4b52;color:#fff;animation:va-unlock 6s calc(var(--n)*.3s) var(--ease) infinite}
+.va-list em::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--yellow);animation:va-lock-on 6s calc(var(--n)*.3s) infinite both}
+.va-list .ico{position:absolute;inset:3px;width:11px;height:11px;stroke-width:3}
+.va-list .ico:first-child{opacity:0;animation:va-lock-off 6s calc(var(--n)*.3s) infinite both}
+.va-list .ico:last-child{color:#111113;animation:va-lock-on 6s calc(var(--n)*.3s) infinite both}
+.va-toast{position:absolute;left:50%;bottom:14px;display:flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:99px;background:#fff;box-shadow:0 0 0 3px #17171a,0 14px 22px -8px #000;color:#111113;translate:-50% 0;animation:va-toast 6s var(--ease) infinite both}
+.va-toast em{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#3ecf72;color:#07140b;font-size:11px}
+.va-toast .ico{stroke-width:3}
+.va-toast b{font:600 11px/1 "Outfit",sans-serif}
+@keyframes va-toast{0%,11%{transform:translateY(16px) scale(.9);opacity:0}18%,92%{transform:none;opacity:1}100%{transform:translateY(8px) scale(.96);opacity:0}}
+@keyframes va-unlock{0%,22%,36%,100%{scale:1}28%{scale:1.28}}
+@keyframes va-lock-off{0%,22%,100%{opacity:1}23%,99%{opacity:0}}
+@keyframes va-lock-on{0%,22%,100%{opacity:0}23%,99%{opacity:1}}
+@keyframes va-press{0%,42%,52%,100%{scale:1}47%{scale:.86}}
+@keyframes va-watch{0%,48%{transform:translateX(-100%)}94%,100%{transform:translateX(-35%)}}
+/* três colunas em tela estreita: a cena encolhe junto com o card */
+@media (min-width:800px) and (max-width:1180px){.v3x .card .va:is(.va-flow,.va-mail,.va-club){scale:.94}}
+@media (min-width:800px) and (max-width:1023px){.v3x .card .va:is(.va-flow,.va-mail,.va-club){scale:.8}}
+@media (min-width:800px) and (max-width:899px){.v3x .card .va:is(.va-flow,.va-mail,.va-club){scale:.68}}
 /* 6 · a compra avisa os quatro */
 .va-pixel svg{position:absolute;inset:0;width:100%;height:100%}
 .va-pixel path{fill:none;stroke:var(--yellow);stroke-width:2;stroke-dasharray:4 7;vector-effect:non-scaling-stroke;opacity:.65;animation:signal .8s linear infinite}
@@ -250,8 +292,6 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 }
 @media (prefers-reduced-motion:reduce){
   .va *,.va ::before,.va ::after,.ia__link *,.ia__link ::after,.hero .scroll-cue::after,.world .sale{animation:none!important}
-  .va-rail i:nth-child(2){left:42px;opacity:1}
-  .va-mail span{transform:translateY(calc(20px - var(--n)*26px)) scale(calc(1 - var(--n)*.09));z-index:calc(3 - var(--n))}
   .va-gates span:nth-child(2){box-shadow:0 0 0 3px var(--yellow)}
   .v3x :is(.banner,.card,.calc) *{transition:none}
 }
