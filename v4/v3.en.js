@@ -46,8 +46,19 @@
     top.type = "button";
     top.className = "totop";
     top.setAttribute("aria-label", "Back to top");
-    top.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    // anel de 40 marcas = quanto da página já foi lido; no meio, a seta em duas faces, com o rastro embaixo
+    top.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><defs>' +
+      '<linearGradient id="totop-core" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#ffe770"/><stop offset=".5" stop-color="#fed217"/><stop offset="1" stop-color="#ebc000"/></linearGradient>' +
+      '<clipPath id="totop-clip"><circle cx="32" cy="32" r="20"/></clipPath>' +
+      '<mask id="totop-read" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><circle class="totop__read" cx="32" cy="32" r="26.5" pathLength="1"/></mask></defs>' +
+      '<g class="totop__ring"><circle class="totop__ticks" cx="32" cy="32" r="26.5" pathLength="120"/>' +
+      '<g mask="url(#totop-read)"><circle class="totop__ticks totop__ticks--on" cx="32" cy="32" r="26.5" pathLength="120"/></g>' +
+      '<circle class="totop__head" cx="58.5" cy="32" r="2.5"/></g>' +
+      '<circle cx="32" cy="32" r="20" fill="url(#totop-core)"/><circle class="totop__rim" cx="32" cy="32" r="19.5"/>' +
+      '<g clip-path="url(#totop-clip)"><g class="totop__fly"><path d="M32 17.5 22 38l10-4.5z" fill="#0a0a0b"/><path d="M32 17.5 42 38l-10-4.5z" fill="#3a3a40"/>' +
+      '<path class="totop__trail" d="m26 42.5 6-2.8 6 2.8"/><path class="totop__trail" d="m28 47 4-1.9 4 1.9"/></g></g></svg>';
     top.addEventListener("click", function () {
+      top.setAttribute("data-launch", "");
       if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.4 });
       else scrollTo({ top: 0, behavior: reduced.matches ? "auto" : "smooth" });
       top.blur();
@@ -67,6 +78,8 @@
         nav.toggleAttribute("data-hidden", far && !up && !nav.hasAttribute("data-open") && !nav.contains(doc.activeElement));
         last = y;
       }
+      if (top.hasAttribute("data-show")) top.style.setProperty("--read", Math.min(1, y / (root.scrollHeight - innerHeight)).toFixed(4));
+      else top.removeAttribute("data-launch");
     }
   })();
 
