@@ -175,37 +175,20 @@ button:not(:disabled), [role="button"], summary {cursor: pointer;}
 .v3x .nav[data-hidden] {transform: translateY(-100%);}
 .v3x .totop {--read: 0;
   position: fixed; right: var(--s4); bottom: var(--s4); z-index: 55;
-  width: 64px; height: 64px; border-radius: 50%; cursor: pointer;
+  width: 56px; height: 56px; border-radius: 50%; cursor: pointer;
   background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line-strong), 0 14px 28px -10px rgba(0, 0, 0, 0.6);
-  opacity: 0; visibility: hidden; transform: translateY(16px) scale(0.8); pointer-events: none;
-  transition: opacity 0.25s var(--ease), visibility 0.25s, transform 0.45s var(--ease-out);}
+  opacity: 0; visibility: hidden; transform: translateY(16px); pointer-events: none;
+  transition: opacity 0.25s var(--ease), visibility 0.25s, transform 0.3s var(--ease-out);}
 .v3x .totop[data-show] {opacity: 1; visibility: visible; transform: none; pointer-events: auto;}
-.v3x .totop[data-show]:active {transform: scale(0.94);}
 .v3x .totop svg {display: block; width: 100%; height: 100%; fill: none;}
-.v3x .totop__ring {transform-origin: 32px 32px; transform: rotate(-210deg); transition: transform 0.8s var(--ease-out);}
-.v3x .totop[data-show] .totop__ring {transform: rotate(-90deg);}
-.v3x .totop__ticks {stroke: rgba(255, 255, 255, 0.24); stroke-width: 4; stroke-dasharray: 1 2;}
-.v3x .totop__ticks--on {stroke: var(--yellow);}
-.v3x .totop__read {stroke: #fff; stroke-width: 6; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--read));}
-.v3x .totop__head {fill: #fff; transform-origin: 32px 32px; transform: rotate(calc(var(--read) * 360deg));}
-.v3x .totop__rim {stroke: rgba(255, 255, 255, 0.4);}
-.v3x .totop__trail {stroke: var(--on-yellow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.6;}
-.v3x .totop__trail + .totop__trail {opacity: 0.3;}
-@media (prefers-reduced-motion: no-preference) {
-  .v3x .totop[data-show] .totop__trail {animation: totop-trail 1.2s var(--ease) 3;}
-  .v3x .totop[data-show] .totop__trail + .totop__trail {animation-delay: -0.2s;}
-  .v3x .totop[data-launch] .totop__fly {animation: totop-fly 0.6s var(--ease) 3;}
-}
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .v3x .totop:not([data-launch]):hover .totop__fly {animation: totop-fly 0.6s var(--ease);}
-}
-@media (prefers-reduced-motion: reduce) {.v3x .totop, .v3x .totop__ring {transition: none;}}
-@keyframes totop-trail {50% {opacity: 1;}}
-@keyframes totop-fly {
-  45% {transform: translateY(-38px); animation-timing-function: step-end;}
-  46% {transform: translateY(38px); animation-timing-function: var(--ease-out);}
-}
+.v3x .totop__track {stroke: var(--line-strong); stroke-width: 2;}
+.v3x .totop__read {stroke: var(--yellow); stroke-width: 2; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--read));
+  transform-origin: 28px 28px; transform: rotate(-90deg);}
+.v3x .totop__core {fill: var(--yellow); transition: fill 0.2s var(--ease);}
+.v3x .totop:hover .totop__core {fill: var(--yellow-light);}
+.v3x .totop__arrow {transition: transform 0.3s var(--ease-out);}
+.v3x .totop:hover .totop__arrow {transform: translateY(-2px);}
+@media (prefers-reduced-motion: reduce) {.v3x .totop, .v3x .totop__arrow {transition: none;}}
 .v3x .nav__bar {position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
   min-height: var(--nav-h); padding: 0 var(--s3) 0 var(--s7);
   border-radius: var(--r-mdu);
