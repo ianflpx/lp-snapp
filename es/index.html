@@ -452,7 +452,6 @@ html{scroll-padding-top:112px}
   background:linear-gradient(180deg,#fff 0%,#d9d9dd 55%,#8d8d95 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* IA por chat: entre 800 e ~920px os chips passavam por baixo da janela do chat; quebram linha antes dela */
-@media (min-width:800px){.v3x .ia__chips{flex-wrap:wrap;max-width:calc(44cqw - var(--s5) - 16px)}}
 /* IA por chat: a janela escura entra junto com o card; com o fade atrasado da mídia o card abria claro e vazio e o chat piscava por cima */
 .js-motion .v3x #ia:not(.is-in) > .banner__media{opacity:1}
 
@@ -557,7 +556,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
 }
 </style>
   <script src="/attribution.js?v=41e791a248" defer></script>
-<link rel="stylesheet" href="/v4/home.css?v=6c6b05e6bc">
+<link rel="stylesheet" href="/v4/home.css?v=2f7e166313">
 </head>
 <body>
 <div id="progress"></div>
@@ -825,11 +824,13 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
   <p class="banner__text">Pídele a Claude o a ChatGPT y la IA crea ofertas y te muestra tus ventas.</p>
   <div class="banner__media">
     <div class="ia" data-ia>
+      <div class="ia__side">
       <div class="ia__link" aria-hidden="true"><span><img src="/v4/images/top/claude-icon.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></span><span><img src="/v4/images/top/chatgpt-icon.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></span><i></i><span class="ia__snapp"><img src="/v4/images/logo-s-mark.svg" width="22" height="24" alt="" loading="lazy"></span></div>
       <div class="ia__chips" role="group" aria-label="Pedidos de ejemplo">
         <button class="ia__chip" type="button" aria-pressed="true">Ventas de hoy</button>
         <button class="ia__chip" type="button" aria-pressed="false">Crear oferta</button>
         <button class="ia__chip" type="button" aria-pressed="false">Mejor order bump</button>
+      </div>
       </div>
 
       <div class="chatwin" data-chat>

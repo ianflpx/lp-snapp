@@ -42,20 +42,23 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 .v3x .banner--gray{background:linear-gradient(160deg,#fafafb,#e2e2e6)}
 .v3x .banner__label .ico-sq{transition:rotate .6s var(--ease),scale .6s var(--ease)}
 @media (hover:hover){.v3x .banner:hover .banner__label .ico-sq{rotate:-8deg;scale:1.14}}
-/* IA: os assistentes ligados à conta */
+/* IA: um painel só, com os assistentes ligados à conta em cima e os pedidos embaixo; fecha com a base do chat */
+.v3x .ia__side{display:contents}
 .v3x .ia__link{display:none}
-@media (min-width:1000px){
-  .v3x .ia__link{position:absolute;left:var(--s5);top:calc(118 * var(--u));display:flex;align-items:center}
-  .v3x .ia__link span{display:grid;place-items:center;width:calc(76 * var(--u));aspect-ratio:1;border-radius:27%;background:#fff;box-shadow:0 1px 0 #fff inset,0 18px 30px -14px rgba(10,10,11,.38),0 0 0 1px rgba(10,10,11,.06);transition:translate .7s var(--ease),rotate .7s var(--ease)}
-  .v3x .ia__link span:first-child{rotate:-7deg}
-  .v3x .ia__link span:nth-child(2){rotate:6deg;margin-left:calc(-12 * var(--u))}
-  .v3x .ia__link img{width:52%;height:auto}
+@media (min-width:800px){
+  .v3x .ia__side{position:absolute;left:var(--s5);top:calc(18 * var(--u));bottom:var(--s5);width:calc(44cqw - var(--s5) - 20px);display:flex;flex-direction:column;padding:8px;border-radius:calc(12 * var(--u));background:rgba(255,255,255,.72);box-shadow:0 0 0 1px rgba(10,10,11,.07),0 24px 40px -32px rgba(10,10,11,.4)}
+  .v3x .ia__link{flex:1;display:flex;align-items:center;justify-content:center;gap:calc(10 * var(--u));padding-inline:calc(20 * var(--u))}
+  .v3x .ia__link span{flex:none;display:grid;place-items:center;width:calc(68 * var(--u));aspect-ratio:1;border-radius:27%;background:#fff;box-shadow:0 0 0 1px rgba(10,10,11,.08),0 14px 24px -14px rgba(10,10,11,.35);transition:translate .6s var(--ease)}
+  .v3x .ia__link img{width:50%;height:auto}
   .v3x .ia__link .ia__snapp{background:#111113}
-  .v3x .ia__link .ia__snapp img{width:38%}
-  .v3x .ia__link>i{width:calc(96 * var(--u));height:2px;margin-inline:calc(8 * var(--u));background:linear-gradient(90deg,#0a0a0b 50%,transparent 0) 0 0/10px 2px;opacity:.55;animation:dash 0.7s linear infinite}
-  @keyframes dash{to{background-position:10px 0}}
-  .v3x #ia:hover .ia__link span:first-child{translate:-4px -4px;rotate:-12deg}
-  .v3x #ia:hover .ia__link span:nth-child(2){translate:4px -2px;rotate:11deg}
+  .v3x .ia__link .ia__snapp img{width:40%}
+  .v3x .ia__link>i{position:relative;flex:1;height:10px;overflow:hidden;background:linear-gradient(90deg,rgba(10,10,11,.34) 50%,transparent 0) 0 50%/10px 2px repeat-x}
+  .v3x .ia__link>i::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 5px 50%,var(--yellow) 4px,#0a0a0b 4.3px 5px,transparent 5.3px);animation:ia-go 2.4s var(--ease) infinite}
+  @keyframes ia-go{from{transform:translateX(-10px)}80%,to{transform:translateX(100%)}}
+  .v3x .ia__chips{position:static;flex:none;flex-direction:column;gap:4px}
+  .v3x .ia__chip{min-height:max(40px,calc(46 * var(--u)));padding-inline:calc(16 * var(--u));border-radius:calc(8 * var(--u));box-shadow:none}
+  .v3x .ia__chip::after{content:"";width:.5em;height:.5em;margin-left:auto;border:solid currentColor;border-width:1.5px 1.5px 0 0;rotate:45deg;opacity:.35;transition:translate .3s var(--ease),opacity .3s var(--ease)}
+  .v3x .ia__chip:is(:hover,[aria-pressed="true"])::after{translate:3px 0;opacity:1}
 }
 
 /* ───────── Por que vender: cada card ganha uma cena ───────── */
@@ -249,7 +252,7 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
   body::before{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .va *,.va ::before,.va ::after,.ia__link *,.hero .scroll-cue::after,.world .sale{animation:none!important}
+  .va *,.va ::before,.va ::after,.ia__link *,.ia__link ::after,.hero .scroll-cue::after,.world .sale{animation:none!important}
   .va-rail i:nth-child(2){left:42px;opacity:1}
   .va-mail span{transform:translateY(calc(20px - var(--n)*26px)) scale(calc(1 - var(--n)*.09));z-index:calc(3 - var(--n))}
   .va-gates span:nth-child(2){box-shadow:0 0 0 3px var(--yellow)}
