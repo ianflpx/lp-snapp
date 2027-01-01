@@ -78,11 +78,12 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 /* 1 · a venda entra na conta */
 .va b{white-space:nowrap}
 .va-flow>*{grid-area:1/1}
-.va-card{position:relative;width:calc(224*var(--p));height:calc(142*var(--p));border-radius:calc(20*var(--p));translate:0 calc(-74*var(--p));background:radial-gradient(90% 120% at 12% 0,#fff0a0,transparent 55%),linear-gradient(150deg,#fed217,#e9bd00);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:#111113;animation:va-drop 2.8s infinite}
-.va-card i{position:absolute;left:calc(22*var(--p));top:calc(24*var(--p));width:calc(36*var(--p));height:calc(27*var(--p));border-radius:calc(7*var(--p));background:linear-gradient(#111113 0 0) 50% 50%/100% 1.5px no-repeat,linear-gradient(#111113 0 0) 50% 50%/1.5px 100% no-repeat,#fff6cf;box-shadow:0 0 0 1.5px #111113}
-.va-card .ico{position:absolute;right:calc(18*var(--p));top:calc(20*var(--p));width:calc(34*var(--p));height:calc(34*var(--p));stroke-width:2}
-.va-card b{position:absolute;right:calc(22*var(--p));top:calc(66*var(--p));font:600 calc(15*var(--p))/1 "Outfit",sans-serif;letter-spacing:.1em}
-.va-acct{position:relative;z-index:1;width:calc(284*var(--p));height:calc(164*var(--p));padding:calc(20*var(--p));border-radius:calc(28*var(--p));translate:0 calc(62*var(--p));background:linear-gradient(180deg,#fff,#ececef);box-shadow:0 calc(-10*var(--p)) calc(26*var(--p)) calc(-12*var(--p)) rgba(0,0,0,.55),0 calc(34*var(--p)) calc(50*var(--p)) calc(-24*var(--p)) #000;color:#111113}
+.va-card{position:relative;width:calc(256*var(--p));height:calc(161*var(--p));border-radius:calc(18*var(--p));translate:0 calc(-75*var(--p));overflow:hidden;color:#fff;animation:va-drop 2.8s infinite}
+.va-card img{display:block;width:100%;height:100%}
+/* reflexo que atravessa o cartão enquanto ele está parado */
+.va-card::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.3) 50%,transparent 62%);transform:translateX(-100%);animation:va-shine 2.8s infinite}
+.va-card b{position:absolute;left:calc(18*var(--p));top:calc(112*var(--p));font:600 calc(15*var(--p))/1 "Outfit",sans-serif;letter-spacing:.1em}
+.va-acct{position:relative;z-index:1;width:calc(284*var(--p));height:calc(164*var(--p));padding:calc(20*var(--p));border-radius:calc(28*var(--p));translate:0 calc(69*var(--p));background:linear-gradient(180deg,#fff,#ececef);box-shadow:0 calc(-10*var(--p)) calc(26*var(--p)) calc(-12*var(--p)) rgba(0,0,0,.55),0 calc(34*var(--p)) calc(50*var(--p)) calc(-24*var(--p)) #000;color:#111113}
 .va-acct__h{display:flex;align-items:center;gap:calc(10*var(--p));font:600 calc(17*var(--p))/1 "Outfit",sans-serif}
 .va-acct__h em{display:grid;place-items:center;width:calc(36*var(--p));height:calc(36*var(--p));border-radius:calc(11*var(--p));background:#111113;color:var(--yellow)}
 .va-acct__h .ico{width:58%;height:58%}
@@ -91,30 +92,26 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 .va-sum{display:block;height:calc(66*var(--p));margin-top:calc(20*var(--p));overflow:hidden;font:700 calc(58*var(--p))/calc(66*var(--p)) "Outfit",sans-serif;letter-spacing:-.045em;-webkit-mask:linear-gradient(transparent,#000 16% 84%,transparent);mask:linear-gradient(transparent,#000 16% 84%,transparent)}
 .va-sum>span{display:grid;animation:va-sum 8.4s var(--ease) infinite}
 .va-sum b{font-weight:inherit}
-@keyframes va-drop{0%{transform:translateY(-22%) scale(.94);opacity:0}16%,64%{transform:none;opacity:1}84%,100%{transform:translateY(92%);opacity:1}}
+@keyframes va-drop{0%{transform:translateY(-22%) scale(.94);opacity:0}16%,64%{transform:none;opacity:1}84%,100%{transform:translateY(89%);opacity:1}}
+@keyframes va-shine{0%,20%{transform:translateX(-100%)}56%,100%{transform:translateX(100%)}}
 @keyframes va-sum{0%,25%{transform:none}33%,58%{transform:translateY(-25%)}66%,91%{transform:translateY(-50%)}99%,100%{transform:translateY(-75%)}}
 @keyframes va-ok{0%,76%,100%{scale:1}86%{scale:1.22}}
 /* 2 · o comprador escolhe: o gateway da vez vem para a frente */
 .va-gates>span{grid-area:1/1;position:relative;width:calc(164*var(--p));height:calc(164*var(--p));border-radius:28%;box-shadow:0 calc(30*var(--p)) calc(46*var(--p)) calc(-18*var(--p)) #000;animation:va-turn 8s calc(var(--n)*-2s) var(--ease) infinite}
 .va-gates>span>svg{display:block;width:100%;height:100%}
 .va-gates>span::after{content:"";position:absolute;inset:calc(-7*var(--p));border:calc(3*var(--p)) solid var(--yellow);border-radius:30%;box-shadow:0 0 calc(40*var(--p)) rgba(254,210,23,.45);animation:va-pick 8s calc(var(--n)*-2s) infinite}
-.va-gates em{position:absolute;right:calc(-18*var(--p));top:calc(-18*var(--p));display:grid;place-items:center;width:calc(46*var(--p));height:calc(46*var(--p));border-radius:50%;background:var(--yellow);box-shadow:0 0 0 calc(5*var(--p)) #17171a;color:#111113;animation:va-pick 8s calc(var(--n)*-2s) infinite}
-.va-gates em .ico{width:56%;height:56%;stroke-width:3}
 /* paradas: frente, esquerda, fundo e direita */
 .va-gates>span:nth-child(1){z-index:3}
 .va-gates>span:nth-child(2){transform:translateX(-84%) scale(.62);z-index:2}
 .va-gates>span:nth-child(3){transform:scale(.4);opacity:0}
 .va-gates>span:nth-child(4){transform:translateX(84%) scale(.62);z-index:2}
-.va-gates>span:not(:first-child)::after,.va-gates>span:not(:first-child) em{opacity:0}
+.va-gates>span:not(:first-child)::after{opacity:0}
 @keyframes va-turn{0%,17%{transform:none;opacity:1;z-index:3}25%,42%{transform:translateX(-84%) scale(.62);opacity:1;z-index:2}50%,67%{transform:scale(.4);opacity:0;z-index:0}75%,92%{transform:translateX(84%) scale(.62);opacity:1;z-index:2}100%{transform:none;opacity:1;z-index:3}}
 @keyframes va-pick{0%,16%,100%{opacity:1;scale:1}20%,94%{opacity:0;scale:.8}}
 /* 3 · cada compra sai do Snapp e chega nos quatro */
 .va-pixel>*{grid-area:1/1}
 .va-core{position:relative;z-index:1;display:grid;place-items:center;width:calc(116*var(--p));height:calc(116*var(--p));border-radius:30%;background:linear-gradient(160deg,#2a2a2e,#050506);box-shadow:inset 0 0 0 calc(2.5*var(--p)) var(--yellow),0 calc(24*var(--p)) calc(40*var(--p)) calc(-14*var(--p)) #000,0 0 calc(60*var(--p)) rgba(254,210,23,.35)}
 .va-core img{width:50%;height:auto}
-.va-core::before,.va-core::after{content:"";position:absolute;inset:0;border:1.5px solid var(--yellow);border-radius:inherit;animation:ping 3s var(--ease) infinite}
-.va-core::after{animation-delay:1.5s}
-@keyframes ping{from{opacity:.8}to{scale:2.4;opacity:0}}
 .va-orbit{position:relative;width:calc(264*var(--p));height:calc(264*var(--p));border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);animation:va-orbit 36s linear infinite}
 .va-orbit::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 62%,var(--yellow));-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));animation:va-orbit 6s linear infinite}
 /* --a: ângulo do logo na órbita; ele gira ao contrário para ficar sempre em pé */
