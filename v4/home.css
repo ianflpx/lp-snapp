@@ -91,11 +91,11 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 .va-fee b{position:absolute;color:#fff;font:700 38px/1 "Outfit",sans-serif;letter-spacing:-.04em}
 @keyframes fee{0%{rotate:-450deg}36%,100%{rotate:-90deg}}
 /* 3 · o comprador escolhe */
-.va-gates{transform-style:preserve-3d}
-.va-gates span{position:relative;width:60px;height:60px;margin-inline:-5px;border-radius:17px;box-shadow:0 14px 24px -10px #000,0 0 0 3px #17171a;transition:margin .6s var(--ease);animation:pick 6s calc(var(--n)*1.5s) var(--ease) infinite}
+.va-gates span{position:relative;width:60px;height:60px;margin-inline:-5px;border-radius:17px;box-shadow:0 14px 24px -10px #000,0 0 0 3px #17171a;transition:margin .6s var(--ease);animation:pick 6s calc(var(--n)*1.5s) var(--ease) infinite,pick-top 6s calc(var(--n)*1.5s) step-end infinite}
 .va-gates svg{display:block;width:100%;height:100%}
 .va-gates span::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px var(--yellow);opacity:0;animation:pick-ring 6s calc(var(--n)*1.5s) var(--ease) infinite}
 @keyframes pick{0%,25%,100%{transform:none}5%,20%{transform:translate3d(0,-13px,1px) scale(1.2)}}
+@keyframes pick-top{0%{z-index:1}25%{z-index:0}}
 @keyframes pick-ring{0%,25%,100%{opacity:0}5%,20%{opacity:1}}
 @media (hover:hover){.v3x .card:hover .va-gates span{margin-inline:0}}
 /* 4 · confirmação, recusa e lembrete */
