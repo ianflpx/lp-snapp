@@ -163,7 +163,7 @@
       KS.filter(b => b !== a).map(b => [b, d3.geoDistance(HB[a], HB[b])]).sort((x, y) => x[1] - y[1]).slice(0, 2)
         .forEach(([b]) => { if (!LINKS.some(l => l[0] === HB[b] && l[1] === HB[a])) LINKS.push([HB[a], HB[b]]); });
     });
-    const WEB = LINKS.map(([a, b]) => { const d = d3.geoDistance(a, b), n = Math.max(6, Math.round(d * 30)); return { pts: bow(a, b, n, d * 0.12), ms: 1400 + d * 5200 }; });
+    const WEB = LINKS.map(([a, b]) => { const d = d3.geoDistance(a, b), n = Math.max(6, Math.round(d * 30)); return { pts: bow(a, b, n, d * 0.12), ms: 2600 + d * 9500 }; });
     // O ponto precisa deixar espaço para o cartão acima dele, dentro do recorte e da tela.
     let cr = null, pr = null;
     function salePoint(ll) {
@@ -183,21 +183,21 @@
       if (!far.length) return null;
       const b = far[Math.floor(Math.random() * far.length)], d = d3.geoDistance(HB[a], HB[b]);
       // velocidade pela distância: o ponto anda sempre no mesmo ritmo
-      return { a: HB[a], b: HB[b], to: b, pts: bow(HB[a], HB[b], 56, Math.min(0.2, d * 0.2)), ground: bow(HB[a], HB[b], 56, 0), t: 0, s: (0.0075 + Math.random() * 0.003) / Math.max(0.4, d) };
+      return { a: HB[a], b: HB[b], to: b, pts: bow(HB[a], HB[b], 56, Math.min(0.2, d * 0.2)), ground: bow(HB[a], HB[b], 56, 0), t: 0, s: (0.0045 + Math.random() * 0.0015) / Math.max(0.4, d) };
     }
     let lastArc = 0;
     loadWorld().then(j => { world = j; });
 
     let lon = opts.lon || -30, mx = 0, tmx = 0, visible = false, sx = 0, tsx = 0, tilt = 0, targetTilt = 0, dragOffset = 0;
     const lat = opts.lat || -22;
-    // seção presa (sticky) por PIN px de scroll: nesse trecho o scroll gira o globo ~155° (da Ásia às Américas) antes da página seguir
+    // seção presa (sticky) por PIN px de scroll: nesse trecho o scroll gira o globo 125° (da Ásia às Américas) antes da página seguir
     const sec = opts.scroll && !reduced && canvas.closest(".world"), pin = sec && sec.parentElement;
     let PIN = 0, stickyTop = 0, globeEntry = 0, turning = false;
     function turnOnScroll() {
       const top = pin.getBoundingClientRect().top;
       const approach = Math.max(0, globeEntry - Math.max(top, stickyTop));
       const pinned = Math.min(PIN, Math.max(0, stickyTop - top));
-      tsx = approach * 0.06 + pinned * 155 / PIN + dragOffset;
+      tsx = approach * 0.06 + pinned * 125 / PIN + dragOffset;
       // No meio do giro o recorte sobe um pouco: Europa, norte da África e Oriente Médio juntos na frente.
       targetTilt = -14 * Math.sin(pinned / PIN * Math.PI * 0.85);
     }
@@ -229,10 +229,8 @@
     }
     /* bandeira clicada: o globo gira até o país e a venda cai lá */
     let focus = null;
-    const flags = {};
     if (opts.flagsEl) opts.flagsEl.querySelectorAll("[data-flag]").forEach(b => {
       const k = KS.find(c => HB[c][2] === b.dataset.flag);
-      flags[b.dataset.flag] = b;
       b.addEventListener("click", () => {
         const d = ((-HB[k][0] - (lon + mx * 40 + tsx)) % 360 + 540) % 360 - 180; // caminho mais curto
         dragOffset += d; tsx += d;
@@ -245,21 +243,21 @@
     const sales = [], cards = [], countries = new Map();
     const regionNames = opts.salesEl && new Intl.DisplayNames([document.documentElement.lang], { type: "region" });
     const approved = { en: "Approved sale", es: "Venta aprobada" }[document.documentElement.lang.slice(0, 2)] || "Venda aprovada";
-    let lastSpawn = -Infinity, lastAttempt = -Infinity, prevAngle = null, prevNow = 0;
+    let lastSpawn = -Infinity, lastAttempt = -Infinity;
     const lastSale = {}, entered = {}; // por país: última venda e quando entrou na parte visível
+    const LIFE = 4200, FADE = 900; // ms com o país aceso e ms para apagar
     function hasRoom(p) {
-      return p && cards.length < (innerWidth <= 720 ? 2 : 3)
+      return p && cards.length < 2
         && !cards.some(q => Math.abs(q[0] - p[0]) < 146 && Math.abs(q[1] - p[1]) < 38);
     }
-    function spawn(now, only, card) {
-      if (!world) return false;
+    function spawn(now, only) {
+      if (!world || (!only && sales.length > 1)) return false; // no máximo dois países acesos por vez
       const candidates = [];
       for (const k of only ? [only] : KS) {
         const ll = HB[k];
         const p = salePoint(ll);
         if (!p || sales.some(s => s.ll[2] === ll[2])) continue;
-        // A chegada do arco só acende o país; cartão "Venda aprovada" só no ritmo das vendas, para não piscar demais.
-        const showCard = (!only || card) && hasRoom(p);
+        const showCard = hasRoom(p);
         if (showCard || only) candidates.push({ ll, p, showCard });
       }
       if (!candidates.length) return false;
@@ -283,8 +281,6 @@
         cards.push(p);
       }
       sales.push({ ll, el, t0: now, country: countries.get(code) });
-      const flag = flags[code];
-      if (flag) { flag.classList.add("is-lit"); clearTimeout(flag._t); flag._t = setTimeout(() => flag.classList.remove("is-lit"), 1700); }
       return showCard;
     }
     if (opts.mouse) addEventListener("pointermove", e => { tmx = (e.clientX / innerWidth - 0.5); });
@@ -315,12 +311,12 @@
       // step = quantos quadros de 60 por segundo se passaram: mesma velocidade em tela de 30, 60 ou 120
       const dt = prev ? time - prev : 16.7, step = Math.min(4, dt / 16.7), ease = k => 1 - Math.pow(1 - k, step);
       prev = time; pace(dt);
-      mx += (tmx - mx) * ease(0.04); sx += (tsx - sx) * ease(0.08);
-      tilt += ((focus ? focus.tilt : targetTilt) - tilt) * (reduced ? 1 : ease(0.08));
+      mx += (tmx - mx) * ease(0.04); sx += (tsx - sx) * ease(opts.network ? 0.05 : 0.08);
+      tilt += ((focus ? focus.tilt : targetTilt) - tilt) * (reduced ? 1 : ease(0.05));
       if (!reduced && !dragging) {
-        // no globo de vendas o Pacífico vazio passa 4x mais rápido, para ficar o máximo de tempo com continente na frente
+        // no globo de vendas o Pacífico vazio passa 3x mais rápido, para ficar o máximo de tempo com continente na frente
         const front = ((-(lon + mx * 40 + sx) + 160) % 360 + 540) % 360 - 180; // 0 = meio do Pacífico
-        lon += step * (opts.speed || 0.07) * (opts.network ? 1 + 3 * Math.max(0, 1 - Math.abs(front) / 50) : 1);
+        lon += step * (opts.speed || 0.07) * (opts.network ? 1 + 2 * Math.max(0, 1 - Math.abs(front) / 50) : 1);
       }
       const angle = lon + mx * 40 + sx;
       const latitude = lat + tilt;
@@ -383,15 +379,21 @@
       if (opts.salesEl) {
         cards.length = 0;
         for (let i = sales.length - 1; i >= 0; i--) {
-          const s = sales[i], age = reduced ? 150 : now - s.t0, life = s.el ? 2400 : 1000;
-          if (age > life + 250) { if (s.el) s.el.remove(); sales.splice(i, 1); continue; }
-          const k = Math.min(1, age / 130, (life + 250 - age) / 250);
-          if (s.country) { ctx.beginPath(); for (const g of s.country.rings) ring(ctx, g); ctx.fillStyle = "rgba(254,210,23," + (0.66 * k) + ")"; ctx.fill(); ctx.strokeStyle = "rgba(255,236,150," + 0.9 * k + ")"; ctx.lineWidth = 1; ctx.stroke(); }
+          const s = sales[i], age = reduced ? 1800 : now - s.t0;
+          if (age > LIFE + FADE) { if (s.el) s.el.remove(); sales.splice(i, 1); continue; }
+          const k = Math.min(1, age / 600, (LIFE + FADE - age) / FADE);
           const p = at(s.ll[3]);
+          if (s.country) {
+            // a luz nasce na cidade e se espalha pelo país, em vez de pintar tudo de uma vez
+            const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], R * (0.06 + 0.4 * (1 - Math.pow(1 - Math.min(1, age / 1800), 3))));
+            g.addColorStop(0, "rgba(254,222,80," + 0.72 * k + ")"); g.addColorStop(0.35, "rgba(254,210,23," + 0.38 * k + ")"); g.addColorStop(1, "rgba(254,210,23," + 0.1 * k + ")");
+            ctx.beginPath(); for (const c of s.country.rings) ring(ctx, c);
+            ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = "rgba(255,236,150," + 0.5 * k + ")"; ctx.lineWidth = 0.9; ctx.stroke();
+          }
           if (p[3] > 0.08) {
             for (const lag of [0, 0.5]) {
-              const rr = (age / 1200 + lag) % 1; if (age < lag * 1200) continue;
-              ctx.beginPath(); ctx.arc(p[0], p[1], 4 + rr * 34, 0, Math.PI * 2); ctx.strokeStyle = "rgba(254,210,23," + ((1 - rr) * 0.7 * k) + ")"; ctx.lineWidth = 1.5; ctx.stroke();
+              const rr = (age / 2600 + lag) % 1; if (age < (1 - lag) % 1 * 2600) continue;
+              ctx.beginPath(); ctx.arc(p[0], p[1], 4 + rr * 34, 0, Math.PI * 2); ctx.strokeStyle = "rgba(254,210,23," + ((1 - rr) * 0.55 * k) + ")"; ctx.lineWidth = 1.5; ctx.stroke();
             }
             shine(p[0], p[1], Math.min(30, R / 15), 0.7 * k);
             ctx.beginPath(); ctx.arc(p[0], p[1], 3.5, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
@@ -401,6 +403,7 @@
             const show = hasRoom(point);
             s.el.style.visibility = show ? "visible" : "hidden";
             if (!show) {
+              s.t0 = Math.min(s.t0, now - LIFE); // saiu da frente: apaga e libera a vez
               if (reduced) { s.el.remove(); sales.splice(i, 1); }
               continue;
             }
@@ -411,8 +414,8 @@
           }
         }
         if (focus && !focus.hit && Math.abs(tsx - sx) < 2 && Math.abs(focus.tilt - tilt) < 2) {
-          focus.hit = true; focus.end = now + 2600;
-          spawn(now, focus.k, true); lastSpawn = now;
+          focus.hit = true; focus.end = now + LIFE;
+          spawn(now, focus.k); lastSpawn = now;
         }
         const seen = new Set();
         for (const k of KS) if (salePoint(HB[k])) seen.add(HB[k][2]);
@@ -422,15 +425,9 @@
           if (!entered[c]) entered[c] = now;
           if ((lastSale[c] || 0) < entered[c] && !sales.some(s => s.ll[2] === c)) hasFresh = true;
         });
-        // giro rápido (scroll forte ou arrasto): todo país que passa na frente vende na hora, com cartão se couber
-        const spin = prevAngle === null ? 0 : Math.abs(angle - prevAngle) / Math.max(1, now - prevNow) * 16.7;
-        prevAngle = angle; prevNow = now;
         const aiming = focus && !focus.hit;
-        if (!reduced && !aiming && spin > 0.6) for (const k of KS) {
-          if (salePoint(HB[k]) && !sales.some(s => s.ll[2] === HB[k][2]) && spawn(now, k, true)) lastSpawn = now;
-        }
         // menos vendas por vez, mas país que acabou de girar para a frente não espera o ritmo normal
-        if (!aiming && now - lastAttempt >= 100 && (reduced ? !sales.length : now - lastSpawn >= (hasFresh ? 700 : 1800))) {
+        if (!aiming && now - lastAttempt >= 100 && (reduced ? !sales.length : now - lastSpawn >= (hasFresh ? 1400 : 2600))) {
           lastAttempt = now;
           if (spawn(now)) lastSpawn = now;
         }
@@ -439,7 +436,7 @@
       /* rede de fundo */
       if (opts.network) {
         ctx.beginPath(); WEB.forEach(l => trace(ctx, l.pts, 0, l.pts.length - 1));
-        ctx.strokeStyle = "rgba(254,210,23,.24)"; ctx.lineWidth = 0.8; ctx.stroke();
+        ctx.strokeStyle = "rgba(254,210,23,.15)"; ctx.lineWidth = 0.8; ctx.stroke();
         if (!reduced) {
           ctx.beginPath();
           WEB.forEach((l, i) => {
@@ -448,15 +445,13 @@
           });
           ctx.fillStyle = "#fff3b8"; ctx.fill();
         }
-        if (!reduced && arcs.length < (opts.arcs || 8) && now - lastArc > 650) {
+        if (!reduced && arcs.length < (opts.arcs || 8) && now - lastArc > 1600) {
           lastArc = now; const n = netArc(); if (n) arcs.push(n);
         }
       }
       /* arcos */
       for (let i = arcs.length - 1; i >= 0; i--) {
         const a = arcs[i]; if (!reduced) a.t += a.s * step;
-        // a venda aparece onde o arco chega
-        if (a.to && !a.hit && a.t >= 1) { a.hit = true; spawn(now, a.to); }
         if (a.t >= 1.35) { if (opts.network) { arcs.splice(i, 1); continue; } arcs[i] = newArc(-0.3); }
         if (opts.network) {
           const n = a.pts.length - 1, end = Math.min(1, a.t) * n, last = Math.floor(end), out = Math.max(0, Math.min(1, (1.35 - a.t) / 0.35));
@@ -470,7 +465,8 @@
             ctx.strokeStyle = "rgba(254,210,23," + 0.16 * k * k + ")"; ctx.lineWidth = 7 * k; ctx.stroke();
             ctx.strokeStyle = "rgba(255," + Math.round(210 + 32 * k) + "," + Math.round(23 + 130 * k * k) + "," + Math.min(1, k * k) + ")"; ctx.lineWidth = 0.8 + 1.6 * k; ctx.stroke();
           }
-          if (a.t < 0.3) { const w = a.t / 0.3, p = at(a.pts[0]); if (p[2]) { ctx.beginPath(); ctx.arc(p[0], p[1], 3 + w * 18, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,240,170," + (1 - w) * 0.8 + ")"; ctx.lineWidth = 1.2; ctx.stroke(); } }
+          if (a.t < 0.3 || a.t > 1) { const w = a.t > 1 ? (a.t - 1) / 0.35 : a.t / 0.3, p = at(a.pts[a.t > 1 ? n : 0]); // onda na saída e na chegada
+            if (p[2]) { ctx.beginPath(); ctx.arc(p[0], p[1], 3 + w * 18, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,240,170," + (1 - w) * 0.8 + ")"; ctx.lineWidth = 1.2; ctx.stroke(); } }
           if (a.t < 1) {
             const p = along(a.pts, end);
             if (p[2]) { shine(p[0], p[1], 17, 1); ctx.beginPath(); ctx.arc(p[0], p[1], 2.3, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill(); }
@@ -497,8 +493,9 @@
       const pulse = reduced ? 0 : Math.sin(now / 500) * 1.5;
       for (const k of KS) {
         const p = at(HB[k][3]); if (p[3] < 0.05) continue;
-        if (opts.network) shine(p[0], p[1], Math.min(11, R / 42), 0.5);
-        ctx.fillStyle = "rgba(254,210,23,.95)"; ctx.beginPath(); ctx.arc(p[0], p[1], 2, 0, Math.PI * 2); ctx.fill();
+        if (opts.network) shine(p[0], p[1], Math.min(10, R / 46), 0.4);
+        ctx.fillStyle = "rgba(254,210,23,.95)"; ctx.beginPath(); ctx.arc(p[0], p[1], opts.network ? 1.6 : 2, 0, Math.PI * 2); ctx.fill();
+        if (opts.network) continue; // anel só em quem está vendendo
         ctx.strokeStyle = "rgba(254,210,23,.3)"; ctx.beginPath(); ctx.arc(p[0], p[1], 6 + pulse, 0, Math.PI * 2); ctx.stroke();
       }
     }
@@ -508,7 +505,7 @@
   const heroMobile = matchMedia("(max-width:720px)").matches;
   globe(document.getElementById("horizon"), { rh: heroMobile ? 0.75 : 1.05, cx: 0.5, cy: heroMobile ? 1.4 : 1.42, dim: heroMobile ? 0.75 : 0.72, speed: 0.025, lat: -8, lon: -70, arcs: 12, mouse: true });
   // o globo de vendas fica bem abaixo da dobra: inicia na tarefa seguinte para não somar com o do hero
-  setTimeout(() => globe(document.getElementById("globe2"), { radius: 0.47, cy: 0.6 / 1.1, lat: 22, lon: -145, arcs: heroMobile ? 4 : 7, speed: 0.045, scroll: true, salesEl: document.getElementById("sales"), flagsEl: document.querySelector(".flag-row"), drag: true, network: true }));
+  setTimeout(() => globe(document.getElementById("globe2"), { radius: 0.47, cy: 0.6 / 1.1, lat: 22, lon: -100, arcs: heroMobile ? 2 : 3, speed: 0.022, scroll: true, salesEl: document.getElementById("sales"), flagsEl: document.querySelector(".flag-row"), drag: true, network: true }));
 })();
 /* ===== MARQUEE sem buraco: clona até cobrir 2x e anima pela largura medida ===== */
 (function () {

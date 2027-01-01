@@ -137,13 +137,11 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 .va-node img{width:28px;height:28px;object-fit:contain}
 @keyframes got{0%,24%,100%{scale:1}9%{scale:1.16}}
 
-/* ───────── Mundo: a bandeira acende com a venda e gira o globo ───────── */
+/* ───────── Mundo: clicar na bandeira gira o globo até o país ───────── */
 .flag-row button{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;width:64px;padding:8px 0;border-radius:12px;transition:background-color .4s}
-.flag-row img{transition:transform .5s var(--ease),box-shadow .4s}
 .flag-row small{transition:color .4s}
 .flag-row span.more{padding-block:8px}
-.flag-row button.is-lit img,.flag-row button:is(:hover,:focus-visible) img{transform:translateY(-4px) scale(1.12);box-shadow:0 0 0 2px var(--yellow),0 8px 22px rgba(254,210,23,.4)}
-.flag-row button.is-lit small,.flag-row button:hover small{color:var(--ink)}
+.flag-row button:is(:hover,:focus-visible) small{color:var(--ink)}
 .world .globe-wrap::before{content:"";position:absolute;left:50%;top:calc(var(--sky)*1.08 - 8%);width:min(1240px,150vw);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,transparent 74%,rgba(254,210,23,.2) 83%,transparent 88%)}
 /* --sky: faixa a mais em cima do globo (10% da largura dele), para as conexões altas não saírem cortadas. O globo fica no
    mesmo lugar: a margem desconta a faixa, o degradê anda junto e o cy do app.js conta com ela. */
