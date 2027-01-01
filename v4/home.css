@@ -243,12 +243,9 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 .calc__out dt{color:var(--ink-2);font-size:15px}
 .calc__out div:last-child dt{color:#4b3f0c}
 .calc__out dd{margin:0;font-size:clamp(23px,2vw,30px);font-weight:700;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.v3x .calc__note{color:#a9a9b0;font-size:14px;line-height:1.45}
 @media (min-width:800px){
   .v3x .calc{grid-template-columns:108px 1fr 250px;align-items:center}
-  .calc__art{width:100%;margin:0;grid-row:1/3}
-  .calc__out{grid-area:1/3/3/4}
-  .v3x .calc__note{grid-column:2;align-self:start}
+  .calc__art{width:100%;margin:0}
 }
 
 /* ───────── Integrações ───────── */
@@ -280,7 +277,7 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
   .card__art{height:196px}
   .va{scale:1}
   .v3x .calc{padding:var(--s5)}
-  .v3x .calc__out{grid-template-columns:1fr 1fr;margin-block:var(--s3)}
+  .v3x .calc__out{grid-template-columns:1fr 1fr;margin-top:var(--s3)}
   .hero .scroll-cue{height:46px}
 }
 /* fora da tela, nada anima (home.js põe .is-off); a imagem do S fica de fora porque anda com a rolagem */
