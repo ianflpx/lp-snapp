@@ -126,7 +126,7 @@
     "height": 630
    },
    "inLanguage": "en",
-   "dateModified": "2026-12-31"
+   "dateModified": "2027-01-01"
   },
   {
    "@type": "SoftwareApplication",
@@ -557,7 +557,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
 }
 </style>
   <script src="/attribution.js?v=41e791a248" defer></script>
-<link rel="stylesheet" href="/v4/home.css?v=27c08753f1">
+<link rel="stylesheet" href="/v4/home.css?v=6c6b05e6bc">
 </head>
 <body>
 <div id="progress"></div>
@@ -1164,7 +1164,7 @@ a.cta-btn--ghost:hover,a.cta-btn--ghost:focus-visible{background:rgba(255,255,25
       <p class="t-body card__text">Through your gateway, on its schedule.</p>
     </article>
     <article class="card" data-reveal style="--i:2">
-      <div class="card__art" aria-hidden="true"><div class="va va-fee"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" pathLength="100"/><circle class="on" cx="100" cy="100" r="84" pathLength="100"/></svg><b>3%</b></div></div>
+      <div class="card__art" aria-hidden="true"><div class="va va-fee"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" pathLength="100"/></svg><svg viewBox="0 0 200 200"><circle class="on" cx="100" cy="100" r="84" pathLength="100"/></svg><b>3%</b></div></div>
       <h3 class="t-title">No monthly fee</h3>
       <p class="t-body card__text">Just 3% per approved sale.</p>
     </article>
@@ -1426,8 +1426,9 @@ const OWN=":not(.v3x *)";
 const cur=document.getElementById("cursor");
 if(cur&&matchMedia("(pointer:fine)").matches&&!reduced){
   let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
-  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;cur.style.opacity=1});
-  (function loop(){cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;cur.style.transform=`translate(${cx-260}px,${cy-260}px)`;requestAnimationFrame(loop)})();
+  let on=false; // o laço só roda enquanto a luz não alcançou o mouse
+  const loop=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;cur.style.transform=`translate(${cx-260}px,${cy-260}px)`;on=Math.abs(tx-cx)+Math.abs(ty-cy)>.5;if(on)requestAnimationFrame(loop)};
+  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;cur.style.opacity=1;if(!on){on=true;requestAnimationFrame(loop)}},{passive:true});
 }
 
 /* stagger groups */
@@ -1526,7 +1527,7 @@ ds.forEach(d=>d.addEventListener("toggle",()=>{if(d.open)ds.forEach(o=>{if(o!==d
 })();
 </script>
 <script src="/v4/vendor/d3-geo.min.js?v=2f2b57b848"></script>
-<script src="/v4/app.js?v=e36840499a"></script>
+<script src="/v4/app.js?v=a2e69d70f5"></script>
 <script>
 /* hero: troca os pares de formas de pagamento nos tiles (roleta) */
 (()=>{const pay=document.querySelector('.hero h1 .pay');if(!pay||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1546,7 +1547,7 @@ const step=()=>{if(document.hidden)return;i=(i+1)%seq.length;
   seq[i].forEach((k,j)=>{if(k!==want[j])setTimeout(()=>swap(j,k),j*140)})};
 setTimeout(()=>{step();setInterval(step,2400)},1500)})();
 </script>
-<script src="/v4/v3.en.js?v=aab11f2398"></script>
-<script src="/v4/home.js?v=2b7d477022"></script>
+<script src="/v4/v3.en.js?v=d782396c76"></script>
+<script src="/v4/home.js?v=bf695e3760"></script>
 </body>
 </html>

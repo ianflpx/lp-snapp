@@ -54,8 +54,10 @@
     });
     (nav.closest(".v3x") || doc.body).appendChild(top);
 
-    var last = scrollY;
-    addEventListener("scroll", function () {
+    var last = scrollY, queued = false;
+    addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    function update() {
+      queued = false;
       var y = scrollY;
       var far = y > 240;
       if (!far) { top.removeAttribute("data-show"); nav.removeAttribute("data-hidden"); }
@@ -65,7 +67,7 @@
         nav.toggleAttribute("data-hidden", far && !up && !nav.hasAttribute("data-open") && !nav.contains(doc.activeElement));
         last = y;
       }
-    }, { passive: true });
+    }
   })();
 
   /* ── Reveal: uma vez só, quando o topo do elemento cruza ~72% da altura do viewport ── */

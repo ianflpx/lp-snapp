@@ -24,6 +24,9 @@
   // as cenas dos cards só andam na tela
   const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-live", e.isIntersecting)), { threshold: .3 });
   $$(".va").forEach(el => live.observe(el));
+  // animação sem fim só gasta processador perto da tela
+  const away = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-off", !e.isIntersecting)), { rootMargin: "120px" });
+  $$(".hero,.banner,.endcta").forEach(el => away.observe(el));
   // as linhas do preço entram uma a uma
   const price = $(".preco__vs");
   if (price && !reduced) {
@@ -41,13 +44,14 @@
   // medidor: a venda, os 3% do Snapp e o que sobra
   const calc = $("[data-calc]");
   if (calc) {
-    const lang = document.documentElement.lang, input = $("input", calc);
+    const lang = document.documentElement.lang, input = $("input", calc), rise = $(".calc__rise", calc);
+    const outV = $("[data-v]", calc), outFee = $("[data-fee]", calc), outNet = $("[data-net]", calc);
     const cur = lang.startsWith("pt") ? "R$ " : lang.startsWith("en") ? "$" : "US$ ";
     const money = (v, d) => cur + v.toLocaleString(lang.startsWith("en") ? "en-US" : "pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
     const paint = () => {
       const v = +input.value, fee = Math.round(v * 3) / 100, p = (v - input.min) / (input.max - input.min);
-      calc.style.setProperty("--p", p); calc.style.setProperty("--r", Math.sqrt(p));
-      $("[data-v]", calc).textContent = money(v, 0); $("[data-fee]", calc).textContent = money(fee, 2); $("[data-net]", calc).textContent = money(v - fee, 2);
+      input.style.setProperty("--p", p); rise.style.setProperty("--r", Math.sqrt(p));
+      outV.textContent = money(v, 0); outFee.textContent = money(fee, 2); outNet.textContent = money(v - fee, 2);
       input.setAttribute("aria-valuetext", money(v, 0));
     };
     input.addEventListener("input", paint); paint();
@@ -73,15 +77,15 @@
   // a faixa de logos acelera com a rolagem e volta devagar ao ritmo normal
   const integ = $(".integ4");
   if (integ && !reduced) {
-    let near = false, last = scrollY, speed = 1, running = false;
+    let near = false, last = scrollY, speed = 1, running = false, anims = [];
     new IntersectionObserver(([e]) => { near = e.isIntersecting; last = scrollY; }).observe(integ);
     const tick = () => {
       const push = Math.min(4, Math.abs(scrollY - last) / 14); last = scrollY;
       speed += (1 + push - speed) * .08;
-      $$(".track", integ).forEach(t => t.getAnimations().forEach(a => { a.playbackRate = speed; }));
+      anims.forEach(a => { a.playbackRate = speed; });
       running = near && (push > 0 || speed > 1.02);
       if (running) requestAnimationFrame(tick);
     };
-    addEventListener("scroll", () => { if (near && !running) { running = true; requestAnimationFrame(tick); } }, { passive: true });
+    addEventListener("scroll", () => { if (near && !running) { running = true; anims = $$(".track", integ).flatMap(t => t.getAnimations()); requestAnimationFrame(tick); } }, { passive: true });
   }
 })();

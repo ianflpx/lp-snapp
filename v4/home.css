@@ -21,7 +21,7 @@
 @keyframes horizon{from{opacity:0;translate:0 9%}}
 .hero .haze{background:radial-gradient(46% 34% at 50% 74%,rgba(254,210,23,.17),transparent 72%)}
 .hero .hero-fade{height:34%}
-.js-motion .hero h1 .y{background:linear-gradient(100deg,var(--yellow) 42%,#fff6cf 50%,var(--yellow) 58%) 100% 0/280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s 1.6s var(--ease) infinite}
+.js-motion .hero h1 .y{background:linear-gradient(100deg,var(--yellow) 42%,#fff6cf 50%,var(--yellow) 58%) 100% 0/280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s 1.6s var(--ease) 3}
 @keyframes shine{0%{background-position:100% 0}28%,100%{background-position:0 0}}
 .hero .scroll-cue{position:absolute;z-index:2;left:50%;bottom:0;width:1px;height:74px;overflow:hidden;background:linear-gradient(transparent,rgba(255,255,255,.2))}
 .hero .scroll-cue::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,var(--yellow));translate:0 -100%;animation:cue 2.6s 1.8s cubic-bezier(.65,0,.35,1) infinite}
@@ -62,14 +62,14 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 .v3x #por-que .card{gap:6px;padding:0 var(--s4) var(--s6);border-radius:var(--r-mdu);overflow:hidden;background:linear-gradient(180deg,#1b1b1e,#111113);text-align:center}
 .v3x #por-que .card__text{margin-top:0;text-wrap:balance}
 .v3x #por-que .cards{grid-auto-rows:auto}
-.card__art{position:relative;height:216px;margin-inline:calc(var(--s4) * -1)}
+.card__art{position:relative;height:216px;content-visibility:auto;margin-inline:calc(var(--s4) * -1)}
 .card__art::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 100%,rgba(254,210,23,.17),transparent 72%),radial-gradient(circle,rgba(255,255,255,.1) 1px,transparent 1.4px) 50% 50%/20px 20px;
   -webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
 .va{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;scale:1.1;transition:scale .7s var(--ease)}
 .va i,.va em,.va b{font-style:normal}
 .va .ico{fill:none;stroke:currentColor}
 @media (hover:hover){.v3x .card:hover .va{scale:1.16}}
-.va:not(.is-live) *{animation-play-state:paused!important}
+.va:not(.is-live) *,.va:not(.is-live) *::before,.va:not(.is-live) *::after{animation-play-state:paused!important}
 /* 1 · do cartão para a conta */
 .va-tile{position:relative;display:grid;place-items:center;width:74px;height:74px;border-radius:22px;background:#2a2a2e;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 28px -12px #000;color:#fff;font-size:32px}
 .va-tile--bank{background:var(--yellow);color:#111;animation:bank 2.4s var(--ease) infinite}
@@ -83,35 +83,41 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 /* 2 · cem riscos, três são a taxa */
 .va-fee svg{width:158px;height:158px;rotate:-90deg}
 .va-fee circle{fill:none;stroke:#46464d;stroke-width:15;stroke-dasharray:.42 .58}
-.va-fee .on{stroke:var(--yellow);stroke-width:23;stroke-dasharray:.42 .58 .42 .58 .42 97.58;filter:drop-shadow(0 0 7px rgba(254,210,23,.8));animation:fee 5s var(--ease) infinite}
+.va-fee svg+svg{position:absolute;animation:fee 5s var(--ease) infinite}
+.va-fee .on{stroke:var(--yellow);stroke-width:23;stroke-dasharray:.42 .58 .42 .58 .42 97.58;filter:drop-shadow(0 0 7px rgba(254,210,23,.8))}
 .va-fee b{position:absolute;color:#fff;font:700 38px/1 "Outfit",sans-serif;letter-spacing:-.04em}
-@keyframes fee{0%{stroke-dashoffset:100}36%,100%{stroke-dashoffset:0}}
+@keyframes fee{0%{rotate:-450deg}36%,100%{rotate:-90deg}}
 /* 3 · o comprador escolhe */
-.va-gates span{width:60px;height:60px;margin-inline:-5px;border-radius:17px;box-shadow:0 14px 24px -10px #000,0 0 0 3px #17171a;transition:margin .6s var(--ease);animation:pick 7.5s calc(var(--n)*1.5s) var(--ease) infinite}
+.va-gates{transform-style:preserve-3d}
+.va-gates span{position:relative;width:60px;height:60px;margin-inline:-5px;border-radius:17px;box-shadow:0 14px 24px -10px #000,0 0 0 3px #17171a;transition:margin .6s var(--ease);animation:pick 7.5s calc(var(--n)*1.5s) var(--ease) infinite}
 .va-gates svg{display:block;width:100%;height:100%}
-@keyframes pick{0%,20%,100%{translate:0 0;scale:1;z-index:0;box-shadow:0 14px 24px -10px #000,0 0 0 3px #17171a}4%,16%{translate:0 -13px;scale:1.2;z-index:1;box-shadow:0 22px 30px -10px #000,0 0 0 3px var(--yellow)}}
+.va-gates span::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px var(--yellow);opacity:0;animation:pick-ring 7.5s calc(var(--n)*1.5s) var(--ease) infinite}
+@keyframes pick{0%,20%,100%{transform:none}4%,16%{transform:translate3d(0,-13px,1px) scale(1.2)}}
+@keyframes pick-ring{0%,20%,100%{opacity:0}4%,16%{opacity:1}}
 @media (hover:hover){.v3x .card:hover .va-gates span{margin-inline:0}}
 /* 4 · confirmação, recusa e lembrete */
-.va-mail{perspective:700px}
+.va-mail{transform-style:preserve-3d}
 .va-mail span{position:absolute;display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:center;width:214px;padding:14px;border-radius:15px;background:#fff;box-shadow:0 18px 30px -14px #000;animation:mail 6s calc(var(--n)*-2s) var(--ease) infinite}
 .va-mail em{grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#111113;color:var(--yellow);font-size:20px}
 .va-mail i{height:8px;border-radius:9px;background:#d4d4d9}
 .va-mail i:first-of-type{width:72%;background:#111113}
-@keyframes mail{0%{translate:0 44px;scale:.8;opacity:0;z-index:0}8%,33%{translate:0 20px;scale:1;opacity:1;z-index:3}41%,66%{translate:0 -10px;scale:.91;filter:brightness(.68);opacity:1;z-index:2}74%,96%{translate:0 -36px;scale:.82;filter:brightness(.42);opacity:1;z-index:1}100%{translate:0 -52px;scale:.76;filter:brightness(.3);opacity:0;z-index:0}}
+@keyframes mail{0%{transform:translate3d(0,44px,0) scale(.8);opacity:0}8%,33%{transform:translate3d(0,20px,3px);opacity:1}41%,66%{transform:translate3d(0,-10px,2px) scale(.91);filter:brightness(.68);opacity:1}74%,96%{transform:translate3d(0,-36px,1px) scale(.82);filter:brightness(.42);opacity:1}100%{transform:translate3d(0,-52px,0) scale(.76);filter:brightness(.3);opacity:0}}
 /* 5 · a aula destrava */
 .va-club{gap:14px}
 .va-screen{position:relative;display:grid;place-items:center;width:136px;height:100px;border-radius:17px;background:linear-gradient(150deg,#ffe05c,#e8bc00);color:#111;font-size:34px;box-shadow:0 18px 30px -14px #000}
 .va-screen .ico{fill:currentColor}
-.va-screen i{position:absolute;inset:auto 13px 12px;height:5px;border-radius:9px;background:linear-gradient(#111,#111) 0 0/0 100% no-repeat rgba(10,10,11,.22);animation:watch 6s linear infinite}
+.va-screen i{position:absolute;inset:auto 13px 12px;height:5px;border-radius:9px;background:rgba(10,10,11,.22);overflow:hidden}
+.va-screen i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#111;transform-origin:0;animation:watch 6s linear infinite}
 .va-list{display:grid;gap:8px}
 .va-list span{display:flex;align-items:center;gap:9px;width:112px;padding:6px;border-radius:10px;background:#2a2a2e}
 .va-list em{position:relative;flex:none;width:18px;height:18px;border-radius:6px;background:#48484f;color:#fff;animation:unlock 6s calc(var(--n)*.9s) var(--ease) infinite}
+.va-list em::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--yellow);opacity:0;animation:lock-on 6s calc(var(--n)*.9s) infinite}
 .va-list .ico{position:absolute;inset:3px;width:12px;height:12px;stroke-width:3}
 .va-list .ico:first-child{animation:lock-off 6s calc(var(--n)*.9s) infinite}
-.va-list .ico:last-child{opacity:0;animation:lock-on 6s calc(var(--n)*.9s) infinite}
+.va-list .ico:last-child{color:#111;opacity:0;animation:lock-on 6s calc(var(--n)*.9s) infinite}
 .va-list i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.3)}
-@keyframes watch{90%,100%{background-size:100% 100%}}
-@keyframes unlock{0%,14%{background:#48484f;color:#fff;scale:1}19%{scale:1.3}26%,90%{background:var(--yellow);color:#111;scale:1}100%{background:#48484f}}
+@keyframes watch{0%{transform:translateX(-100%)}90%,100%{transform:none}}
+@keyframes unlock{0%,14%,26%,100%{scale:1}19%{scale:1.3}}
 @keyframes lock-off{0%,14%,100%{opacity:1}18%,95%{opacity:0}}
 @keyframes lock-on{0%,14%,100%{opacity:0}18%,95%{opacity:1}}
 /* 6 · a compra avisa os quatro */
@@ -137,10 +143,12 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
 .flag-row button.is-lit small,.flag-row button:hover small{color:var(--ink)}
 .world .globe-wrap::before{content:"";position:absolute;left:50%;top:calc(var(--sky)*1.08 - 8%);width:min(1240px,150vw);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,transparent 74%,rgba(254,210,23,.2) 83%,transparent 88%)}
 /* --sky: faixa a mais em cima do globo (10% da largura dele), para as conexões altas não saírem cortadas. O globo fica no
-   mesmo lugar: a margem desconta a faixa, a máscara anda junto e o cy do app.js conta com ela. */
-.world .globe-wrap{--sky:min(110px,15vw);height:calc(clamp(380px,60vw,720px) + var(--sky));margin-top:calc(36px - var(--sky));
-  -webkit-mask-image:linear-gradient(180deg,#000 calc(42% + var(--sky)*.58),rgba(0,0,0,.6) calc(70% + var(--sky)*.3),transparent 100%);mask-image:linear-gradient(180deg,#000 calc(42% + var(--sky)*.58),rgba(0,0,0,.6) calc(70% + var(--sky)*.3),transparent 100%)}
-.world .globe-wrap::after{height:48%}
+   mesmo lugar: a margem desconta a faixa, o degradê anda junto e o cy do app.js conta com ela. */
+.world .globe-wrap{--sky:min(110px,15vw);height:calc(clamp(380px,60vw,720px) + var(--sky));margin-top:calc(36px - var(--sky));overflow:clip;
+  -webkit-mask-image:none;mask-image:none}
+/* o pé do globo some em um degradê pintado por cima: máscara e desfoque sobre um canvas em movimento pesavam no celular */
+.world .globe-wrap::after{height:auto;top:0;z-index:4;backdrop-filter:none;-webkit-backdrop-filter:none;-webkit-mask-image:none;mask-image:none;
+  background:linear-gradient(180deg,transparent calc(42% + var(--sky)*.58),color-mix(in srgb,var(--bg) 40%,transparent) calc(70% + var(--sky)*.3),var(--bg) 100%)}
 .world .globe-wrap #globe2{aspect-ratio:1/1.1}
 .world .flag-row{position:relative;z-index:3}
 .world .sale{left:0;top:0;animation:sale .5s var(--ease)}
@@ -233,10 +241,17 @@ a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear
   .v3x .calc__out{grid-template-columns:1fr 1fr;margin-block:var(--s3)}
   .hero .scroll-cue{height:46px}
 }
+/* fora da tela, nada anima (home.js põe .is-off); a imagem do S fica de fora porque anda com a rolagem */
+.is-off,.is-off *:not(img),.is-off::before,.is-off::after,.is-off *::before,.is-off *::after{animation-play-state:paused!important}
+/* no toque a entrada é só opacidade e movimento: desfocar card grande a cada quadro derruba celular simples */
+@media (pointer:coarse){
+  .js-motion .v3x [data-reveal],.js-motion .v3x .banner:not(.is-in)>*{filter:none}
+  body::before{display:none}
+}
 @media (prefers-reduced-motion:reduce){
-  .va *,.ia__link *,.hero .scroll-cue::after,.world .sale{animation:none!important}
+  .va *,.va ::before,.va ::after,.ia__link *,.hero .scroll-cue::after,.world .sale{animation:none!important}
   .va-rail i:nth-child(2){left:42px;opacity:1}
-  .va-mail span{translate:0 calc(20px - var(--n)*26px);scale:calc(1 - var(--n)*.09);z-index:calc(3 - var(--n))}
+  .va-mail span{transform:translateY(calc(20px - var(--n)*26px)) scale(calc(1 - var(--n)*.09));z-index:calc(3 - var(--n))}
   .va-gates span:nth-child(2){box-shadow:0 0 0 3px var(--yellow)}
   .v3x :is(.banner,.card,.calc) *{transition:none}
 }
