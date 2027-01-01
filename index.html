@@ -1532,9 +1532,10 @@ ds.forEach(d=>d.addEventListener("toggle",()=>{if(d.open)ds.forEach(o=>{if(o!==d
 (()=>{const pay=document.querySelector('.hero h1 .pay');if(!pay||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const I='/v4/images/',B={stripe:['logo-stripe.svg','Stripe'],whop:['logo-whop.svg','Whop'],paypal:['PayPal_Logo_Icon_2014.svg','PayPal',1],
 cashapp:['pay/tile-cashapp.svg','Cash App'],klarna:['pay/tile-klarna.svg','Klarna'],pix:['pay/tile-pix.svg','Pix'],
-applepay:['pay/tile-applepay.svg','Apple Pay'],googlepay:['pay/tile-googlepay.svg','Google Pay']};
+applepay:['pay/tile-applepay.svg','Apple Pay'],googlepay:['pay/tile-googlepay-color.svg','Google Pay'],
+amazonpay:['pay/tile-amazonpay.svg','Amazon Pay'],affirm:['pay/tile-affirm.svg','Affirm'],blik:['pay/tile-blik.svg','BLIK']};
 Object.values(B).forEach(b=>{new Image().src=I+b[0]});
-const seq=[['stripe','paypal'],['stripe','cashapp'],['whop','paypal'],['whop','pix'],['stripe','klarna'],['stripe','applepay'],['stripe','googlepay']];
+const seq=[['stripe','paypal'],['stripe','amazonpay'],['stripe','cashapp'],['whop','paypal'],['whop','pix'],['stripe','klarna'],['stripe','applepay'],['stripe','affirm'],['stripe','blik'],['stripe','googlepay']];
 const tiles=[pay.querySelector('.tile.l'),pay.querySelector('.tile.r')],want=[...seq[0]];let i=0;
 const mk=k=>{const f=document.createElement('span'),im=document.createElement('img'),b=B[k];f.className='face pre'+(b[2]?' pad':'');im.src=I+b[0];im.alt=b[1];f.appendChild(im);return f};
 /* só entra no tile depois de carregar: imagem lenta ou com erro nunca aparece quebrada (alt + ícone) */
