@@ -1,0 +1,260 @@
+/* Acabamento só da home. Carrega por último, por cima do v4/v3.css e dos estilos do index.html. */
+:root{--sec-gap:clamp(76px,9vw,148px)}
+.v3x .section{margin-top:var(--sec-gap)}
+
+/* ───────── Títulos: a luz passa da esquerda para a direita e revela a frase ───────── */
+.js-motion .sec-title[data-reveal]{-webkit-mask:linear-gradient(100deg,#000 38%,transparent 62%) 100% 0/300% 100% no-repeat;mask:linear-gradient(100deg,#000 38%,transparent 62%) 100% 0/300% 100% no-repeat;
+  opacity:1;filter:none;transform:translateY(22px);transition:mask-position 1.3s var(--ease),-webkit-mask-position 1.3s var(--ease),transform 1.1s var(--ease)}
+.js-motion .sec-title[data-reveal]:is(.in,.is-in){-webkit-mask-position:0 0;mask-position:0 0;transform:none}
+
+/* ───────── Luz que segue o mouse na borda dos cards ───────── */
+.v3x :is(.banner,.card,.preco__card,.calc,.endcta__card)::after{content:"";position:absolute;inset:0;z-index:4;padding:1.5px;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),var(--spot,rgba(254,210,23,.95)),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);transition:opacity .45s var(--ease)}
+.v3x :is(.card,.preco__card,.calc){position:relative}
+.v3x :is(.banner--yellow,.banner--yellow-deep,.preco__card--snapp){--spot:#fff}
+.v3x .banner--gray{--spot:#fed217}
+@media (hover:hover){.v3x :is(.banner,.card,.preco__card,.calc,.endcta__card):hover::after{opacity:1}}
+
+/* ───────── Hero ───────── */
+.js-motion .hero #horizon{animation:horizon 2.2s var(--ease) both}
+@keyframes horizon{from{opacity:0;translate:0 9%}}
+.hero .haze{background:radial-gradient(46% 34% at 50% 74%,rgba(254,210,23,.17),transparent 72%)}
+.hero .hero-fade{height:34%}
+.js-motion .hero h1 .y{background:linear-gradient(100deg,var(--yellow) 42%,#fff6cf 50%,var(--yellow) 58%) 100% 0/280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s 1.6s var(--ease) 3}
+@keyframes shine{0%{background-position:100% 0}28%,100%{background-position:0 0}}
+.hero .scroll-cue{position:absolute;z-index:2;left:50%;bottom:0;width:1px;height:74px;overflow:hidden;background:linear-gradient(transparent,rgba(255,255,255,.2))}
+.hero .scroll-cue::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,var(--yellow));translate:0 -100%;animation:cue 2.6s 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes cue{60%,100%{translate:0 100%}}
+/* brilho que atravessa o botão principal */
+a.cta-btn--yellow{position:relative;overflow:hidden}
+a.cta-btn--yellow::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.62) 50%,transparent 62%);translate:-100% 0;pointer-events:none}
+@media (hover:hover){a.cta-btn--yellow:hover::before{translate:100% 0;transition:translate .8s var(--ease)}}
+
+/* ───────── Recursos ───────── */
+/* o card terminava de abrir em 96,5% e ficava desalinhado do resto da página */
+.js-motion .v3x .banner[data-reveal].is-in{transform:none}
+.v3x .banner--graphite{background:radial-gradient(75% 60% at 50% 104%,rgba(254,210,23,.13),transparent 70%),linear-gradient(180deg,#202023,#161618)}
+.v3x .banner::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,var(--b-fg) 1px,transparent 1.4px) 0 0/22px 22px;opacity:.09;
+  -webkit-mask:linear-gradient(200deg,#000,transparent 55%);mask:linear-gradient(200deg,#000,transparent 55%)}
+.v3x .banner--yellow{background:radial-gradient(80% 90% at 22% 0,#ffe05c,transparent 62%),var(--b-bg)}
+.v3x .banner--yellow-deep{background:radial-gradient(70% 90% at 16% 0,#fed217,transparent 66%),var(--b-bg)}
+.v3x .banner--gray{background:linear-gradient(160deg,#fafafb,#e2e2e6)}
+.v3x .banner__label .ico-sq{transition:rotate .6s var(--ease),scale .6s var(--ease)}
+@media (hover:hover){.v3x .banner:hover .banner__label .ico-sq{rotate:-8deg;scale:1.14}}
+/* IA: um painel só, com os assistentes ligados à conta em cima e os pedidos embaixo; fecha com a base do chat */
+.v3x .ia__side{display:contents}
+.v3x .ia__link{display:none}
+@media (min-width:800px){
+  .v3x .ia__side{position:absolute;left:var(--s5);top:calc(18 * var(--u));bottom:var(--s5);width:calc(44cqw - var(--s5) - 20px);display:flex;flex-direction:column;padding:8px;border-radius:calc(12 * var(--u));background:rgba(255,255,255,.72);box-shadow:0 0 0 1px rgba(10,10,11,.07),0 24px 40px -32px rgba(10,10,11,.4)}
+  .v3x .ia__link{flex:1;display:flex;align-items:center;justify-content:center;gap:calc(10 * var(--u));padding-inline:calc(20 * var(--u))}
+  .v3x .ia__link span{flex:none;display:grid;place-items:center;width:calc(68 * var(--u));aspect-ratio:1;border-radius:27%;background:#fff;box-shadow:0 0 0 1px rgba(10,10,11,.08),0 14px 24px -14px rgba(10,10,11,.35);transition:translate .6s var(--ease)}
+  .v3x .ia__link img{width:50%;height:auto}
+  .v3x .ia__link .ia__snapp{background:#111113}
+  .v3x .ia__link .ia__snapp img{width:40%}
+  .v3x .ia__link>i{position:relative;flex:1;height:10px;overflow:hidden;background:linear-gradient(90deg,rgba(10,10,11,.34) 50%,transparent 0) 0 50%/10px 2px repeat-x}
+  .v3x .ia__link>i::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 5px 50%,var(--yellow) 4px,#0a0a0b 4.3px 5px,transparent 5.3px);animation:ia-go 2.4s var(--ease) infinite}
+  @keyframes ia-go{from{transform:translateX(-10px)}80%,to{transform:translateX(100%)}}
+  .v3x .ia__chips{position:static;flex:none;flex-direction:column;gap:4px}
+  .v3x .ia__chip{min-height:max(40px,calc(46 * var(--u)));padding-inline:calc(16 * var(--u));border-radius:calc(8 * var(--u));box-shadow:none}
+  .v3x .ia__chip::after{content:"";width:.5em;height:.5em;margin-left:auto;border:solid currentColor;border-width:1.5px 1.5px 0 0;rotate:45deg;opacity:.35;transition:translate .3s var(--ease),opacity .3s var(--ease)}
+  .v3x .ia__chip:is(:hover,[aria-pressed="true"])::after{translate:3px 0;opacity:1}
+}
+
+/* ───────── Por que vender: cada card ganha uma cena ───────── */
+.v3x #por-que .card{gap:6px;padding:0 var(--s4) var(--s6);border-radius:var(--r-mdu);overflow:hidden;background:linear-gradient(180deg,#1b1b1e,#111113);text-align:center}
+.v3x #por-que .card__text{margin-top:0;text-wrap:balance}
+.v3x #por-que .cards{grid-auto-rows:auto}
+.card__art{position:relative;height:216px;content-visibility:auto;margin-inline:calc(var(--s4) * -1)}
+.card__art::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 100%,rgba(254,210,23,.17),transparent 72%),radial-gradient(circle,rgba(255,255,255,.1) 1px,transparent 1.4px) 50% 50%/20px 20px;
+  -webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+.va{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;scale:1.1;transition:scale .7s var(--ease)}
+.va i,.va em,.va b{font-style:normal}
+.va .ico{fill:none;stroke:currentColor}
+@media (hover:hover){.v3x .card:hover .va{scale:1.16}}
+.va:not(.is-live) *,.va:not(.is-live) *::before,.va:not(.is-live) *::after{animation-play-state:paused!important}
+/* 1 · do cartão para a conta */
+.va-tile{position:relative;display:grid;place-items:center;width:74px;height:74px;border-radius:22px;background:#2a2a2e;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 28px -12px #000;color:#fff;font-size:32px}
+.va-tile--bank{background:var(--yellow);color:#111;animation:bank 2.4s var(--ease) infinite}
+.va-tile em{position:absolute;right:-9px;top:-9px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#3ecf72;color:#07140b;font-size:16px;box-shadow:0 0 0 4px #17171a}
+.va-rail{position:relative;width:104px;height:2px;margin-inline:10px;background:linear-gradient(90deg,rgba(255,255,255,.4) 50%,transparent 0) 0 0/10px 2px}
+.va-rail i{position:absolute;left:0;top:-10px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#ffe770,#e0b400);box-shadow:inset 0 0 0 2px #fff3b0,0 4px 10px rgba(0,0,0,.5);color:#5a4700;font:700 13px/1 "Outfit",sans-serif;opacity:0;animation:coin 2.4s cubic-bezier(.5,0,.4,1) infinite}
+.va-rail i::before{content:"$"}
+.va-rail i:nth-child(2){animation-delay:.8s}.va-rail i:nth-child(3){animation-delay:1.6s}
+@keyframes coin{0%{translate:-6px 0;opacity:0;scale:.6}18%{opacity:1;scale:1}80%{opacity:1;scale:1}100%{translate:88px 0;opacity:0;scale:.6}}
+@keyframes bank{0%,26%,60%,93%,100%{scale:1}31%,64%,97%{scale:1.07}}
+/* 2 · cem riscos, três são a taxa */
+.va-fee svg{width:158px;height:158px;rotate:-90deg}
+.va-fee circle{fill:none;stroke:#46464d;stroke-width:15;stroke-dasharray:.42 .58}
+.va-fee svg+svg{position:absolute;animation:fee 5s var(--ease) infinite}
+.va-fee .on{stroke:var(--yellow);stroke-width:23;stroke-dasharray:.42 .58 .42 .58 .42 97.58;filter:drop-shadow(0 0 7px rgba(254,210,23,.8))}
+.va-fee b{position:absolute;color:#fff;font:700 38px/1 "Outfit",sans-serif;letter-spacing:-.04em}
+@keyframes fee{0%{rotate:-450deg}36%,100%{rotate:-90deg}}
+/* 3 · o comprador escolhe */
+.va-gates{transform-style:preserve-3d}
+.va-gates span{position:relative;width:60px;height:60px;margin-inline:-5px;border-radius:17px;box-shadow:0 14px 24px -10px #000,0 0 0 3px #17171a;transition:margin .6s var(--ease);animation:pick 7.5s calc(var(--n)*1.5s) var(--ease) infinite}
+.va-gates svg{display:block;width:100%;height:100%}
+.va-gates span::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px var(--yellow);opacity:0;animation:pick-ring 7.5s calc(var(--n)*1.5s) var(--ease) infinite}
+@keyframes pick{0%,20%,100%{transform:none}4%,16%{transform:translate3d(0,-13px,1px) scale(1.2)}}
+@keyframes pick-ring{0%,20%,100%{opacity:0}4%,16%{opacity:1}}
+@media (hover:hover){.v3x .card:hover .va-gates span{margin-inline:0}}
+/* 4 · confirmação, recusa e lembrete */
+.va-mail{transform-style:preserve-3d}
+.va-mail span{position:absolute;display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:center;width:214px;padding:14px;border-radius:15px;background:#fff;box-shadow:0 18px 30px -14px #000;animation:mail 6s calc(var(--n)*-2s) var(--ease) infinite}
+.va-mail em{grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#111113;color:var(--yellow);font-size:20px}
+.va-mail i{height:8px;border-radius:9px;background:#d4d4d9}
+.va-mail i:first-of-type{width:72%;background:#111113}
+@keyframes mail{0%{transform:translate3d(0,44px,0) scale(.8);opacity:0}8%,33%{transform:translate3d(0,20px,3px);opacity:1}41%,66%{transform:translate3d(0,-10px,2px) scale(.91);filter:brightness(.68);opacity:1}74%,96%{transform:translate3d(0,-36px,1px) scale(.82);filter:brightness(.42);opacity:1}100%{transform:translate3d(0,-52px,0) scale(.76);filter:brightness(.3);opacity:0}}
+/* 5 · a aula destrava */
+.va-club{gap:14px}
+.va-screen{position:relative;display:grid;place-items:center;width:136px;height:100px;border-radius:17px;background:linear-gradient(150deg,#ffe05c,#e8bc00);color:#111;font-size:34px;box-shadow:0 18px 30px -14px #000}
+.va-screen .ico{fill:currentColor}
+.va-screen i{position:absolute;inset:auto 13px 12px;height:5px;border-radius:9px;background:rgba(10,10,11,.22);overflow:hidden}
+.va-screen i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#111;transform-origin:0;animation:watch 6s linear infinite}
+.va-list{display:grid;gap:8px}
+.va-list span{display:flex;align-items:center;gap:9px;width:112px;padding:6px;border-radius:10px;background:#2a2a2e}
+.va-list em{position:relative;flex:none;width:18px;height:18px;border-radius:6px;background:#48484f;color:#fff;animation:unlock 6s calc(var(--n)*.9s) var(--ease) infinite}
+.va-list em::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--yellow);opacity:0;animation:lock-on 6s calc(var(--n)*.9s) infinite}
+.va-list .ico{position:absolute;inset:3px;width:12px;height:12px;stroke-width:3}
+.va-list .ico:first-child{animation:lock-off 6s calc(var(--n)*.9s) infinite}
+.va-list .ico:last-child{color:#111;opacity:0;animation:lock-on 6s calc(var(--n)*.9s) infinite}
+.va-list i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.3)}
+@keyframes watch{0%{transform:translateX(-100%)}90%,100%{transform:none}}
+@keyframes unlock{0%,14%,26%,100%{scale:1}19%{scale:1.3}}
+@keyframes lock-off{0%,14%,100%{opacity:1}18%,95%{opacity:0}}
+@keyframes lock-on{0%,14%,100%{opacity:0}18%,95%{opacity:1}}
+/* 6 · a compra avisa os quatro */
+.va-pixel svg{position:absolute;inset:0;width:100%;height:100%}
+.va-pixel path{fill:none;stroke:var(--yellow);stroke-width:2;stroke-dasharray:4 7;vector-effect:non-scaling-stroke;opacity:.65;animation:signal .8s linear infinite}
+@keyframes signal{to{stroke-dashoffset:-11}}
+.va-core{position:relative;display:grid;place-items:center;width:68px;height:68px;border-radius:21px;background:linear-gradient(160deg,#232326,#050506);box-shadow:inset 0 0 0 1.5px var(--yellow),0 16px 28px -12px #000,0 0 34px rgba(254,210,23,.3)}
+.va-core img{width:33px;height:auto}
+.va-core::before,.va-core::after{content:"";position:absolute;inset:0;border:1.5px solid var(--yellow);border-radius:inherit;animation:ping 2.4s var(--ease) infinite}
+.va-core::after{animation-delay:1.2s}
+@keyframes ping{from{opacity:.8}to{scale:2.1;opacity:0}}
+.va-node{position:absolute;left:18%;top:25%;display:grid;place-items:center;width:48px;height:48px;margin:-24px;border-radius:15px;background:#fff;box-shadow:0 12px 22px -10px #000;animation:got 2.4s calc(.5s + var(--n)*.12s) var(--ease) infinite}
+.va-node:nth-of-type(3){left:82%}.va-node:nth-of-type(4){top:75%}.va-node:nth-of-type(5){left:82%;top:75%}
+.va-node img{width:28px;height:28px;object-fit:contain}
+@keyframes got{0%,24%,100%{scale:1}9%{scale:1.16}}
+
+/* ───────── Mundo: a bandeira acende com a venda e gira o globo ───────── */
+.flag-row button{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;width:64px;padding:8px 0;border-radius:12px;transition:background-color .4s}
+.flag-row img{transition:transform .5s var(--ease),box-shadow .4s}
+.flag-row small{transition:color .4s}
+.flag-row span.more{padding-block:8px}
+.flag-row button.is-lit img,.flag-row button:is(:hover,:focus-visible) img{transform:translateY(-4px) scale(1.12);box-shadow:0 0 0 2px var(--yellow),0 8px 22px rgba(254,210,23,.4)}
+.flag-row button.is-lit small,.flag-row button:hover small{color:var(--ink)}
+.world .globe-wrap::before{content:"";position:absolute;left:50%;top:calc(var(--sky)*1.08 - 8%);width:min(1240px,150vw);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,transparent 74%,rgba(254,210,23,.2) 83%,transparent 88%)}
+/* --sky: faixa a mais em cima do globo (10% da largura dele), para as conexões altas não saírem cortadas. O globo fica no
+   mesmo lugar: a margem desconta a faixa, o degradê anda junto e o cy do app.js conta com ela. */
+.world .globe-wrap{--sky:min(110px,15vw);height:calc(clamp(380px,60vw,720px) + var(--sky));margin-top:calc(36px - var(--sky));overflow:clip;
+  -webkit-mask-image:none;mask-image:none}
+/* o pé do globo some em um degradê pintado por cima: máscara e desfoque sobre um canvas em movimento pesavam no celular */
+.world .globe-wrap::after{height:auto;top:0;z-index:4;backdrop-filter:none;-webkit-backdrop-filter:none;-webkit-mask-image:none;mask-image:none;
+  background:linear-gradient(180deg,transparent calc(42% + var(--sky)*.58),color-mix(in srgb,var(--bg) 40%,transparent) calc(70% + var(--sky)*.3),var(--bg) 100%)}
+.world .globe-wrap #globe2{aspect-ratio:1/1.1}
+.world .flag-row{position:relative;z-index:3}
+.world .sale{left:0;top:0;animation:sale .5s var(--ease)}
+@keyframes sale{from{scale:.7}}
+
+/* ───────── Preço ───────── */
+.v3x .preco__card{border-radius:var(--r-mdu);overflow:hidden}
+.v3x .preco__card--snapp{background:radial-gradient(75% 70% at 88% 4%,#ffeb8a,transparent 65%),var(--yellow)}
+.is-waiting .preco__rows li{opacity:0;translate:-14px 0}
+.preco__rows li{transition:opacity .6s var(--ease),translate .8s var(--ease)}
+.preco__rows .ico{stroke-dasharray:40}
+.is-waiting .preco__rows .ico{stroke-dashoffset:40}
+.preco__rows .ico{transition:stroke-dashoffset .8s var(--ease)}
+.preco__rows li:nth-child(2),.preco__rows li:nth-child(2) .ico{transition-delay:.1s}.preco__rows li:nth-child(3),.preco__rows li:nth-child(3) .ico{transition-delay:.2s}.preco__rows li:nth-child(4),.preco__rows li:nth-child(4) .ico{transition-delay:.3s}.preco__rows li:nth-child(5),.preco__rows li:nth-child(5) .ico{transition-delay:.4s}
+.v3x .preco .sec-title{margin-bottom:var(--s6)}
+.v3x .preco__card{display:grid;grid-template-columns:1fr;align-content:start;gap:var(--s3);padding:var(--s5)}
+.v3x .preco__name img{box-sizing:content-box;height:17px;padding:7px 8px;border-radius:9px;background:#0a0a0b;filter:none}
+.v3x .preco__rate{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.v3x .preco__rate strong{font-size:clamp(44px,4vw,64px)}
+.v3x .preco__card--outros .preco__rate{column-gap:8px}
+.v3x .preco__card--outros .preco__rate strong{font-size:clamp(40px,3.2vw,52px)}
+.v3x .preco__rate>span{font-size:var(--fs-body)}
+.v3x .preco__rows li{padding-block:10px;line-height:1.35}
+.v3x .preco__rows .ico{margin-top:.1em}
+.v3x .preco__actions{margin-top:0;gap:4px var(--s5)}
+@media (min-width:1000px){
+  .v3x .preco__card{padding:var(--s5) var(--s6)}
+  .v3x .preco__card--snapp{grid-template-columns:1fr auto}
+  .v3x .preco__card--snapp .preco__rows{grid-column:1/-1}
+  .v3x .preco__actions{grid-area:1/2/3/3;flex-direction:column;align-self:center}
+}
+/* medidor: quanto você fatura e quanto fica com o Snapp */
+.v3x .calc{display:grid;gap:0 var(--s7);margin-top:var(--s4);padding:var(--s5) var(--s6);border-radius:var(--r-mdu);background:radial-gradient(50% 100% at 12% 110%,rgba(254,210,23,.18),transparent 70%),linear-gradient(180deg,#1b1b1e,#111113);box-shadow:inset 0 0 0 1px var(--line)}
+.calc__art{width:120px;margin:0 auto var(--s3)}
+.calc__art svg{display:block;width:100%;height:auto}
+.calc__rise{transform:translateY(calc((1 - var(--r,.43))*104px));transition:transform .25s var(--ease)}
+.calc label{color:var(--ink-2);font-size:18px}
+.v3x .calc__value{font-size:clamp(40px,3.8vw,58px);font-weight:700;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.calc input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:4px 0 0;background:none;cursor:grab}
+.calc input:active{cursor:grabbing}
+.calc input::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--yellow) calc(var(--p,.18)*100%),#37373d 0)}
+.calc input::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--yellow) calc(var(--p,.18)*100%),#37373d 0)}
+.calc input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-11px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.6);transition:box-shadow .25s}
+.calc input::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:#fff}
+.calc input:is(:hover,:active)::-webkit-slider-thumb{box-shadow:0 0 0 9px rgba(254,210,23,.24)}
+.calc input:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;border-radius:8px}
+.v3x .calc__out{display:grid;gap:10px}
+.calc__out div{display:grid;gap:2px;padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.06)}
+.calc__out div:last-child{background:var(--yellow);color:#111}
+.calc__out dt{color:var(--ink-2);font-size:15px}
+.calc__out div:last-child dt{color:#4b3f0c}
+.calc__out dd{margin:0;font-size:clamp(23px,2vw,30px);font-weight:700;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.v3x .calc__note{color:#a9a9b0;font-size:14px;line-height:1.45}
+@media (min-width:800px){
+  .v3x .calc{grid-template-columns:108px 1fr 250px;align-items:center}
+  .calc__art{width:100%;margin:0;grid-row:1/3}
+  .calc__out{grid-area:1/3/3/4}
+  .v3x .calc__note{grid-column:2;align-self:start}
+}
+
+/* ───────── Integrações ───────── */
+.integ4 .track.xl svg{border-radius:19px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.7))}
+.integ4 .track.xl{gap:clamp(28px,4.4vw,64px)}
+.integ4 .track>:hover{transform:translateY(-7px) scale(1.1)}
+
+/* ───────── Perguntas ───────── */
+#faq details{padding-inline:22px;margin-inline:-22px;border-radius:18px;transition:background-color .5s,border-color .5s}
+#faq details[open]{background:#131315;border-color:transparent}
+#faq details[open] summary{color:var(--yellow)}
+#faq details .a p{color:#b4b4bb}
+@supports selector(::details-content){@media (prefers-reduced-motion:no-preference){
+  :root{interpolate-size:allow-keywords}
+  #faq details::details-content{height:0;opacity:0;overflow:clip;transition:height .55s var(--ease),opacity .4s,content-visibility .55s allow-discrete}
+  #faq details[open]::details-content{height:auto;opacity:1}
+}}
+
+/* ───────── CTA final: o S acompanha o mouse ───────── */
+.v3x .endcta__card{overflow:clip} /* com hidden o card vira a área de rolagem e a animação do S não anda */
+.v3x .endcta__art{perspective:900px}
+.v3x .endcta__art img{transform:rotateX(calc(var(--ry,0)*-14deg)) rotateY(calc(var(--rx,0)*18deg));transition:transform .5s var(--ease)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .v3x .endcta__art img{animation:s-in linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  @keyframes s-in{from{translate:0 24%;rotate:-34deg}}
+}}
+
+@media (max-width:799px){
+  .card__art{height:196px}
+  .va{scale:1}
+  .v3x .calc{padding:var(--s5)}
+  .v3x .calc__out{grid-template-columns:1fr 1fr;margin-block:var(--s3)}
+  .hero .scroll-cue{height:46px}
+}
+/* fora da tela, nada anima (home.js põe .is-off); a imagem do S fica de fora porque anda com a rolagem */
+.is-off,.is-off *:not(img),.is-off::before,.is-off::after,.is-off *::before,.is-off *::after{animation-play-state:paused!important}
+/* no toque a entrada é só opacidade e movimento: desfocar card grande a cada quadro derruba celular simples */
+@media (pointer:coarse){
+  .js-motion .v3x [data-reveal],.js-motion .v3x .banner:not(.is-in)>*{filter:none}
+  body::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .va *,.va ::before,.va ::after,.ia__link *,.ia__link ::after,.hero .scroll-cue::after,.world .sale{animation:none!important}
+  .va-rail i:nth-child(2){left:42px;opacity:1}
+  .va-mail span{transform:translateY(calc(20px - var(--n)*26px)) scale(calc(1 - var(--n)*.09));z-index:calc(3 - var(--n))}
+  .va-gates span:nth-child(2){box-shadow:0 0 0 3px var(--yellow)}
+  .v3x :is(.banner,.card,.calc) *{transition:none}
+}

@@ -54,8 +54,10 @@
     });
     (nav.closest(".v3x") || doc.body).appendChild(top);
 
-    var last = scrollY;
-    addEventListener("scroll", function () {
+    var last = scrollY, queued = false;
+    addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    function update() {
+      queued = false;
       var y = scrollY;
       var far = y > 240;
       if (!far) { top.removeAttribute("data-show"); nav.removeAttribute("data-hidden"); }
@@ -65,7 +67,7 @@
         nav.toggleAttribute("data-hidden", far && !up && !nav.hasAttribute("data-open") && !nav.contains(doc.activeElement));
         last = y;
       }
-    }, { passive: true });
+    }
   })();
 
   /* ── Reveal: uma vez só, quando o topo do elemento cruza ~72% da altura do viewport ── */
@@ -105,14 +107,14 @@
       });
     }, { rootMargin: "0px 0px -28% 0px" });
     items.forEach(function (el) { io.observe(el); });
-    // coreografia dos banners: só toca com quase o card inteiro na tela (90% dele, ou 90% da tela se ele for
+    // coreografia dos banners: só toca com a maior parte do card na tela (60% dele, ou 60% da tela se ele for
     // mais alto que ela) e depois que ele terminou de abrir, para ninguém perder o começo nem a parte de baixo
-    var OPEN_MS = 800, steps = [];
+    var OPEN_MS = 450, steps = [];
     for (var s = 0; s <= 20; s++) steps.push(s / 20);
     var play = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var b = e.target;
-        if (e.intersectionRect.height < Math.min(e.boundingClientRect.height, innerHeight) * 0.9) return;
+        if (e.intersectionRect.height < Math.min(e.boundingClientRect.height, innerHeight) * 0.6) return;
         play.unobserve(b);
         show(b);
         setTimeout(function () { b.classList.add("is-play"); }, Math.max(0, b.__openAt + OPEN_MS - performance.now()));
@@ -281,13 +283,13 @@
       var id = ++run;
       var p = parts(sc, false);
       try {
-        msgs.innerHTML = "";
         if (field) {
           field.classList.add("is-typing");
           for (var i = 1; i <= sc.user.length; i++) { field.textContent = sc.user.slice(0, i); await wait(typeMs, id, typeMs); } // um tique por letra: em passos de 8ms arredondava para cima
           await wait(700, id);
           field.textContent = placeholder; field.classList.remove("is-typing");
         }
+        msgs.innerHTML = ""; // a conversa anterior fica até o pedido novo sair: a janela nunca aparece vazia
         add(p.user); on("user");
         await wait(700, id);
         var tools = $$(".chat-tool", add(p.tools));
@@ -460,10 +462,10 @@
     });
   });
 
-  // ao entrar na tela, o primeiro pedido toca uma vez; sem movimento, vale o estado final que já está no HTML
+  // entra na tela com a primeira resposta pronta (a do HTML) e, depois de dar tempo de ler, toca o segundo pedido
   var banner = root.closest(".banner");
   if (!banner || V3.reduced.matches) return;
-  function start() { if (!touched) run(0); }
+  function start() { setTimeout(function () { if (!touched) run(1); }, 2600); }
   if (banner.classList.contains("is-play")) { start(); return; }
   new MutationObserver(function (list, mo) {
     if (!banner.classList.contains("is-play")) return;
@@ -570,39 +572,6 @@
     obs.disconnect();
     run();
   }).observe(banner, { attributes: true, attributeFilter: ["class"] });
-})();
-
-/* ═════════ 24-explore ═════════ */
-/* ── 24 · Explore mais: as setas andam um card; a rolagem, o snap e o toque são nativos ── */
-(function () {
-  var sc = document.querySelector("[data-explore]");
-  if (!sc) return;
-  var box = sc.closest(".explore") || document;
-  var prev = box.querySelector("[data-explore-prev]");
-  var next = box.querySelector("[data-explore-next]");
-  var items = sc.querySelectorAll("li");
-  if (!prev || !next || items.length < 2) return;
-
-  function go(dir) {
-    var reduced = window.V3 && V3.reduced && V3.reduced.matches;
-    // passo = card + gap, medido na hora (muda com a largura da tela)
-    sc.scrollBy({ left: dir * (items[1].offsetLeft - items[0].offsetLeft), behavior: reduced ? "auto" : "smooth" });
-  }
-  // a seta que desliga passa o foco para a outra, para o teclado não ficar sem lugar
-  function set(btn, off, other) {
-    if (off && document.activeElement === btn) other.focus();
-    btn.disabled = off;
-  }
-  function sync() {
-    var x = sc.scrollLeft, max = sc.scrollWidth - sc.clientWidth;
-    set(prev, x < 2, next);
-    set(next, x > max - 2, prev);
-  }
-  prev.addEventListener("click", function () { go(-1); });
-  next.addEventListener("click", function () { go(1); });
-  sc.addEventListener("scroll", sync, { passive: true });
-  addEventListener("resize", sync);
-  sync();
 })();
 
 /* ═════════ 26-cta ═════════ */

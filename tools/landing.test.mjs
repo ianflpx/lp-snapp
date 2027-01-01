@@ -45,3 +45,12 @@ test("criar conta abre o cadastro e Entrar abre o login", () => {
     }
   }
 });
+
+test("o medidor da taxa abre com 3% certos nos 3 idiomas", () => {
+  for (const home of ["", "en/", "es/"]) {
+    const html = read(home + "index.html");
+    const value = (key) => Number(html.match(new RegExp(`data-${key}>[^\\d<]*([\\d.,]+)<`))[1].replace(",", "."));
+    assert.equal(value("fee"), value("v") * 0.03);
+    assert.equal(value("fee") + value("net"), value("v"));
+  }
+});
