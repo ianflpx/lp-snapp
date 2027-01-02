@@ -46,7 +46,11 @@
     top.type = "button";
     top.className = "totop";
     top.setAttribute("aria-label", "Back to top");
-    top.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    // a linha em volta mostra quanto da página já foi lido
+    top.innerHTML = '<svg viewBox="0 0 56 56" aria-hidden="true">' +
+      '<circle class="totop__track" cx="28" cy="28" r="25"/><circle class="totop__read" cx="28" cy="28" r="25" pathLength="1"/>' +
+      '<circle class="totop__core" cx="28" cy="28" r="19"/>' +
+      '<g class="totop__arrow"><path d="M28 18.5 19.5 36l8.5-3.8z" fill="#0a0a0b"/><path d="M28 18.5 36.5 36 28 32.2z" fill="#3a3a40"/></g></svg>';
     top.addEventListener("click", function () {
       if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.4 });
       else scrollTo({ top: 0, behavior: reduced.matches ? "auto" : "smooth" });
@@ -67,6 +71,7 @@
         nav.toggleAttribute("data-hidden", far && !up && !nav.hasAttribute("data-open") && !nav.contains(doc.activeElement));
         last = y;
       }
+      if (top.hasAttribute("data-show")) top.style.setProperty("--read", Math.min(1, y / (root.scrollHeight - innerHeight)).toFixed(4));
     }
   })();
 
